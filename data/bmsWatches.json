@@ -124,61 +124,6 @@
     },
     "expired_notified": true
   },
-  "20261117174402": {
-    "name": "AvengersDoomsday_20261117174402 (English 2D)",
-    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
-    "dates": [
-      "20261217",
-      "20261218",
-      "20261219",
-      "20261220"
-    ],
-    "theatre": [
-      "ags cinemas omr: navlur",
-      "cinepolis: bsr mall, omr, thoraipakkam",
-      "inox: the marina mall, omr",
-      "miraj cinemas: sekaran mall, perrumbakkam",
-      "pvr: palazzo, the nexus vijaya mall",
-      "rakki cinemas: omr, kelambakkam"
-    ],
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "english",
-      "tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 2033,
-    "summary_msg_id": 2035,
-    "status_msg_id": 2036,
-    "budget_only": false,
-    "date_time_map": {
-      "20261217": [
-        "night"
-      ],
-      "20261218": [
-        "night"
-      ],
-      "20261219": [],
-      "20261220": []
-    },
-    "topic_titles": {
-      "2033": "Avengers: Doomsday (English 2D)",
-      "2052": "Avengers: Doomsday (English MS - Infinity Vision)",
-      "2088": "Avengers: Doomsday (English MS-Infinity Vsn 3d)",
-      "2388": "Avengers: Doomsday (Tamil MS-Infinity Vsn 3d)"
-    },
-    "variant_threads": {
-      "ET00526287": 2052,
-      "ET00526306": 2088,
-      "ET00526312": 2388
-    },
-    "variant_summary_msg_ids": {
-      "ET00526287": 2053,
-      "ET00526306": 2089,
-      "ET00526312": 2389
-    }
-  },
   "20261117201711": {
     "name": "SathyavanSavithiri_20261117201711 (Tamil 2D)",
     "url": "https://in.bookmyshow.com/movies/chennai/sathyavan-savithiri/ET00522599",
