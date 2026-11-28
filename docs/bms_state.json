@@ -2,13 +2,13 @@
   "AvengersDoomsday_20261117174402 (English 2D)": {
     "shows": {},
     "dates": {
-      "20261128": "NOT_OPEN",
       "20261129": "NOT_OPEN",
       "20261130": "NOT_OPEN",
       "20261201": "NOT_OPEN",
       "20261202": "NOT_OPEN",
       "20261203": "NOT_OPEN",
-      "20261204": "NOT_OPEN"
+      "20261204": "NOT_OPEN",
+      "20261205": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261117174402 (English 2D) (English MS - Infinity Vision)": {
@@ -500,7 +500,7 @@
         "date": "20261219",
         "cat": "BUDGET",
         "price": "104.35",
-        "status": "2",
+        "status": "1",
         "screen": "",
         "vcode": "PVPZ",
         "sid": "41788",
@@ -620,7 +620,7 @@
         "date": "20261220",
         "cat": "BUDGET",
         "price": "104.35",
-        "status": "1",
+        "status": "0",
         "screen": "",
         "vcode": "PVPZ",
         "sid": "41794",
