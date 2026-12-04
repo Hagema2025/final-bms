@@ -159,5 +159,38 @@
       "2072": "SathyavanSavithiri (Tamil 2D)"
     },
     "expired_notified": true
+  },
+  "20261204142605": {
+    "name": "AvengersDoomsday_20261204142605 (English 2D)",
+    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
+    "dates": [
+      "20261217"
+    ],
+    "theatre": [
+      "mayajaal multiplex: ecr, chennai",
+      "miraj cinemas: sekaran mall, perrumbakkam",
+      "pvr: heritage rsl ecr, chennai",
+      "rakki cinemas: omr, kelambakkam",
+      "the vijay park multiplex: injambakkam ecr 4k atmos"
+    ],
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2443,
+    "summary_msg_id": 2445,
+    "status_msg_id": 2446,
+    "budget_only": false,
+    "date_time_map": {
+      "20261217": [
+        "morning"
+      ]
+    },
+    "topic_titles": {
+      "2443": "Avengers: Doomsday (English 2D)"
+    }
   }
 }
