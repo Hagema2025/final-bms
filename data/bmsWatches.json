@@ -234,5 +234,35 @@
       "20261219": [],
       "20261220": []
     }
+  },
+  "20261206011124": {
+    "name": "MakkalKaavalan_20261206011124 (Tamil 2D)",
+    "url": "https://in.bookmyshow.com/movies/chennai/makkal-kaavalan/ET00519986",
+    "dates": [
+      "20261206"
+    ],
+    "theatre": [
+      "inox: the marina mall, omr"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2463,
+    "summary_msg_id": 2465,
+    "status_msg_id": 2466,
+    "budget_only": true,
+    "date_time_map": {
+      "20261206": []
+    },
+    "topic_titles": {
+      "2463": "MakkalKaavalan (Tamil 2D)"
+    }
   }
 }

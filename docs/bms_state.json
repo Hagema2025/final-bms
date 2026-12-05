@@ -91,7 +91,7 @@
         "date": "20261217",
         "cat": "CLASSIC",
         "price": "94.35",
-        "status": "3",
+        "status": "2",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47375",
@@ -191,6 +191,96 @@
       "20261221": "NOT_OPEN",
       "20261222": "NOT_OPEN",
       "20261223": "NOT_OPEN"
+    }
+  },
+  "MakkalKaavalan_20261206011124 (Tamil 2D)": {
+    "shows": {
+      "INTO|93812|20261206|CLUB": {
+        "venue": "INOX: The Marina Mall, OMR",
+        "time": "12:40 PM",
+        "date": "20261206",
+        "cat": "CLUB",
+        "price": "183.80",
+        "status": "3",
+        "screen": "",
+        "vcode": "INTO",
+        "sid": "93812",
+        "missing_count": 0
+      },
+      "INTO|93812|20261206|EXECUTIVE": {
+        "venue": "INOX: The Marina Mall, OMR",
+        "time": "12:40 PM",
+        "date": "20261206",
+        "cat": "EXECUTIVE",
+        "price": "54.35",
+        "status": "0",
+        "screen": "",
+        "vcode": "INTO",
+        "sid": "93812",
+        "missing_count": 0
+      },
+      "INTO|93845|20261206|CLUB": {
+        "venue": "INOX: The Marina Mall, OMR",
+        "time": "03:10 PM",
+        "date": "20261206",
+        "cat": "CLUB",
+        "price": "183.80",
+        "status": "2",
+        "screen": "",
+        "vcode": "INTO",
+        "sid": "93845",
+        "missing_count": 0
+      },
+      "INTO|93845|20261206|EXECUTIVE": {
+        "venue": "INOX: The Marina Mall, OMR",
+        "time": "03:10 PM",
+        "date": "20261206",
+        "cat": "EXECUTIVE",
+        "price": "54.35",
+        "status": "0",
+        "screen": "",
+        "vcode": "INTO",
+        "sid": "93845",
+        "missing_count": 0
+      },
+      "INTO|93847|20261206|CLUB": {
+        "venue": "INOX: The Marina Mall, OMR",
+        "time": "09:50 PM",
+        "date": "20261206",
+        "cat": "CLUB",
+        "price": "183.80",
+        "status": "3",
+        "screen": "",
+        "vcode": "INTO",
+        "sid": "93847",
+        "missing_count": 0
+      },
+      "INTO|93847|20261206|EXECUTIVE": {
+        "venue": "INOX: The Marina Mall, OMR",
+        "time": "09:50 PM",
+        "date": "20261206",
+        "cat": "EXECUTIVE",
+        "price": "54.35",
+        "status": "0",
+        "screen": "",
+        "vcode": "INTO",
+        "sid": "93847",
+        "missing_count": 0
+      }
+    },
+    "dates": {
+      "20261206": "BOOKABLE",
+      "20261207": "AVAILABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "NOT_OPEN"
+    },
+    "autolock_notified": {
+      "ET00519986|INTO|93845|20261206": "2026-12-06T01:14:09.615975+05:30",
+      "ET00519986|INTO|93847|20261206": "2026-12-06T01:14:09.956374+05:30",
+      "ET00519986|INTO|93812|20261206": "2026-12-06T01:14:10.299657+05:30"
     }
   }
 }
