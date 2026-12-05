@@ -171,5 +171,29 @@
     "summary_msg_id": 2459,
     "status_msg_id": 2460,
     "budget_only": true
+  },
+  "20261206011124": {
+    "name": "MakkalKaavalan_20261206011124",
+    "url": "https://in.bookmyshow.com/movies/chennai/makkal-kaavalan/ET00519986",
+    "dates": {
+      "20261206": []
+    },
+    "theatre": [
+      "INOX: The Marina Mall, OMR"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "English",
+      "Tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2463,
+    "summary_msg_id": 2465,
+    "status_msg_id": 2466,
+    "budget_only": true
   }
 }
