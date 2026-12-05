@@ -11,6 +11,18 @@
       "20261223": "NOT_OPEN"
     }
   },
+  "AvengersDoomsday_20261204142605 (English 2D) (English 3D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "BOOKABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
   "AvengersDoomsday_20261204142605 (English 2D) (English MS - Infinity Vision)": {
     "shows": {},
     "dates": {
@@ -35,7 +47,7 @@
       "20261223": "NOT_OPEN"
     }
   },
-  "AvengersDoomsday_20261204142605 (English 2D) (Tamil MS - Infinity Vision)": {
+  "AvengersDoomsday_20261204142605 (English 2D) (Tamil 2D)": {
     "shows": {},
     "dates": {
       "20261217": "BOOKABLE",
@@ -45,30 +57,6 @@
       "20261221": "NOT_OPEN",
       "20261222": "NOT_OPEN",
       "20261223": "NOT_OPEN"
-    }
-  },
-  "AvengersDoomsday_20261204142605 (English 2D) (Tamil MS-Infinity Vsn 3d)": {
-    "shows": {},
-    "dates": {
-      "20261217": "BOOKABLE",
-      "20261218": "AVAILABLE",
-      "20261219": "AVAILABLE",
-      "20261220": "AVAILABLE",
-      "20261221": "NOT_OPEN",
-      "20261222": "NOT_OPEN",
-      "20261223": "NOT_OPEN"
-    }
-  },
-  "AvengersDoomsday_20261204142605 (English 2D) (English 3D)": {
-    "shows": {},
-    "dates": {
-      "20261217": "BOOKABLE",
-      "20261218": "AVAILABLE",
-      "20261219": "AVAILABLE",
-      "20261220": "AVAILABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
     }
   },
   "AvengersDoomsday_20261204142605 (English 2D) (Tamil 3D)": {
@@ -181,7 +169,19 @@
       "20261224": "AVAILABLE"
     }
   },
-  "AvengersDoomsday_20261204142605 (English 2D) (Tamil 2D)": {
+  "AvengersDoomsday_20261204142605 (English 2D) (Tamil MS - Infinity Vision)": {
+    "shows": {},
+    "dates": {
+      "20261217": "BOOKABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
+    }
+  },
+  "AvengersDoomsday_20261204142605 (English 2D) (Tamil MS-Infinity Vsn 3d)": {
     "shows": {},
     "dates": {
       "20261217": "BOOKABLE",
@@ -277,6 +277,10 @@
       "20261211": "AVAILABLE",
       "20261212": "NOT_OPEN"
     },
-
+    "autolock_notified": {
+      "ET00519986|INTO|93847|20261206": "2026-12-06T01:45:01.672160+05:30",
+      "ET00519986|INTO|93845|20261206": "2026-12-06T01:45:02.071952+05:30",
+      "ET00519986|INTO|93812|20261206": "2026-12-06T01:45:02.489726+05:30"
+    }
   }
 }
