@@ -72,7 +72,56 @@
     }
   },
   "AvengersDoomsday_20261204142605 (English 2D) (Tamil 3D)": {
-    "shows": {},
+    "shows": {
+      "PVHR|47375|20261217|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "06:15 AM",
+        "date": "20261217",
+        "cat": "PRIME",
+        "price": "223.80",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47375",
+        "missing_count": 0
+      },
+      "PVHR|47375|20261217|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "06:15 AM",
+        "date": "20261217",
+        "cat": "CLASSIC",
+        "price": "94.35",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47375",
+        "missing_count": 0
+      },
+      "PVHR|47377|20261217|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "09:40 AM",
+        "date": "20261217",
+        "cat": "PRIME",
+        "price": "223.80",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47377",
+        "missing_count": 0
+      },
+      "PVHR|47377|20261217|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "09:40 AM",
+        "date": "20261217",
+        "cat": "CLASSIC",
+        "price": "94.35",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47377",
+        "missing_count": 0
+      }
+    },
     "dates": {
       "20261217": "BOOKABLE",
       "20261218": "AVAILABLE",
