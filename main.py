@@ -27,6 +27,7 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 GROUP_CHAT_ID=os.getenv("GROUP_CHAT_ID", "").strip()
 NTFY_URL=os.getenv("NTFY_URL","").strip()
 NTFY_TOPIC=os.getenv("NTFY_TOPIC", "").strip()
+NTFY_AUTOLOCK_TOPIC = os.getenv("NTFY_AUTOLOCK_TOPIC", "").strip()
 NTFY_ERROR_TOPIC = os.getenv("NTFY_ERROR_TOPIC", "").strip()
 # A ticket counts as "budget" if its price is at or below this (in ₹)
 BUDGET_MAX_PRICE = float(os.getenv("BUDGET_MAX_PRICE", "110"))
@@ -1598,6 +1599,88 @@ def send_ntfy(label, movie_info, changes):
 # ======================================================================
 # REMOVED SHOW TELEGRAM ALERT
 # ======================================================================
+
+def send_autolock_ntfy(
+    label, movie_info, changes, autolock_theatres, state, event_code, region_slug
+):
+    """Send a link-only ntfy alert for a new show at an opted-in cinema."""
+    if not NTFY_URL or not NTFY_AUTOLOCK_TOPIC or not changes:
+        return
+
+    opted_in = {
+        " ".join(str(name).strip().casefold().split())
+        for name, enabled in (autolock_theatres or {}).items()
+        if enabled is True
+    }
+    if not opted_in:
+        return
+
+    already_sent = state.setdefault("autolock_notified", {})
+    ntfy_url = f"{NTFY_URL.rstrip('/')}/{NTFY_AUTOLOCK_TOPIC.lstrip('/')}"
+    seen_this_run = set()
+    movie_name = movie_info.get("name", label)
+
+    for change in changes:
+        if change.get("type") != "NEW":
+            continue
+
+        theatre = " ".join(
+            str(change.get("venue", "")).strip().casefold().split()
+        )
+        if theatre not in opted_in:
+            continue
+
+        venue_code = str(change.get("vcode", "")).strip()
+        session_id = str(change.get("sid", "")).strip()
+        date_code = str(change.get("date", "")).strip()
+
+        if not all((venue_code, session_id, date_code, event_code, region_slug)):
+            print(f"  ⚠️ Autolock ntfy skipped: show link fields are incomplete for {theatre}")
+            continue
+
+        physical_key = "|".join(
+            (str(event_code), venue_code, session_id, date_code)
+        )
+        if physical_key in already_sent or physical_key in seen_this_run:
+            continue
+
+        seat_url = (
+            f"https://in.bookmyshow.com/movies/{region_slug}/seat-layout/"
+            f"{event_code}/{venue_code}/{session_id}/{date_code}"
+        )
+        headers = {
+            "Title": (
+                f"{movie_name} | {change.get('venue', '')} | "
+                f"{change.get('time', '')}"
+            )[:250],
+            "Priority": "high",
+            "Click": seat_url,
+        }
+
+        seen_this_run.add(physical_key)
+        try:
+            response = requests.post(
+                ntfy_url,
+                data=seat_url.encode("utf-8"),
+                headers=headers,
+                timeout=10,
+            )
+            if response.status_code in (200, 201):
+                already_sent[physical_key] = datetime.now(
+                    ZoneInfo("Asia/Kolkata")
+                ).isoformat()
+                print(
+                    f"  🔗 Autolock link sent: {change.get('venue', '')} "
+                    f"({date_code} {change.get('time', '')})"
+                )
+            else:
+                print(f"  ⚠️ Autolock ntfy failed: HTTP {response.status_code}")
+        except Exception as exc:
+            print(f"  ⚠️ Autolock ntfy error: {exc}")
+
+        time.sleep(0.3)
+
+
 def send_removed_shows_telegram(
     threadid,
     watch_name,
@@ -2229,7 +2312,8 @@ def run_event(
     req_languages=None,  # <--- ADD THIS LINE HERE
         budget_only=False,
     save_raw_prefix=None,
-        thread_factory=None,   # <-- NEW
+        thread_factory=None, 
+          autolock_theatres=None,  # <-- NEW
 
 ):
     """
@@ -2420,6 +2504,10 @@ def run_event(
     )
 
     old_watch_state = state.get(label, {})
+    if old_watch_state.get("autolock_notified"):
+     new_watch_state["autolock_notified"] = dict(
+        old_watch_state["autolock_notified"]
+    )
     
     # --- GRACE PERIOD LOGIC FOR MISSING SHOWS ---
         # ==============================================================
@@ -2702,6 +2790,17 @@ def run_event(
         # Budget OFF: buzz for everything
         notify = bool(changes)
 
+    if changes and autolock_theatres:
+     send_autolock_ntfy(
+        label,
+        movie_info,
+        changes,
+        autolock_theatres,
+        new_watch_state,
+        event_code,
+        region_slug_resolved,
+    )
+
     state[label] = new_watch_state
 
     if changes:
@@ -2938,6 +3037,7 @@ def run_watch(
         save_raw_prefix=(
             f"bms_response_{watch_name}"
         ),
+        autolock_theatres=watch.get("autolock_theatres", {}),
     )
 
     overall_success = success
@@ -3176,6 +3276,7 @@ def run_watch(
                         f"bms_response_{variant_name}"
                     ),
 thread_factory=make_factory(variant),
+autolock_theatres=watch.get("autolock_theatres", {}),
                 )
 
                 overall_success = (
