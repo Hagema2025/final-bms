@@ -1659,7 +1659,7 @@ def send_autolock_ntfy(
     if not opted_in:
         return
 
-    already_sent = state.setdefault("autolock_notified", {})
+    already_sent = state.setdefault("_autolock_notified_global", {})
     ntfy_url = f"{NTFY_URL.rstrip('/')}/{NTFY_AUTOLOCK_TOPIC.lstrip('/')}"
     seen_this_run = set()
     movie_name = movie_info.get("name", label)
@@ -2559,10 +2559,31 @@ def run_event(
     )
 
     old_watch_state = state.get(label, {})
-    if old_watch_state.get("autolock_notified"):
-     new_watch_state["autolock_notified"] = dict(
-        old_watch_state["autolock_notified"]
-    )
+    old_shows = dict(old_watch_state.get("shows", {}))
+    current_show_keys = set(new_watch_state.get("shows", {}))
+
+# Carry forward matching show history if the tracker label changed.
+    for saved_state in state.values():
+     if not isinstance(saved_state, dict):
+        continue
+
+     for show_key, show_data in saved_state.get("shows", {}).items():
+        if show_key in current_show_keys:
+            old_shows.setdefault(show_key, show_data)
+
+    old_watch_state = {
+    **old_watch_state,
+    "shows": old_shows,
+}
+
+# Preserve old autolock dedup records across tracker renames too.
+    sent_keys = {}
+    for saved_state in state.values():
+     if isinstance(saved_state, dict):
+        sent_keys.update(saved_state.get("autolock_notified", {}))
+
+    if sent_keys:
+     new_watch_state["autolock_notified"] = sent_keys
     
     # --- GRACE PERIOD LOGIC FOR MISSING SHOWS ---
         # ==============================================================
@@ -2851,7 +2872,7 @@ def run_event(
         movie_info,
         changes,
         autolock_theatres,
-        new_watch_state,
+        state,
         event_code,
         region_slug_resolved,
     )
@@ -3411,6 +3432,11 @@ def main():
     print(f"[{now}] BMS Ticket Checker — CI mode")
 
     state = load_state()
+    global_sent = state.setdefault("_autolock_notified_global", {})
+
+    for saved_watch_state in state.values():
+      if isinstance(saved_watch_state, dict):
+        global_sent.update(saved_watch_state.get("autolock_notified", {}))
     watches, state, watches_updated, state_updated = load_and_sync_watches(state)
     state = cleanup_state(state)
     
