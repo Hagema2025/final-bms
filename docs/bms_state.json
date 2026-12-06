@@ -5,21 +5,6 @@
     "ET00524790|RAKK|6374|20261207": "2026-12-07T00:31:46.881736+05:30",
     "ET00524790|RAKK|6363|20261207": "2026-12-07T00:31:48.921170+05:30"
   },
-  "Ramayana_20261207002530 (Tamil 2D)": {
-    "shows": {},
-    "dates": {
-      "20261207": "BOOKABLE",
-      "20261208": "AVAILABLE",
-      "20261209": "AVAILABLE",
-      "20261210": "AVAILABLE",
-      "20261211": "AVAILABLE",
-      "20261212": "AVAILABLE",
-      "20261213": "AVAILABLE",
-      "20261214": "AVAILABLE",
-      "20261215": "AVAILABLE",
-      "20261216": "AVAILABLE"
-    }
-  },
   "Ramayana_20261207002530 (Tamil 2D) (Tamil 3D)": {
     "shows": {
       "RAKK|6365|20261207|Premium+3D": {
@@ -163,18 +148,6 @@
       "20261216": "AVAILABLE"
     }
   },
-  "AvengersDoomsday_20261207002740 (English 2D)": {
-    "shows": {},
-    "dates": {
-      "20261217": "AVAILABLE",
-      "20261218": "AVAILABLE",
-      "20261219": "AVAILABLE",
-      "20261220": "BOOKABLE",
-      "20261221": "NOT_OPEN",
-      "20261222": "NOT_OPEN",
-      "20261223": "NOT_OPEN"
-    }
-  },
   "AvengersDoomsday_20261207002740 (English 2D) (English 3D)": {
     "shows": {},
     "dates": {
@@ -248,6 +221,299 @@
     }
   },
   "AvengersDoomsday_20261207002740 (English 2D) (Tamil MS-Infinity Vsn 3d)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261207002530 (Tamil All)": {
+    "shows": {},
+    "dates": {
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261207002530 (Tamil All) (Tamil 2D)": {
+    "shows": {},
+    "dates": {
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261207002530 (Tamil All) (Tamil 3D)": {
+    "shows": {
+      "RAKK|6365|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6365|20261207|Elite+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "Elite+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6365|20261207|LOUNGER+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "LOUNGER+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|Elite+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "Elite+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|LOUNGER+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "LOUNGER+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      }
+    },
+    "dates": {
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261207002530 (Tamil All) (Tamil EPIQ 3D)": {
+    "shows": {
+      "RAKK|6374|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "03:00 PM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "300.00",
+        "status": "3",
+        "screen": "EPIQ",
+        "vcode": "RAKK",
+        "sid": "6374",
+        "missing_count": 0
+      },
+      "RAKK|6363|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "06:50 PM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "300.00",
+        "status": "3",
+        "screen": "EPIQ",
+        "vcode": "RAKK",
+        "sid": "6363",
+        "missing_count": 0
+      }
+    },
+    "dates": {
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261207002530 (Tamil All) (Tamil IMAX 3D)": {
+    "shows": {},
+    "dates": {
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (English 2D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (English 3D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (English MS - Infinity Vision)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (English MS-Infinity Vsn 3d)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (Tamil 2D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (Tamil 3D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (Tamil MS - Infinity Vision)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (Tamil MS-Infinity Vsn 3d)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261207002740 (English All) (Tamil Select all)": {
     "shows": {},
     "dates": {
       "20261217": "AVAILABLE",
