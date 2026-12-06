@@ -2379,8 +2379,10 @@ def run_event(
         elif str(d).isdigit() and int(d) >= today_int:
             status = live_date_statuses.get(str(d))
             if status == "NOT_OPEN":
-                print(f"  ⏭️ Skipping {d} — live calendar status is NOT_OPEN.")
-                continue
+                print(
+                    f"  ℹ️ Calendar marks {d} NOT_OPEN; checking the configured "
+                    "date for showtimes anyway."
+                )
             valid_dates.append(d)
         else:
             print(f"  ⏭️ Skipping past date: {d}")
