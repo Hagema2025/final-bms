@@ -747,8 +747,11 @@ def _cache_family(show_name, event_code):
     ).strip()
     return label or str(event_code)
 
-def fetch_bms(event_code, date_code, region_code, region_slug, lat, lon, geohash, show_name, max_retries=3):
-    language = _variant_language(show_name)
+def fetch_bms(
+    event_code, date_code, region_code, region_slug, lat, lon, geohash,
+    show_name, max_retries=3, language_hint="",
+):
+    language = _variant_language(show_name) or str(language_hint or "").strip().lower()
     if language:
         key = ("v5", _cache_family(show_name, event_code), language, date_code or "", region_code)
     else:
@@ -2376,6 +2379,24 @@ def run_event(
         "language": "",
     }
 
+    # When the watch explicitly targets one language, v5 can serve as the
+    # initial calendar/variant lookup too. With multiple or unspecified
+    # languages, keep v4 for the untagged base lookup because v5 requires one.
+    language_values = (
+        [str(value).strip().lower() for value in req_languages if str(value).strip()]
+        if isinstance(req_languages, (list, tuple, set))
+        else ([str(req_languages).strip().lower()] if req_languages else [])
+    )
+    supported_languages = {
+        "english", "tamil", "telugu", "hindi", "malayalam",
+        "kannada", "marathi", "bengali",
+    }
+    base_language_hint = (
+        language_values[0]
+        if len(language_values) == 1 and language_values[0] in supported_languages
+        else ""
+    )
+
     # 1. First, make a quick pre-flight call for the default (empty) date 
     # to grab the live calendar status directly from BMS.
     print(f"  🔎 [{label}] Fetching live calendar schedule...")
@@ -2388,6 +2409,7 @@ def run_event(
         lon,
         geohash,
         label,
+        language_hint=base_language_hint,
     )
     # Preserve the default BMS response for variant discovery,
 # even when all configured dates are NOT_OPEN.
@@ -2447,6 +2469,7 @@ def run_event(
                 lon,
                 geohash,
                 label,
+                language_hint=base_language_hint,
             )
 
         if data:
