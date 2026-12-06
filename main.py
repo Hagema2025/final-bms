@@ -2351,6 +2351,10 @@ def run_event(
         geohash,
         label,
     )
+    # Preserve the default BMS response for variant discovery,
+# even when all configured dates are NOT_OPEN.
+    if landing_data:
+      first_full_data = landing_data
 
     live_dates = parse_dates(landing_data) if landing_data else []
     
@@ -2481,6 +2485,7 @@ def run_event(
 
         # Don't destroy existing state on a temporary
         # BMS/API failure.
+        
         return state, False, first_full_data
 
     print(
