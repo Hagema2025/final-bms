@@ -282,5 +282,29 @@
       "ET00519986|INTO|93845|20261206": "2026-12-06T01:45:02.071952+05:30",
       "ET00519986|INTO|93812|20261206": "2026-12-06T01:45:02.489726+05:30"
     }
+  },
+  "DunePartThree_20261206005942 (English 2D)": {
+    "shows": {},
+    "dates": {
+      "20261216": "BOOKABLE",
+      "20261217": "NOT_OPEN",
+      "20261218": "NOT_OPEN",
+      "20261219": "NOT_OPEN",
+      "20261220": "NOT_OPEN",
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN"
+    }
+  },
+  "DunePartThree_20261206005942 (English 2D) (English IMAX 2D)": {
+    "shows": {},
+    "dates": {
+      "20261216": "AVAILABLE",
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN"
+    }
   }
 }

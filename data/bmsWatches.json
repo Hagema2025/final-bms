@@ -201,7 +201,7 @@
     }
   },
   "20261206005942": {
-    "name": "DunePartThree_20261206005942",
+    "name": "DunePartThree_20261206005942 (English 2D)",
     "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three/ET00491771",
     "dates": [
       "20261218",
@@ -233,6 +233,9 @@
       ],
       "20261219": [],
       "20261220": []
+    },
+    "topic_titles": {
+      "2457": "Dune: Part Three (English 2D)"
     }
   },
   "20261206011124": {
@@ -266,8 +269,8 @@
     }
   },
   "20261206150117": {
-    "name": "Ramayana_20261206150117",
-    "url": "https://in.bookmyshow.com/movies/chennai/ramayana/ET00451914",
+    "name": "Ramayana_20261206150117 (Tamil 2D)",
+    "url": "https://in.bookmyshow.com/movies/chennai/ramayana-tamil/ET00518313",
     "dates": [
       "20261207"
     ],
@@ -290,6 +293,12 @@
     "budget_only": true,
     "date_time_map": {
       "20261207": []
+    },
+    "variant_threads": {
+      "ET00518313": 2482
+    },
+    "topic_titles": {
+      "2482": "Ramayana (Tamil 2D)"
     }
   }
 }
