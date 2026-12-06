@@ -102,7 +102,7 @@
     ]
   },
   "20261206234047": {
-    "name": "Ramayana_20261206234047 (Tamil 2D)",
+    "name": "Ramayana_20261206234047 (Tamil All)",
     "url": "https://in.bookmyshow.com/movies/chennai/ramayana-tamil/ET00518313",
     "dates": [
       "20261207",
@@ -134,13 +134,6 @@
     "discovered_variants": [
       {
         "language": "Hindi",
-        "format": "2D",
-        "event_code": "ET00451914",
-        "event_url": "ramayana",
-        "is_current": false
-      },
-      {
-        "language": "Hindi",
         "format": "3D",
         "event_code": "ET00493076",
         "event_url": "ramayana-3dhindi",
@@ -151,7 +144,7 @@
         "format": "2D",
         "event_code": "ET00518313",
         "event_url": "ramayana-tamil",
-        "is_current": true
+        "is_current": false
       },
       {
         "language": "Tamil",
@@ -175,6 +168,13 @@
         "is_current": false
       },
       {
+        "language": "Tamil",
+        "format": "Select all",
+        "event_code": "*",
+        "event_url": "",
+        "is_current": true
+      },
+      {
         "language": "Telugu",
         "format": "3D",
         "event_code": "ET00523155",
@@ -188,7 +188,7 @@
       "ET00524790": 2598
     },
     "topic_titles": {
-      "2581": "Ramayana (Tamil 2D)",
+      "2581": "Ramayana (Tamil All)",
       "2595": "Ramayana (Tamil 3D)",
       "2598": "Ramayana (Tamil EPIQ 3D)"
     },
