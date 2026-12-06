@@ -530,7 +530,7 @@ def send_ntfy_error(movie_name, date_code):
     
     url = f"{NTFY_URL}/{NTFY_ERROR_TOPIC}"
     headers = {
-        "Title": "⚠️ Shows Fetch Failed",
+        "Title": "Shows Fetch Failed",
         "Priority": "high",
         "Tags": "warning,rotating_light"
     }
@@ -727,7 +727,8 @@ def fetch_bms(event_code, date_code, region_code, region_slug, lat, lon, geohash
         print(f"  ♻️ Cache hit for {event_code} {date_code or '(default)'} (saved 1 API call)")
         return _FETCH_CACHE[key]
     data = _fetch_bms_uncached(event_code, date_code, region_code, region_slug, lat, lon, geohash, show_name, max_retries)
-    _FETCH_CACHE[key] = data   # cache None too (a failed or not-open result)
+    if data is not None:
+       _FETCH_CACHE[key] = data 
     return data
 
 def _fetch_bms_uncached(
@@ -777,7 +778,7 @@ def _fetch_bms_uncached(
     }
 
     # Introduce a polite, random delay before every request to avoid 403 blocks
-    time.sleep(random.uniform(1.5, 3.0))
+    time.sleep(random.uniform(3.0, 6.0))
 
     for attempt in range(1, max_retries + 1):
         try:
@@ -810,10 +811,21 @@ def _fetch_bms_uncached(
             )
 
             if response.status_code in [403, 429]:
+                retry_after = response.headers.get("Retry-After")
+                if(retry_after):
+                   print(f"Retry after provided by bms:{retry_after}")
+
                 # Exponential backoff on rate limits/blocks
-                time.sleep(attempt * 3)
+                try:
+                  wait_time = int(retry_after) if retry_after else [15, 20, 25][attempt - 1]
+                except (ValueError, TypeError):
+                  wait_time = [15, 20, 25][attempt - 1]
+
+                if attempt < max_retries:
+                    print(f"  ⏳ Rate limited. Waiting {wait_time}s...")
+                    time.sleep(wait_time)
             else:
-                time.sleep(2)
+                  time.sleep(3)
 
         except requests.RequestException as e:
             print(f"  ⚠️ BMS request failed: {e} (Attempt {attempt}/{max_retries})")
@@ -2357,7 +2369,10 @@ def run_event(
       first_full_data = landing_data
 
     live_dates = parse_dates(landing_data) if landing_data else []
-    
+
+    if landing_data is None:
+      print(f"  ❌ [{label}] BMS fetch failed. Skipping this watch safely.")
+      return state, False, None
     if not live_dates:
         print(f"  ⏭️ Skipping '{label}' — Bookings/calendar are not open yet (Saved all API calls).")
         # Return gracefully, passing landing_data out so variant discovery can still check it!
@@ -2485,7 +2500,7 @@ def run_event(
 
         # Don't destroy existing state on a temporary
         # BMS/API failure.
-        
+
         return state, False, first_full_data
 
     print(
