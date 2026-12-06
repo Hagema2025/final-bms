@@ -147,5 +147,29 @@
     "summary_msg_id": 2532,
     "status_msg_id": 2533,
     "budget_only": true
+  },
+  "20261206210744": {
+    "name": "Ramayana_20261206210744",
+    "url": "https://in.bookmyshow.com/movies/chennai/ramayana/buytickets/ET00518313/20261206",
+    "dates": {
+      "20261207": []
+    },
+    "theatre": [
+      "Rakki Cinemas: OMR, Kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "English",
+      "Tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2551,
+    "summary_msg_id": 2553,
+    "status_msg_id": 2554,
+    "budget_only": true
   }
 }
