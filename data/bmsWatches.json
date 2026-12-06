@@ -160,57 +160,6 @@
     },
     "expired_notified": true
   },
-  "20261206182112": {
-    "name": "AvengersDoomsday_20261206182112 (English 2D)",
-    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
-    "dates": [
-      "20261217",
-      "20261218",
-      "20261219",
-      "20261220"
-    ],
-    "theatre": [
-      "mayajaal multiplex: ecr, chennai",
-      "miraj cinemas: sekaran mall, perrumbakkam",
-      "pvr: heritage rsl ecr, chennai",
-      "rakki cinemas: omr, kelambakkam",
-      "the vijay park multiplex: injambakkam ecr 4k atmos"
-    ],
-    "autolock_theatres": {
-      "MAYAJAAL Multiplex: ECR, Chennai": false,
-      "Miraj Cinemas: Sekaran Mall, Perrumbakkam": false,
-      "PVR: Heritage RSL ECR, Chennai": false,
-      "Rakki Cinemas: OMR, Kelambakkam": true,
-      "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos": false
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "english",
-      "tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 2511,
-    "summary_msg_id": 2513,
-    "status_msg_id": 2514,
-    "budget_only": true,
-    "date_time_map": {
-      "20261217": [],
-      "20261218": [],
-      "20261219": [],
-      "20261220": []
-    },
-    "topic_titles": {
-      "2511": "Avengers: Doomsday (English 2D)",
-      "2518": "Avengers: Doomsday (English 3D)"
-    },
-    "variant_threads": {
-      "ET00526289": 2518
-    },
-    "variant_summary_msg_ids": {
-      "ET00526289": 2519
-    }
-  },
   "20261206183801": {
     "name": "Ramayana_20261206183801",
     "url": "https://in.bookmyshow.com/movies/chennai/ramayana/ET00451914",
@@ -236,6 +185,56 @@
     "budget_only": true,
     "date_time_map": {
       "20261207": []
+    }
+  },
+  "20261206193612": {
+    "name": "AvengersDoomsday_20261206193612 (English 2D)",
+    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
+    "dates": [
+      "20261217",
+      "20261218"
+    ],
+    "theatre": [
+      "mayajaal multiplex: ecr, chennai",
+      "miraj cinemas: sekaran mall, perrumbakkam",
+      "pvr: heritage rsl ecr, chennai",
+      "rakki cinemas: omr, kelambakkam",
+      "the vijay park multiplex: injambakkam ecr 4k atmos"
+    ],
+    "autolock_theatres": {
+      "MAYAJAAL Multiplex: ECR, Chennai": false,
+      "Miraj Cinemas: Sekaran Mall, Perrumbakkam": false,
+      "PVR: Heritage RSL ECR, Chennai": false,
+      "Rakki Cinemas: OMR, Kelambakkam": true,
+      "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos": false
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2530,
+    "summary_msg_id": 2532,
+    "status_msg_id": 2533,
+    "budget_only": true,
+    "date_time_map": {
+      "20261217": [],
+      "20261218": []
+    },
+    "topic_titles": {
+      "2530": "Avengers: Doomsday (English 2D)",
+      "2537": "Avengers: Doomsday (English 3D)",
+      "2540": "Avengers: Doomsday (Tamil 3D)"
+    },
+    "variant_threads": {
+      "ET00526289": 2537,
+      "ET00526291": 2540
+    },
+    "variant_summary_msg_ids": {
+      "ET00526289": 2538,
+      "ET00526291": 2541
     }
   }
 }
