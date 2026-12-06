@@ -749,11 +749,12 @@ def _cache_family(show_name, event_code):
 
 def fetch_bms(
     event_code, date_code, region_code, region_slug, lat, lon, geohash,
-    show_name, max_retries=3,
+    show_name, max_retries=3, language_hint="",
 ):
     # Only a language/format-tagged variant label is a reliable language
-    # source. The watch's preferred-language filter may not match its base URL.
-    language = _variant_language(show_name)
+    # source. For an untagged base event, use only a language learned from a
+    # prior successful response, never the user's preferred-language filter.
+    language = _variant_language(show_name) or str(language_hint or "").strip().lower()
     if language:
         key = ("v5", _cache_family(show_name, event_code), language, date_code or "", region_code)
     else:
@@ -2360,6 +2361,7 @@ def run_event(
     save_raw_prefix=None,
         thread_factory=None, 
           autolock_theatres=None,  # <-- NEW
+    language_hint="",
 
 ):
     """
@@ -2393,6 +2395,7 @@ def run_event(
         lon,
         geohash,
         label,
+        language_hint=language_hint,
     )
     # Preserve the default BMS response for variant discovery,
 # even when all configured dates are NOT_OPEN.
@@ -2452,6 +2455,7 @@ def run_event(
                 lon,
                 geohash,
                 label,
+                language_hint=language_hint,
             )
 
         if data:
@@ -2994,6 +2998,16 @@ def run_watch(
 
         return state, False,False
 
+    # If the base URL changed, its previously learned language is no longer
+    # guaranteed to match. Fall back to v4 once and rediscover safely.
+    saved_base_event = str(watch.get("base_language_event_code", ""))
+    if saved_base_event and saved_base_event != str(event_code):
+        watch.pop("base_language", None)
+        watch.pop("base_language_event_code", None)
+        watch.pop("discovered_variants", None)
+        watch_mutated = True
+        print("  ℹ️ Base event changed; clearing saved language/variant mapping.")
+
     (
         region_code,
         region_slug_resolved,
@@ -3089,6 +3103,7 @@ def run_watch(
             f"bms_response_{watch_name}"
         ),
         autolock_theatres=watch.get("autolock_theatres", {}),
+        language_hint=watch.get("base_language", ""),
     )
 
     overall_success = success
@@ -3109,6 +3124,22 @@ def run_watch(
         base_info = parse_movie_info(first_full_data, fallback_name=clean_fallback)
         raw_lang = str(base_info.get("language", "")).strip()
         base_lang = raw_lang.lower()
+
+        # Persist the language actually returned for the base event. On later
+        # runs this is a safe v5 language hint; the watch's preferred-language
+        # filter is not used because the base URL may point to another language.
+        discovered_base_language = raw_lang.split("•", 1)[0].strip().lower()
+        supported_languages = {
+            "english", "tamil", "telugu", "hindi", "malayalam",
+            "kannada", "marathi", "bengali",
+        }
+        if discovered_base_language in supported_languages and (
+            watch.get("base_language") != discovered_base_language
+            or watch.get("base_language_event_code") != str(event_code)
+        ):
+            watch["base_language"] = discovered_base_language
+            watch["base_language_event_code"] = str(event_code)
+            watch_mutated = True
 
         lang_ok = (not wanted_langs) or any(l in base_lang for l in wanted_langs)
         api_title = re.sub(r'\s*\(.*?\)\s*$', '', str(base_info.get("name", ""))).strip()
@@ -3168,9 +3199,39 @@ def run_watch(
             if set_topic_name(watch, watch_threadid, f"{movie_title} ({_p[0]} {_p[1]})"):
                 watch_mutated = True
     
-    if watch.get("discover_variants") and first_full_data:
+    if watch.get("discover_variants") and (first_full_data or watch.get("discovered_variants")):
 
-        variants = parse_format_selector(first_full_data)
+        variants = parse_format_selector(first_full_data) if first_full_data else []
+
+        if variants:
+            saved_variants = [
+                {
+                    "language": variant.language,
+                    "format": variant.format,
+                    "event_code": variant.event_code,
+                    "event_url": variant.event_url,
+                    "is_current": variant.is_current,
+                }
+                for variant in variants
+            ]
+            if watch.get("discovered_variants") != saved_variants:
+                watch["discovered_variants"] = saved_variants
+                watch_mutated = True
+        elif watch.get("discovered_variants"):
+            # Keep tracking known variants if a response omits the selector
+            # temporarily. The current base code is still identified locally.
+            variants = [
+                VariantInfo(
+                    language=str(item.get("language", "")),
+                    format=str(item.get("format", "")),
+                    event_code=str(item.get("event_code", "")),
+                    event_url=str(item.get("event_url", "")),
+                    is_current=str(item.get("event_code", "")) == event_code,
+                )
+                for item in watch.get("discovered_variants", [])
+                if item.get("event_code")
+            ]
+            print(f"  ♻️ Reusing {len(variants)} saved language/format variant(s).")
 
         if not variants:
 
@@ -3258,6 +3319,8 @@ def run_watch(
 
                 watch["url"] = new_url
                 watch["name"] = new_watch_name
+                watch["base_language"] = target.language.strip().lower()
+                watch["base_language_event_code"] = str(target.event_code)
                 watch_name = new_watch_name
                 watch_mutated = True
 
