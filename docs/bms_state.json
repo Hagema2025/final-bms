@@ -1,16 +1,4 @@
 {
-  "AvengersDoomsday_20261206233539 (English 2D)": {
-    "shows": {},
-    "dates": {
-      "20261217": "AVAILABLE",
-      "20261218": "AVAILABLE",
-      "20261219": "AVAILABLE",
-      "20261220": "BOOKABLE",
-      "20261221": "NOT_OPEN",
-      "20261222": "NOT_OPEN",
-      "20261223": "NOT_OPEN"
-    }
-  },
   "AvengersDoomsday_20261206233539 (English 2D) (English 3D)": {
     "shows": {},
     "dates": {
@@ -246,26 +234,9 @@
       "20261216": "AVAILABLE"
     }
   },
-  "Ramayana_20261206234047 (Tamil All)": {
-    "shows": {},
-    "dates": {
-      "20261206": "AVAILABLE",
-      "20261207": "AVAILABLE",
-      "20261208": "BOOKABLE",
-      "20261209": "AVAILABLE",
-      "20261210": "AVAILABLE",
-      "20261211": "AVAILABLE",
-      "20261212": "AVAILABLE",
-      "20261213": "AVAILABLE",
-      "20261214": "AVAILABLE",
-      "20261215": "AVAILABLE",
-      "20261216": "AVAILABLE"
-    }
-  },
   "Ramayana_20261206234047 (Tamil All) (Tamil 2D)": {
     "shows": {},
     "dates": {
-      "20261206": "AVAILABLE",
       "20261207": "AVAILABLE",
       "20261208": "BOOKABLE",
       "20261209": "AVAILABLE",
@@ -354,7 +325,6 @@
       }
     },
     "dates": {
-      "20261206": "AVAILABLE",
       "20261207": "AVAILABLE",
       "20261208": "BOOKABLE",
       "20261209": "AVAILABLE",
@@ -399,7 +369,6 @@
       }
     },
     "dates": {
-      "20261206": "AVAILABLE",
       "20261207": "AVAILABLE",
       "20261208": "BOOKABLE",
       "20261209": "AVAILABLE",
@@ -419,7 +388,141 @@
   "Ramayana_20261206234047 (Tamil All) (Tamil IMAX 3D)": {
     "shows": {},
     "dates": {
-      "20261206": "AVAILABLE",
+      "20261207": "AVAILABLE",
+      "20261208": "BOOKABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (English 2D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (English 3D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (English MS - Infinity Vision)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (English MS-Infinity Vsn 3d)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (Tamil 2D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (Tamil 3D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (Tamil MS - Infinity Vision)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (Tamil MS-Infinity Vsn 3d)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206233539 (English All) (Tamil Select all)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "AVAILABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "BOOKABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261206234047 (tamil All)": {
+    "shows": {},
+    "dates": {
       "20261207": "AVAILABLE",
       "20261208": "BOOKABLE",
       "20261209": "AVAILABLE",
