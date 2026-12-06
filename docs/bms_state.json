@@ -235,7 +235,7 @@
         "date": "20261219",
         "cat": "PRIME",
         "price": "250.98",
-        "status": "1",
+        "status": "2",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47421",
@@ -502,7 +502,8 @@
       "20261221": "AVAILABLE",
       "20261222": "AVAILABLE",
       "20261223": "AVAILABLE"
-    }
+    },
+    "autolock_notified": {}
   },
   "AvengersDoomsday_20261206182112 (English 2D) (English MS - Infinity Vision)": {
     "shows": {},
