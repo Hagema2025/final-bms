@@ -3321,6 +3321,11 @@ def run_watch(
                 watch["name"] = new_watch_name
                 watch["base_language"] = target.language.strip().lower()
                 watch["base_language_event_code"] = str(target.event_code)
+                for saved_variant in watch.get("discovered_variants", []):
+                    saved_variant["is_current"] = (
+                        str(saved_variant.get("event_code", ""))
+                        == str(target.event_code)
+                    )
                 watch_name = new_watch_name
                 watch_mutated = True
 
