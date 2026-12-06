@@ -2370,9 +2370,6 @@ def run_event(
 
     live_dates = parse_dates(landing_data) if landing_data else []
 
-    if landing_data is None:
-      print(f"  ❌ [{label}] BMS fetch failed. Skipping this watch safely.")
-      return state, False, None
     if not live_dates:
         print(f"  ⏭️ Skipping '{label}' — Bookings/calendar are not open yet (Saved all API calls).")
         # Return gracefully, passing landing_data out so variant discovery can still check it!
