@@ -1,6 +1,6 @@
 {
   "20261206233539": {
-    "name": "AvengersDoomsday_20261206233539 (English 2D)",
+    "name": "AvengersDoomsday_20261206233539 (English All)",
     "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
     "dates": [
       "20261217",
@@ -40,7 +40,7 @@
     "base_language": "english",
     "base_language_event_code": "ET00439706",
     "topic_titles": {
-      "2575": "Avengers: Doomsday (English 2D)"
+      "2575": "Avengers: Doomsday (English All)"
     },
     "discovered_variants": [
       {
@@ -48,7 +48,7 @@
         "format": "2D",
         "event_code": "ET00439706",
         "event_url": "avengers-doomsday",
-        "is_current": true
+        "is_current": false
       },
       {
         "language": "English",
@@ -70,6 +70,13 @@
         "event_code": "ET00526306",
         "event_url": "avengers-doomsday-ms-infinity-vsn-3d",
         "is_current": false
+      },
+      {
+        "language": "English",
+        "format": "Select all",
+        "event_code": "*",
+        "event_url": "",
+        "is_current": true
       },
       {
         "language": "Tamil",
@@ -98,11 +105,18 @@
         "event_code": "ET00526312",
         "event_url": "avengers-doomsday-ms-infinity-vsn-3dtamil",
         "is_current": false
+      },
+      {
+        "language": "Tamil",
+        "format": "Select all",
+        "event_code": "*",
+        "event_url": "",
+        "is_current": false
       }
     ]
   },
   "20261206234047": {
-    "name": "Ramayana_20261206234047 (Tamil 2D)",
+    "name": "Ramayana_20261206234047 (Tamil All)",
     "url": "https://in.bookmyshow.com/movies/chennai/ramayana-tamil/ET00518313",
     "dates": [
       "20261207",
@@ -134,13 +148,6 @@
     "discovered_variants": [
       {
         "language": "Hindi",
-        "format": "2D",
-        "event_code": "ET00451914",
-        "event_url": "ramayana",
-        "is_current": false
-      },
-      {
-        "language": "Hindi",
         "format": "3D",
         "event_code": "ET00493076",
         "event_url": "ramayana-3dhindi",
@@ -151,7 +158,7 @@
         "format": "2D",
         "event_code": "ET00518313",
         "event_url": "ramayana-tamil",
-        "is_current": true
+        "is_current": false
       },
       {
         "language": "Tamil",
@@ -175,6 +182,13 @@
         "is_current": false
       },
       {
+        "language": "Tamil",
+        "format": "Select all",
+        "event_code": "*",
+        "event_url": "",
+        "is_current": true
+      },
+      {
         "language": "Telugu",
         "format": "3D",
         "event_code": "ET00523155",
@@ -186,7 +200,7 @@
       "ET00518313": 2581
     },
     "topic_titles": {
-      "2581": "Ramayana (Tamil 2D)"
+      "2581": "Ramayana (Tamil All)"
     }
   }
 }
