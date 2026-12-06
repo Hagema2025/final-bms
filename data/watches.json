@@ -115,41 +115,6 @@
     "status_msg_id": 2075,
     "budget_only": true
   },
-  "20261206182112": {
-    "name": "AvengersDoomsdayEnglish_20261206182112",
-    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
-    "dates": {
-      "20261217": [],
-      "20261218": [],
-      "20261219": [],
-      "20261220": []
-    },
-    "theatre": [
-      "MAYAJAAL Multiplex: ECR, Chennai",
-      "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
-      "PVR: Heritage RSL ECR, Chennai",
-      "Rakki Cinemas: OMR, Kelambakkam",
-      "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos"
-    ],
-    "autolock_theatres": {
-      "MAYAJAAL Multiplex: ECR, Chennai": false,
-      "Miraj Cinemas: Sekaran Mall, Perrumbakkam": false,
-      "PVR: Heritage RSL ECR, Chennai": false,
-      "Rakki Cinemas: OMR, Kelambakkam": true,
-      "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos": false
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "English",
-      "Tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 2511,
-    "summary_msg_id": 2513,
-    "status_msg_id": 2514,
-    "budget_only": true
-  },
   "20261206183801": {
     "name": "Ramayana_20261206183801",
     "url": "https://in.bookmyshow.com/movies/chennai/ramayana/ET00451914",
