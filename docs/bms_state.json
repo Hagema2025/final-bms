@@ -139,7 +139,7 @@
         "date": "20261217",
         "cat": "PRIME",
         "price": "223.80",
-        "status": "3",
+        "status": "2",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47425",
@@ -243,30 +243,6 @@
   },
   "MakkalKaavalan_20261206011124 (Tamil 2D)": {
     "shows": {
-      "INTO|93812|20261206|CLUB": {
-        "venue": "INOX: The Marina Mall, OMR",
-        "time": "12:40 PM",
-        "date": "20261206",
-        "cat": "CLUB",
-        "price": "183.80",
-        "status": "1",
-        "screen": "",
-        "vcode": "INTO",
-        "sid": "93812",
-        "missing_count": 0
-      },
-      "INTO|93812|20261206|EXECUTIVE": {
-        "venue": "INOX: The Marina Mall, OMR",
-        "time": "12:40 PM",
-        "date": "20261206",
-        "cat": "EXECUTIVE",
-        "price": "54.35",
-        "status": "0",
-        "screen": "",
-        "vcode": "INTO",
-        "sid": "93812",
-        "missing_count": 0
-      },
       "INTO|93845|20261206|CLUB": {
         "venue": "INOX: The Marina Mall, OMR",
         "time": "03:10 PM",
