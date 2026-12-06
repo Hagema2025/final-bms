@@ -79,7 +79,7 @@
         "date": "20261217",
         "cat": "CLASSIC",
         "price": "101.74",
-        "status": "3",
+        "status": "2",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47428",
@@ -214,8 +214,7 @@
       "20261221": "AVAILABLE",
       "20261222": "AVAILABLE",
       "20261223": "AVAILABLE"
-    },
-    "autolock_notified": {}
+    }
   },
   "AvengersDoomsday_20261206193612 (English 2D) (English MS - Infinity Vision)": {
     "shows": {},
@@ -345,7 +344,7 @@
         "date": "20261217",
         "cat": "CLASSIC",
         "price": "94.35",
-        "status": "3",
+        "status": "2",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47425",
