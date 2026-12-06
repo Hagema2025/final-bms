@@ -778,7 +778,7 @@ def _fetch_bms_uncached(
     }
 
     # Introduce a polite, random delay before every request to avoid 403 blocks
-    time.sleep(random.uniform(3.0, 6.0))
+    time.sleep(random.uniform(2.0, 5.0))
 
     for attempt in range(1, max_retries + 1):
         try:
@@ -811,19 +811,14 @@ def _fetch_bms_uncached(
             )
 
             if response.status_code in [403, 429]:
-                retry_after = response.headers.get("Retry-After")
-                if(retry_after):
-                   print(f"Retry after provided by bms:{retry_after}")
-
-                # Exponential backoff on rate limits/blocks
-                try:
-                  wait_time = int(retry_after) if retry_after else [15, 20, 25][attempt - 1]
-                except (ValueError, TypeError):
-                  wait_time = [15, 20, 25][attempt - 1]
+                retry_delays = [5, 10, 15]
 
                 if attempt < max_retries:
-                    print(f"  ⏳ Rate limited. Waiting {wait_time}s...")
-                    time.sleep(wait_time)
+                 wait_time = retry_delays[min(attempt - 1, len(retry_delays) - 1)]
+                 print(f"  ⏳ Rate limited. Waiting {wait_time}s before retry...")
+                 time.sleep(wait_time)
+
+                
             else:
                   time.sleep(3)
 
