@@ -1648,6 +1648,9 @@ def send_autolock_ntfy(
             f"https://in.bookmyshow.com/movies/{region_slug}/seat-layout/"
             f"{event_code}/{venue_code}/{session_id}/{date_code}"
         )
+        format_match = re.search(r"\b(2D|3D)\b", label, re.IGNORECASE)
+        show_format = format_match.group(1).upper() if format_match else "2D"
+        ntfy_message = f"FORMAT={show_format}\n{seat_url}"
         headers = {
             "Title": (
                 f"{movie_name} | {change.get('venue', '')} | "
@@ -1661,7 +1664,7 @@ def send_autolock_ntfy(
         try:
             response = requests.post(
                 ntfy_url,
-                data=seat_url.encode("utf-8"),
+                data=ntfy_message.encode("utf-8"),
                 headers=headers,
                 timeout=10,
             )
