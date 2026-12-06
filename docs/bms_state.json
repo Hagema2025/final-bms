@@ -91,7 +91,7 @@
         "date": "20261217",
         "cat": "PRIME",
         "price": "250.98",
-        "status": "1",
+        "status": "0",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47429",
@@ -296,7 +296,7 @@
         "date": "20261217",
         "cat": "CLASSIC",
         "price": "94.35",
-        "status": "0",
+        "status": "1",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47375",
@@ -308,7 +308,7 @@
         "date": "20261217",
         "cat": "PRIME",
         "price": "223.80",
-        "status": "2",
+        "status": "1",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47382",
@@ -1032,7 +1032,8 @@
       "20261222": "AVAILABLE",
       "20261223": "AVAILABLE",
       "20261224": "AVAILABLE"
-    }
+    },
+    "autolock_notified": {}
   },
   "AvengersDoomsday_20261206193612 (English 2D) (Tamil MS - Infinity Vision)": {
     "shows": {},
@@ -1056,6 +1057,111 @@
       "20261221": "NOT_OPEN",
       "20261222": "NOT_OPEN",
       "20261223": "NOT_OPEN"
+    }
+  },
+  "Ramayana_20261206210744 (Tamil 2D)": {
+    "shows": {},
+    "dates": {
+      "20261206": "AVAILABLE",
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "NOT_OPEN",
+      "20261212": "NOT_OPEN"
+    }
+  },
+  "Ramayana_20261206210744 (Tamil 2D) (Tamil 3D)": {
+    "shows": {
+      "RAKK|6365|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6365|20261207|Elite+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "Elite+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6365|20261207|LOUNGER+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "LOUNGER+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|Elite+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "Elite+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|LOUNGER+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "LOUNGER+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      }
+    },
+    "dates": {
+      "20261206": "AVAILABLE",
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    },
+    "autolock_notified": {
+      "ET00523997|RAKK|6365|20261207": "2026-12-06T21:12:06.039398+05:30",
+      "ET00523997|RAKK|6377|20261207": "2026-12-06T21:12:08.142756+05:30"
     }
   }
 }

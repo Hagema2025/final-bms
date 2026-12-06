@@ -160,33 +160,6 @@
     },
     "expired_notified": true
   },
-  "20261206183801": {
-    "name": "Ramayana_20261206183801",
-    "url": "https://in.bookmyshow.com/movies/chennai/ramayana/ET00451914",
-    "dates": [
-      "20261207"
-    ],
-    "theatre": [
-      "rakki cinemas: omr, kelambakkam"
-    ],
-    "autolock_theatres": {
-      "Rakki Cinemas: OMR, Kelambakkam": true
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "english",
-      "tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 2522,
-    "summary_msg_id": 2524,
-    "status_msg_id": 2525,
-    "budget_only": true,
-    "date_time_map": {
-      "20261207": []
-    }
-  },
   "20261206193612": {
     "name": "AvengersDoomsday_20261206193612 (English 2D)",
     "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
@@ -235,6 +208,43 @@
     "variant_summary_msg_ids": {
       "ET00526289": 2538,
       "ET00526291": 2541
+    }
+  },
+  "20261206210744": {
+    "name": "Ramayana_20261206210744 (Tamil 2D)",
+    "url": "https://in.bookmyshow.com/movies/chennai/ramayana/buytickets/ET00518313/20261206",
+    "dates": [
+      "20261207"
+    ],
+    "theatre": [
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2551,
+    "summary_msg_id": 2553,
+    "status_msg_id": 2554,
+    "budget_only": true,
+    "date_time_map": {
+      "20261207": []
+    },
+    "topic_titles": {
+      "2551": "Ramayana (Tamil 2D)",
+      "2559": "Ramayana (Tamil 3D)"
+    },
+    "variant_threads": {
+      "ET00523997": 2559
+    },
+    "variant_summary_msg_ids": {
+      "ET00523997": 2560
     }
   }
 }
