@@ -79,7 +79,7 @@
         "date": "20261217",
         "cat": "CLASSIC",
         "price": "101.74",
-        "status": "2",
+        "status": "3",
         "screen": "",
         "vcode": "PVHR",
         "sid": "47428",
@@ -1033,8 +1033,7 @@
       "20261222": "AVAILABLE",
       "20261223": "AVAILABLE",
       "20261224": "AVAILABLE"
-    },
-    "autolock_notified": {}
+    }
   },
   "AvengersDoomsday_20261206193612 (English 2D) (Tamil MS - Infinity Vision)": {
     "shows": {},
