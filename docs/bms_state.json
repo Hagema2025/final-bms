@@ -1,16 +1,4 @@
 {
-  "AvengersDoomsday_20261206193612 (English 2D)": {
-    "shows": {},
-    "dates": {
-      "20261217": "AVAILABLE",
-      "20261218": "BOOKABLE",
-      "20261219": "AVAILABLE",
-      "20261220": "AVAILABLE",
-      "20261221": "NOT_OPEN",
-      "20261222": "NOT_OPEN",
-      "20261223": "NOT_OPEN"
-    }
-  },
   "AvengersDoomsday_20261206193612 (English 2D) (English 3D)": {
     "shows": {
       "PVHR|47426|20261217|PRIME": {
@@ -1058,18 +1046,6 @@
       "20261223": "NOT_OPEN"
     }
   },
-  "Ramayana_20261206210744 (Tamil 2D)": {
-    "shows": {},
-    "dates": {
-      "20261206": "AVAILABLE",
-      "20261207": "BOOKABLE",
-      "20261208": "AVAILABLE",
-      "20261209": "AVAILABLE",
-      "20261210": "AVAILABLE",
-      "20261211": "NOT_OPEN",
-      "20261212": "NOT_OPEN"
-    }
-  },
   "Ramayana_20261206210744 (Tamil 2D) (Tamil 3D)": {
     "shows": {
       "RAKK|6365|20261207|Premium+3D": {
@@ -1161,6 +1137,506 @@
     "autolock_notified": {
       "ET00523997|RAKK|6365|20261207": "2026-12-06T21:12:06.039398+05:30",
       "ET00523997|RAKK|6377|20261207": "2026-12-06T21:12:08.142756+05:30"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All) (English 2D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All) (English 3D)": {
+    "shows": {
+      "PVHR|47426|20261217|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "12:50 PM",
+        "date": "20261217",
+        "cat": "PRIME",
+        "price": "250.98",
+        "status": "SOLD OUT",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47426",
+        "missing_count": 0
+      },
+      "PVHR|47426|20261217|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "12:50 PM",
+        "date": "20261217",
+        "cat": "CLASSIC",
+        "price": "101.74",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47426",
+        "missing_count": 0
+      },
+      "PVHR|47427|20261217|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "04:15 PM",
+        "date": "20261217",
+        "cat": "PRIME",
+        "price": "250.98",
+        "status": "SOLD OUT",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47427",
+        "missing_count": 0
+      },
+      "PVHR|47427|20261217|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "04:15 PM",
+        "date": "20261217",
+        "cat": "CLASSIC",
+        "price": "101.74",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47427",
+        "missing_count": 0
+      },
+      "PVHR|47428|20261217|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "07:40 PM",
+        "date": "20261217",
+        "cat": "PRIME",
+        "price": "250.98",
+        "status": "SOLD OUT",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47428",
+        "missing_count": 0
+      },
+      "PVHR|47428|20261217|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "07:40 PM",
+        "date": "20261217",
+        "cat": "CLASSIC",
+        "price": "101.74",
+        "status": "2",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47428",
+        "missing_count": 0
+      },
+      "PVHR|47429|20261217|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "11:05 PM",
+        "date": "20261217",
+        "cat": "PRIME",
+        "price": "250.98",
+        "status": "SOLD OUT",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47429",
+        "missing_count": 0
+      },
+      "PVHR|47429|20261217|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "11:05 PM",
+        "date": "20261217",
+        "cat": "CLASSIC",
+        "price": "101.74",
+        "status": "ALMOST FULL",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47429",
+        "missing_count": 0
+      },
+      "PVHR|47430|20261218|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "01:05 PM",
+        "date": "20261218",
+        "cat": "PRIME",
+        "price": "250.98",
+        "status": "ALMOST FULL",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47430",
+        "missing_count": 0
+      },
+      "PVHR|47430|20261218|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "01:05 PM",
+        "date": "20261218",
+        "cat": "CLASSIC",
+        "price": "101.74",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47430",
+        "missing_count": 0
+      },
+      "PVHR|47431|20261218|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "04:30 PM",
+        "date": "20261218",
+        "cat": "PRIME",
+        "price": "250.98",
+        "status": "ALMOST FULL",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47431",
+        "missing_count": 0
+      },
+      "PVHR|47431|20261218|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "04:30 PM",
+        "date": "20261218",
+        "cat": "CLASSIC",
+        "price": "101.74",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47431",
+        "missing_count": 0
+      },
+      "PVHR|47392|20261218|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "07:55 PM",
+        "date": "20261218",
+        "cat": "PRIME",
+        "price": "250.98",
+        "status": "ALMOST FULL",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47392",
+        "missing_count": 0
+      },
+      "PVHR|47392|20261218|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "07:55 PM",
+        "date": "20261218",
+        "cat": "CLASSIC",
+        "price": "101.74",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47392",
+        "missing_count": 0
+      },
+      "PVHR|47393|20261218|PRIME": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "11:20 PM",
+        "date": "20261218",
+        "cat": "PRIME",
+        "price": "250.98",
+        "status": "ALMOST FULL",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47393",
+        "missing_count": 0
+      },
+      "PVHR|47393|20261218|CLASSIC": {
+        "venue": "PVR: Heritage RSL ECR, Chennai",
+        "time": "11:20 PM",
+        "date": "20261218",
+        "cat": "CLASSIC",
+        "price": "101.74",
+        "status": "3",
+        "screen": "",
+        "vcode": "PVHR",
+        "sid": "47393",
+        "missing_count": 0
+      }
+    },
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    },
+    "autolock_notified": {}
+  },
+  "AvengersDoomsday_20261206193612 (English All) (English MS - Infinity Vision)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All) (English MS-Infinity Vsn 3d)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All) (Tamil 2D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All) (Tamil 3D)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All) (Tamil MS - Infinity Vision)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All) (Tamil MS-Infinity Vsn 3d)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "AvengersDoomsday_20261206193612 (English All) (Tamil Select all)": {
+    "shows": {},
+    "dates": {
+      "20261217": "AVAILABLE",
+      "20261218": "BOOKABLE",
+      "20261219": "AVAILABLE",
+      "20261220": "AVAILABLE",
+      "20261221": "AVAILABLE",
+      "20261222": "AVAILABLE",
+      "20261223": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261206210744 (Tamil All)": {
+    "shows": {},
+    "dates": {
+      "20261206": "AVAILABLE",
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261206210744 (Tamil All) (Tamil 2D)": {
+    "shows": {},
+    "dates": {
+      "20261206": "AVAILABLE",
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    }
+  },
+  "Ramayana_20261206210744 (Tamil All) (Tamil 3D)": {
+    "shows": {
+      "RAKK|6365|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6365|20261207|Elite+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "Elite+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6365|20261207|LOUNGER+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "11:30 AM",
+        "date": "20261207",
+        "cat": "LOUNGER+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6365",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|Elite+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "Elite+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      },
+      "RAKK|6377|20261207|LOUNGER+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "10:05 PM",
+        "date": "20261207",
+        "cat": "LOUNGER+3D",
+        "price": "200.00",
+        "status": "3",
+        "screen": "SCREEN 5",
+        "vcode": "RAKK",
+        "sid": "6377",
+        "missing_count": 0
+      }
+    },
+    "dates": {
+      "20261206": "AVAILABLE",
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    },
+    "autolock_notified": {
+      "ET00523997|RAKK|6377|20261207": "2026-12-06T23:01:51.847050+05:30",
+      "ET00523997|RAKK|6365|20261207": "2026-12-06T23:01:53.958948+05:30"
+    }
+  },
+  "Ramayana_20261206210744 (Tamil All) (Tamil EPIQ 3D)": {
+    "shows": {
+      "RAKK|6374|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "03:00 PM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "300.00",
+        "status": "3",
+        "screen": "EPIQ",
+        "vcode": "RAKK",
+        "sid": "6374",
+        "missing_count": 0
+      },
+      "RAKK|6363|20261207|Premium+3D": {
+        "venue": "Rakki Cinemas: OMR, Kelambakkam",
+        "time": "06:50 PM",
+        "date": "20261207",
+        "cat": "Premium+3D",
+        "price": "300.00",
+        "status": "3",
+        "screen": "EPIQ",
+        "vcode": "RAKK",
+        "sid": "6363",
+        "missing_count": 0
+      }
+    },
+    "dates": {
+      "20261206": "AVAILABLE",
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
+    },
+    "autolock_notified": {
+      "ET00524790|RAKK|6363|20261207": "2026-12-06T23:01:57.065206+05:30",
+      "ET00524790|RAKK|6374|20261207": "2026-12-06T23:01:59.168494+05:30"
+    }
+  },
+  "Ramayana_20261206210744 (Tamil All) (Tamil IMAX 3D)": {
+    "shows": {},
+    "dates": {
+      "20261206": "AVAILABLE",
+      "20261207": "BOOKABLE",
+      "20261208": "AVAILABLE",
+      "20261209": "AVAILABLE",
+      "20261210": "AVAILABLE",
+      "20261211": "AVAILABLE",
+      "20261212": "AVAILABLE",
+      "20261213": "AVAILABLE",
+      "20261214": "AVAILABLE",
+      "20261215": "AVAILABLE",
+      "20261216": "AVAILABLE"
     }
   }
 }

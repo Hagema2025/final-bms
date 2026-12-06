@@ -161,7 +161,7 @@
     "expired_notified": true
   },
   "20261206193612": {
-    "name": "AvengersDoomsday_20261206193612 (English 2D)",
+    "name": "AvengersDoomsday_20261206193612 (English All)",
     "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
     "dates": [
       "20261217",
@@ -197,7 +197,7 @@
       "20261218": []
     },
     "topic_titles": {
-      "2530": "Avengers: Doomsday (English 2D)",
+      "2530": "Avengers: Doomsday (English All)",
       "2537": "Avengers: Doomsday (English 3D)",
       "2540": "Avengers: Doomsday (Tamil 3D)"
     },
@@ -211,7 +211,7 @@
     }
   },
   "20261206210744": {
-    "name": "Ramayana_20261206210744 (Tamil 2D)",
+    "name": "Ramayana_20261206210744 (Tamil All)",
     "url": "https://in.bookmyshow.com/movies/chennai/ramayana/buytickets/ET00518313/20261206",
     "dates": [
       "20261207"
@@ -237,14 +237,17 @@
       "20261207": []
     },
     "topic_titles": {
-      "2551": "Ramayana (Tamil 2D)",
-      "2559": "Ramayana (Tamil 3D)"
+      "2551": "Ramayana (Tamil All)",
+      "2559": "Ramayana (Tamil 3D)",
+      "2571": "Ramayana (Tamil EPIQ 3D)"
     },
     "variant_threads": {
-      "ET00523997": 2559
+      "ET00523997": 2559,
+      "ET00524790": 2571
     },
     "variant_summary_msg_ids": {
-      "ET00523997": 2560
+      "ET00523997": 2560,
+      "ET00524790": 2572
     }
   }
 }
