@@ -1,1 +1,35 @@
-{}
+{
+  "20261206233539": {
+    "name": "AvengersDoomsdayEnglish_20261206233539",
+    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
+    "dates": {
+      "20261217": [],
+      "20261218": [],
+      "20261219": [],
+      "20261220": []
+    },
+    "theatre": [
+      "MAYAJAAL Multiplex: ECR, Chennai",
+      "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+      "Rakki Cinemas: OMR, Kelambakkam",
+      "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos"
+    ],
+    "autolock_theatres": {
+      "MAYAJAAL Multiplex: ECR, Chennai": false,
+      "Miraj Cinemas: Sekaran Mall, Perrumbakkam": false,
+      "Rakki Cinemas: OMR, Kelambakkam": true,
+      "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos": false
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "English",
+      "Tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2575,
+    "summary_msg_id": 2577,
+    "status_msg_id": 2578,
+    "budget_only": true
+  }
+}
