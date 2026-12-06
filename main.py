@@ -1681,7 +1681,7 @@ def send_autolock_ntfy(
         except Exception as exc:
             print(f"  ⚠️ Autolock ntfy error: {exc}")
 
-        time.sleep(0.3)
+        time.sleep(2)
 
 
 def send_removed_shows_telegram(
