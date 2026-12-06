@@ -114,35 +114,5 @@
     "summary_msg_id": 2074,
     "status_msg_id": 2075,
     "budget_only": true
-  },
-  "20261206005942": {
-    "name": "DunePartThree_20261206005942",
-    "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three/ET00491771",
-    "dates": {
-      "20261218": [
-        "night"
-      ],
-      "20261219": [],
-      "20261220": []
-    },
-    "theatre": [
-      "INOX: The Marina Mall, OMR",
-      "Rakki Cinemas: OMR, Kelambakkam"
-    ],
-    "autolock_theatres": {
-      "INOX: The Marina Mall, OMR": true,
-      "Rakki Cinemas: OMR, Kelambakkam": true
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "English",
-      "Tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 2457,
-    "summary_msg_id": 2459,
-    "status_msg_id": 2460,
-    "budget_only": true
   }
 }
