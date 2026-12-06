@@ -227,6 +227,11 @@ API_URL = (
     "showtimes-by-event/primary-dynamic"
 )
 
+API_URL_V5 = (
+    "https://in.bookmyshow.com/api/movies-data/v5/"
+    "showtimes-by-event/primary-dynamic"
+)
+
 
 # ======================================================================
 # DATA CLASSES
@@ -721,12 +726,40 @@ def resolve_region(slug):
 
 _FETCH_CACHE = {}
 
+
+def _variant_language(show_name):
+    """Return the language from labels such as 'Movie (Tamil 3D)'."""
+    match = re.search(
+        r"\((English|Tamil|Telugu|Hindi|Malayalam|Kannada|Marathi|Bengali)\b",
+        str(show_name),
+        re.IGNORECASE,
+    )
+    return match.group(1).lower() if match else ""
+
+
+def _cache_family(show_name, event_code):
+    """Keep sibling variants together without sharing cache across movies."""
+    label = re.sub(
+        r"(?:\s*\((?:English|Tamil|Telugu|Hindi|Malayalam|Kannada|Marathi|Bengali)\b[^)]*\))+\s*$",
+        "",
+        str(show_name),
+        flags=re.IGNORECASE,
+    ).strip()
+    return label or str(event_code)
+
 def fetch_bms(event_code, date_code, region_code, region_slug, lat, lon, geohash, show_name, max_retries=3):
-    key = (event_code, date_code or "", region_code)
+    language = _variant_language(show_name)
+    if language:
+        key = ("v5", _cache_family(show_name, event_code), language, date_code or "", region_code)
+    else:
+        key = ("v4", event_code, date_code or "", region_code)
     if key in _FETCH_CACHE:
         print(f"  ♻️ Cache hit for {event_code} {date_code or '(default)'} (saved 1 API call)")
         return _FETCH_CACHE[key]
-    data = _fetch_bms_uncached(event_code, date_code, region_code, region_slug, lat, lon, geohash, show_name, max_retries)
+    data = _fetch_bms_uncached(
+        event_code, date_code, region_code, region_slug, lat, lon, geohash,
+        show_name, max_retries, language=language,
+    )
     if data is not None:
        _FETCH_CACHE[key] = data 
     return data
@@ -741,6 +774,7 @@ def _fetch_bms_uncached(
     geohash,
     show_name,  # <-- ADDED THIS PARAMETER
     max_retries=3,
+    language="",
 ):
     headers = {
         "User-Agent": (
@@ -764,18 +798,35 @@ def _fetch_bms_uncached(
         "x-lsid": "",
     }
 
-    params = {
-        "eventCode": event_code,
-        "dateCode": date_code or "",
-        "isDesktop": "true",
-        "regionCode": region_code,
-        "xLocationShared": "false",
-        "memberId": "",
-        "lsId": "",
-        "subCode": "",
-        "lat": lat,
-        "lon": lon,
-    }
+    if language:
+        request_url = API_URL_V5
+        params = {
+            "etCodes": "*",
+            "dateCode": date_code or "",
+            "isDesktop": "true",
+            "regionCode": region_code,
+            "xLocationShared": "false",
+            "memberId": "",
+            "lsId": "",
+            "subCode": "",
+            "appCode": "WEB",
+            "language": language,
+            "refEventCode": event_code,
+        }
+    else:
+        request_url = API_URL
+        params = {
+            "eventCode": event_code,
+            "dateCode": date_code or "",
+            "isDesktop": "true",
+            "regionCode": region_code,
+            "xLocationShared": "false",
+            "memberId": "",
+            "lsId": "",
+            "subCode": "",
+            "lat": lat,
+            "lon": lon,
+        }
 
     # Introduce a polite, random delay before every request to avoid 403 blocks
     time.sleep(random.uniform(2.0, 5.0))
@@ -783,7 +834,7 @@ def _fetch_bms_uncached(
     for attempt in range(1, max_retries + 1):
         try:
             response = requests.get(
-                API_URL,
+                request_url,
                 headers=headers,
                 params=params,
                 impersonate="chrome",
@@ -1025,143 +1076,123 @@ def parse_dates(data):
 # SHOW PARSER
 # ======================================================================
 
-def parse_shows(data):
+def _category_status(value):
+    """Map v5 availability labels to the watcher's existing status codes."""
+    text = str(value or "").strip().upper()
+    if text in {"AVAILABLE", "AVL", "3"}:
+        return "3"
+    if "FEW" in text or text == "1":
+        return "1"
+    if "FAST" in text or "FILL" in text or text == "2":
+        return "2"
+    if text in {"SOLD", "UNAVAILABLE", "0"}:
+        return "0"
+    return text
 
-    shows = []
 
-    widgets = (
-        data.get("data", {})
-        .get("showtimeWidgets", [])
+def _v5_categories(showtime):
+    """Extract ticket categories exposed in v5's showtime detail sheet."""
+    sheet = (
+        showtime.get("customGestureCTA", {})
+        .get("additionalData", {})
+        .get("bottomSheetData", {})
     )
+    categories = []
+    for widget in sheet.get("widgets", []):
+        values = widget.get("variableData", {})
+        name = str(values.get("seatType", "")).strip()
+        if not name:
+            continue
+        raw_price = str(values.get("seatCost", "0"))
+        price_match = re.search(r"[\d,]+(?:\.\d+)?", raw_price)
+        price = price_match.group(0).replace(",", "") if price_match else "0"
+        categories.append(
+            CatInfo(
+                name=name,
+                price=price,
+                status=_category_status(values.get("seatAvalibility", "")),
+            )
+        )
+    return categories
+
+
+def parse_shows(data, event_code=None):
+    """Parse v4 event cards or v5 venue sections, optionally filtering a variant."""
+    shows = []
+    widgets = data.get("data", {}).get("showtimeWidgets", [])
 
     for widget in widgets:
-
-        if widget.get(
-            "type"
-        ) != "groupList":
+        if widget.get("type") != "groupList":
             continue
-
         for group in widget.get("data", []):
-
-            if group.get(
-                "type"
-            ) != "venueGroup":
+            if group.get("type") != "venueGroup":
                 continue
-
             for card in group.get("data", []):
-
-                if card.get(
-                    "type"
-                ) != "venue-card":
+                if card.get("type") != "venue-card":
                     continue
 
-                additional = card.get(
-                    "additionalData",
-                    {},
-                )
+                venue_data = card.get("additionalData", {})
+                venue_name = venue_data.get("venueName", "Unknown")
+                venue_code = venue_data.get("venueCode", "")
+                sections = card.get("showtimesSections")
 
-                venue_name = additional.get(
-                    "venueName",
-                    "Unknown",
-                )
+                # v5 groups shows by format/eventCode inside each venue.
+                if isinstance(sections, list):
+                    event_sections = [
+                        section for section in sections
+                        if not event_code
+                        or str(section.get("additionalData", {}).get("eventCode", "")) == str(event_code)
+                    ]
+                    showtimes = [
+                        (showtime, section)
+                        for section in event_sections
+                        for showtime in section.get("showtimes", [])
+                    ]
+                else:
+                    # v4 returns showtimes directly on the venue card.
+                    showtimes = [(showtime, None) for showtime in card.get("showtimes", [])]
 
-                venue_code = additional.get(
-                    "venueCode",
-                    "",
-                )
-
-                for showtime in card.get(
-                    "showtimes",
-                    [],
-                ):
-
-                    show_additional = (
-                        showtime.get(
-                            "additionalData",
-                            {},
-                        )
-                    )
-
+                for showtime, section in showtimes:
+                    extra = showtime.get("additionalData", {})
+                    cutoff = str(extra.get("cutOffDateTime", ""))
                     date_code = str(
-                        show_additional.get(
-                            "showDateCode",
-                            "",
-                        )
-                        or show_additional.get(
-                            "dateCode",
-                            "",
-                        )
+                        extra.get("showDateCode", "") or extra.get("dateCode", "")
                     ).strip()
-
-                    cutoff = show_additional.get(
-                        "cutOffDateTime",
-                        "",
-                    )
-
-                    if (
-                        not date_code
-                        and re.match(
-                            r"^\d{8}",
-                            cutoff,
-                        )
-                    ):
+                    if not date_code and re.match(r"^\d{8}", cutoff):
                         date_code = cutoff[:8]
 
+                    analytics = showtime.get("cta", {}).get("analytics", {})
                     show = ShowInfo(
                         venue_code=venue_code,
                         venue_name=venue_name,
-                        session_id=show_additional.get(
-                            "sessionId",
-                            "",
+                        session_id=str(
+                            extra.get("sessionId", "")
+                            or analytics.get("show_session_id", "")
                         ),
                         date_code=date_code,
-                        time=showtime.get(
-                            "title",
-                            "",
-                        ),
-                        time_code=show_additional.get(
-                            "showTimeCode",
-                            "",
-                        ),
+                        time=str(extra.get("showTime", "") or showtime.get("title", "")),
+                        time_code=str(extra.get("showTimeCode", "")),
                         screen_attr=(
-                            showtime.get(
-                                "screenAttr",
-                                "",
-                            )
-                            or show_additional.get(
-                                "attributes",
-                                "",
-                            )
+                            showtime.get("screenAttr", "")
+                            or extra.get("attributes", "")
+                            or analytics.get("format", "")
                         ),
                     )
 
-                    for category in show_additional.get(
-                        "categories",
-                        [],
-                    ):
-
-                        status = str(
-                            category.get(
-                                "availStatus",
-                                "",
+                    # v4 category shape remains supported. v5 puts category
+                    # availability and prices in customGestureCTA's detail sheet.
+                    categories = extra.get("categories", [])
+                    if categories:
+                        for category in categories:
+                            show.categories.append(
+                                CatInfo(
+                                    name=category.get("priceDesc", ""),
+                                    price=str(category.get("curPrice", "0")),
+                                    status=str(category.get("availStatus", "")),
+                                )
                             )
-                        )
-
-                        show.categories.append(
-                            CatInfo(
-                                name=category.get(
-                                    "priceDesc",
-                                    "",
-                                ),
-                                price=str(
-                                    category.get(
-                                        "curPrice",
-                                        "0",
-                                    )
-                                ),
-                                status=status,
-                            )
-                        )
+                    else:
+                        show.categories = _v5_categories(showtime)
 
                     shows.append(show)
 
@@ -2473,7 +2504,7 @@ def run_event(
                 return state, True, first_full_data
         returned_dates = parse_dates(data)
         all_dates.extend(returned_dates)
-        all_shows.extend(parse_shows(data))
+        all_shows.extend(parse_shows(data, event_code=event_code))
 
 # For the default-date API request, use the dates actually
 # returned by BMS as the successfully checked dates.
