@@ -115,33 +115,6 @@
     "status_msg_id": 2075,
     "budget_only": true
   },
-  "20261204142605": {
-    "name": "AvengersDoomsdayEnglish_20261204142605",
-    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
-    "dates": {
-      "20261217": [
-        "morning"
-      ]
-    },
-    "theatre": [
-      "MAYAJAAL Multiplex: ECR, Chennai",
-      "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
-      "PVR: Heritage RSL ECR, Chennai",
-      "Rakki Cinemas: OMR, Kelambakkam",
-      "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos"
-    ],
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "English",
-      "Tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 2443,
-    "summary_msg_id": 2445,
-    "status_msg_id": 2446,
-    "budget_only": false
-  },
   "20261206005942": {
     "name": "DunePartThree_20261206005942",
     "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three/ET00491771",
