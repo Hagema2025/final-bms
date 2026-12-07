@@ -70,6 +70,10 @@ def _sync_watches(primary_path, checker_path, state):
     for uid, watch in primary.items():
         key = str(uid)
         normalized = _normalize_watch(watch)
+        previous = current.get(key, {})
+        for field in ("variant_threads", "variant_topic_titles", "variant_summary_msg_ids"):
+            if field in previous:
+                normalized[field] = previous[field]
         synced[key] = normalized
         if key not in current:
             print(f"[SYNC] New watch from bot: {normalized.get('name', key)}")
@@ -85,6 +89,14 @@ def _sync_watches(primary_path, checker_path, state):
     temp.write_text(json.dumps(synced, ensure_ascii=False, indent=2), encoding="utf-8")
     os.replace(temp, target)
     return synced
+
+
+def _save_watches(path, watches):
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temp = target.with_suffix(target.suffix + ".tmp")
+    temp.write_text(json.dumps(watches, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(temp, target)
 
 
 def main():
@@ -108,6 +120,8 @@ def main():
             save_state(args.state, state)
         except Exception as exc:
             print(f"[WATCH ERROR] {type(exc).__name__}: {exc}")
+        finally:
+            _save_watches(args.checker_watches, watches)
     print("\nCycle complete.")
 
 
