@@ -24,8 +24,9 @@ language/format/event-code options (including selector analytics). The full
 response is discarded, and saved synopsis data is not used to skip the request
 on the next run. Override this path with `BMS_SYNOPSIS_STATE_FILE`.
 
-State is stored per watch, then language, then format. Each format has a
-`shows` dictionary and a separate `autolock_ntfy` list of show keys, as agreed.
+State is stored per watch, language, format, and date. Each date contains its
+own `shows` dictionary and `autolock_ntfy` list, so expired dates can be cleared
+without rewriting other dates.
 
 `main.py` is the drop-in launcher. Keep the existing `data/watches.json`,
 `.env`, and `data/` / `docs/` folders. Copy `main.py` and the complete
@@ -46,15 +47,30 @@ python -m bms_show_watcher --watches data/bmsWatches.json --state data/v5_watche
 
 Optional environment settings: `BMS_REGION_CODE`, `BMS_REGION_SLUG`,
 `BMS_LATITUDE`, `BMS_LONGITUDE`, `BMS_GEOHASH`, `BMS_REQUEST_DELAY`,
-`BMS_SYNOPSIS_CACHE_SECONDS`, `NTFY_URL`, and `NTFY_AUTOLOCK_TOPIC`.
+`BMS_SYNOPSIS_CACHE_SECONDS`, `BUDGET_MAX_PRICE` (default `130`), `NTFY_URL`,
+and `NTFY_AUTOLOCK_TOPIC`.
 
-The package sends standard new-show/status/price alerts to `NTFY_TOPIC` and
-Telegram when `TELEGRAM_BOT_TOKEN` plus `GROUP_CHAT_ID` (or
+The package sends standard ntfy alerts to `NTFY_TOPIC` for newly discovered
+shows, added or removed categories, removed shows, and showtime changes.
+Availability and price changes are sent to Telegram, when
+`TELEGRAM_BOT_TOKEN` plus `GROUP_CHAT_ID` (or
 `TELEGRAM_CHAT_ID`) are configured. Telegram replies use the watch's existing
 `message_thread_id`. Format topics are created only when a matching show has a
 Telegram alert to send, and their names use the synopsis movie title. Existing
 topic names are updated when they differ. Opted-in autolock links go to
-`NTFY_AUTOLOCK_TOPIC`.
+`NTFY_AUTOLOCK_TOPIC` independently of standard ntfy filtering. Every affected
+show block lists all of that show's current categories, including unchanged
+ones; a removed category is included with ❌. A future show must be absent from
+three successful snapshots before a removal alert is queued. Shows are pruned
+silently after their start time and past dates are removed from saved state.
+With a watch's `budget_only` enabled, Telegram still receives all changes, but
+a batch is silent when no changed category is priced at or below
+`BUDGET_MAX_PRICE`; this only controls Telegram sound. Standard ntfy alerts are
+not budget-filtered. When all dates in an active watch have passed, its state
+and writable
+`data/bmsWatches.json` entry are cleared and one expiry alert with a **Delete
+Topic** button is sent. Closed watches are retained for 14 days, then their
+topics and state are cleaned up.
 
 This watcher reads showtimes and sends alerts. It does not reserve or lock
 seats; the separate Termux worker remains responsible for that. This first
