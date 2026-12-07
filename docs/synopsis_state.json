@@ -134,7 +134,7 @@
     }
   },
   "20261207002740": {
-    "fetched_at": "2026-12-08T01:51:20+05:30",
+    "fetched_at": "2026-12-08T02:01:31+05:30",
     "movie": {
       "event_code": "ET00439706",
       "event_group_code": "EG00437704",
@@ -228,7 +228,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00439706|ET00526306|ET00526289|ET00526287",
+                "event_code": "ET00526306|ET00526287|ET00526289|ET00439706",
                 "format": "all_formats"
               }
             }
@@ -298,7 +298,7 @@
     }
   },
   "20261208003431": {
-    "fetched_at": "2026-12-08T01:51:42+05:30",
+    "fetched_at": "2026-12-08T02:01:53+05:30",
     "movie": {
       "event_code": "ET00451914",
       "event_group_code": "EG00449671",
@@ -432,7 +432,7 @@
     }
   },
   "20261208003604": {
-    "fetched_at": "2026-12-08T01:51:47+05:30",
+    "fetched_at": "2026-12-08T02:01:59+05:30",
     "movie": {
       "event_code": "ET00522201",
       "event_group_code": "EG00519556",
