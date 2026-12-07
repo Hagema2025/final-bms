@@ -1,1 +1,300 @@
-{}
+{
+  "20261207002530": {
+    "fetched_at": "2026-12-07T22:41:25+05:30",
+    "movie": {
+      "event_code": "ET00451914",
+      "event_group_code": "EG00449671",
+      "title": "Ramayana",
+      "genre": "Action|Adventure|Drama",
+      "censor": "U",
+      "release_date": "5 Nov, 2026",
+      "duration": "3h 15m",
+      "languages": [
+        "Hindi",
+        "Telugu",
+        "Malayalam",
+        "Tamil",
+        "Kannada"
+      ],
+      "formats": [
+        "2D",
+        "DOLBY CINEMA 3D",
+        "EPIQ",
+        "DOLBY CINEMA 2D",
+        "2D SCREEN X",
+        "IMAX 2D",
+        "EPIQ 3D",
+        "IMAX 3D",
+        "3D SCREEN X",
+        "3D",
+        "4DX 3D",
+        "ICE 3D",
+        "HDR By Barco",
+        "4DX",
+        "MX4D 3D"
+      ]
+    },
+    "selector": {
+      "title": "Ramayana",
+      "subtitle": "Select language and format",
+      "options": [
+        {
+          "language": "Hindi",
+          "formats": [
+            {
+              "format": "3D",
+              "event_code": "ET00493076",
+              "ref_event_code": "ET00493076",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00451914",
+                "format": "3D"
+              }
+            }
+          ]
+        },
+        {
+          "language": "Tamil",
+          "formats": [
+            {
+              "format": "2D",
+              "event_code": "ET00518313",
+              "ref_event_code": "ET00518313",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00451914",
+                "format": "2D"
+              }
+            },
+            {
+              "format": "3D",
+              "event_code": "ET00523997",
+              "ref_event_code": "ET00523997",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00451914",
+                "format": "3D"
+              }
+            },
+            {
+              "format": "IMAX 3D",
+              "event_code": "ET00523959",
+              "ref_event_code": "ET00523959",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00451914",
+                "format": "IMAX 3D"
+              }
+            },
+            {
+              "format": "EPIQ 3D",
+              "event_code": "ET00524790",
+              "ref_event_code": "ET00524790",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00451914",
+                "format": "EPIQ 3D"
+              }
+            },
+            {
+              "format": "Select all",
+              "event_code": "*",
+              "ref_event_code": "ET00524790",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00518313|ET00523959|ET00524790|ET00523997",
+                "format": "all_formats"
+              }
+            }
+          ]
+        },
+        {
+          "language": "Telugu",
+          "formats": [
+            {
+              "format": "3D",
+              "event_code": "ET00523155",
+              "ref_event_code": "ET00523155",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00451914",
+                "format": "3D"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "20261207002740": {
+    "fetched_at": "2026-12-07T22:41:31+05:30",
+    "movie": {
+      "event_code": "ET00439706",
+      "event_group_code": "EG00437704",
+      "title": "Avengers: Doomsday",
+      "genre": "Action|Adventure|Fantasy|Sci-Fi",
+      "censor": "UA16+",
+      "release_date": "Dec 17, 2026",
+      "duration": "2h 35m",
+      "languages": [
+        "English",
+        "Telugu",
+        "Tamil",
+        "Hindi"
+      ],
+      "formats": [
+        "2D",
+        "3D SCREEN X",
+        "MS InVsn MX4D",
+        "3D",
+        "MS InfVsn 2D",
+        "MS InfVsn ICE 3D",
+        "MS-Infinity Vsn 3d",
+        "EPIQ 3D",
+        "MS InVsn MX4D 3D",
+        "MS - Inf Vsn 4DX 3D",
+        "DOLBY CINEMA 2D",
+        "MS InVsn 3D Screen X",
+        "DOLBY CINEMA 3D",
+        "MS - Infinity Vision",
+        "4DX 3D",
+        "HDR By Barco",
+        "MS InfVsn EPIQ 3D",
+        "MS-InfVsn Dolby 3D"
+      ]
+    },
+    "selector": {
+      "title": "Avengers: Doomsday",
+      "subtitle": "Select language and format",
+      "options": [
+        {
+          "language": "English",
+          "formats": [
+            {
+              "format": "MS-Infinity Vsn 3d",
+              "event_code": "ET00526306",
+              "ref_event_code": "ET00526306",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "MS-Infinity Vsn 3d"
+              }
+            },
+            {
+              "format": "3D",
+              "event_code": "ET00526289",
+              "ref_event_code": "ET00526289",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "3D"
+              }
+            },
+            {
+              "format": "2D",
+              "event_code": "ET00439706",
+              "ref_event_code": "ET00439706",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "2D"
+              }
+            },
+            {
+              "format": "MS - Infinity Vision",
+              "event_code": "ET00526287",
+              "ref_event_code": "ET00526287",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "MS - Infinity Vision"
+              }
+            },
+            {
+              "format": "Select all",
+              "event_code": "*",
+              "ref_event_code": "ET00526287",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00526287|ET00526306|ET00526289|ET00439706",
+                "format": "all_formats"
+              }
+            }
+          ]
+        },
+        {
+          "language": "Tamil",
+          "formats": [
+            {
+              "format": "2D",
+              "event_code": "ET00508620",
+              "ref_event_code": "ET00508620",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "2D"
+              }
+            },
+            {
+              "format": "3D",
+              "event_code": "ET00526291",
+              "ref_event_code": "ET00526291",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "3D"
+              }
+            },
+            {
+              "format": "MS-Infinity Vsn 3d",
+              "event_code": "ET00526312",
+              "ref_event_code": "ET00526312",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "MS-Infinity Vsn 3d"
+              }
+            },
+            {
+              "format": "MS - Infinity Vision",
+              "event_code": "ET00526288",
+              "ref_event_code": "ET00526288",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "MS - Infinity Vision"
+              }
+            },
+            {
+              "format": "Select all",
+              "event_code": "*",
+              "ref_event_code": "ET00526288",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00526312|ET00526291|ET00526288|ET00508620",
+                "format": "all_formats"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

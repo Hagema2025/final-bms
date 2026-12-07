@@ -1,1 +1,77 @@
-{}
+{
+  "20261207002530": {
+    "name": "Ramayana_20261207002530",
+    "url": "https://in.bookmyshow.com/movies/chennai/ramayana/ET00451914",
+    "dates": [
+      "20261207"
+    ],
+    "theatre": [
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2610,
+    "summary_msg_id": 2612,
+    "status_msg_id": 2613,
+    "budget_only": true,
+    "date_time_map": {
+      "20261207": []
+    }
+  },
+  "20261207002740": {
+    "name": "AvengersDoomsdayEnglish_20261207002740",
+    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
+    "dates": [
+      "20261217",
+      "20261218",
+      "20261219",
+      "20261220"
+    ],
+    "theatre": [
+      "mayajaal multiplex: ecr, chennai",
+      "miraj cinemas: sekaran mall, perrumbakkam",
+      "rakki cinemas: omr, kelambakkam",
+      "the vijay park multiplex: injambakkam ecr 4k atmos"
+    ],
+    "autolock_theatres": {
+      "MAYAJAAL Multiplex: ECR, Chennai": false,
+      "Miraj Cinemas: Sekaran Mall, Perrumbakkam": false,
+      "Rakki Cinemas: OMR, Kelambakkam": true,
+      "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos": false
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2616,
+    "summary_msg_id": 2618,
+    "status_msg_id": 2619,
+    "budget_only": true,
+    "date_time_map": {
+      "20261217": [],
+      "20261218": [],
+      "20261219": [],
+      "20261220": []
+    },
+    "variant_threads": {
+      "ET00526291": 2674
+    },
+    "variant_topic_titles": {
+      "ET00526291": "Avengers: Doomsday (Tamil 3D)"
+    },
+    "variant_summary_msg_ids": {
+      "ET00526291": 2675
+    }
+  }
+}
