@@ -182,7 +182,6 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
     client = BmsClient(settings)
     try:
         alert_records = []
-        variant_threads_this_run = {}
         client.warm_page(base_event, referer)
         synopsis = client.fetch_synopsis(base_event, referer)
         if not synopsis:
@@ -190,6 +189,18 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
             return
         variants_by_language = parse_booking_variants(synopsis)
         synopsis_state[str(uid)] = _synopsis_summary(synopsis, now_iso)
+        synopsis_title = synopsis_state[str(uid)]["movie"]["title"] or name
+        existing_threads = watch.get("variant_threads", {})
+        for topic_language, topic_variants in variants_by_language.items():
+            for topic_variant in topic_variants:
+                if str(topic_variant.event_code) in existing_threads:
+                    ensure_variant_topic(
+                        settings,
+                        watch,
+                        topic_variant,
+                        settings.region_slug,
+                        synopsis_title,
+                    )
 
         available_languages = list(variants_by_language)
         if preferred_languages:
@@ -249,15 +260,8 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
 
                 for show in shows:
                     event_key = str(show.event_code)
-                    if event_key not in variant_threads_this_run:
-                        variant_threads_this_run[event_key] = ensure_variant_topic(
-                            settings,
-                            watch,
-                            Variant(show.language, show.format, show.event_code),
-                            settings.region_slug,
-                        )
                     format_state = ensure_format_state(state, uid, _lang_key(language), show.format)
-                    changes, record = record_change(format_state, show, now_iso)
+                    changes, record, category_changes = record_change(format_state, show, now_iso)
                     if changes:
                         print(f"[{'+'.join(changes)}] {language} {show.format} | {show.venue} | {target_date} {show.time} | session={show.session_id}")
                         pending = record.setdefault("pending_alerts", [])
@@ -270,6 +274,7 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
                             pending.append({
                                 "changes": changes,
                                 "show": show.to_dict(),
+                                "category_changes": category_changes,
                                 "channels": pending_channels,
                             })
 
@@ -293,7 +298,11 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
             ntfy_items = [item for item in pending_items if "ntfy" in item[1].get("channels", [])]
             if ntfy_items:
                 delivered = send_change_batch(
-                    settings, watch, [item[1] for item in ntfy_items], channels={"ntfy"}
+                    settings,
+                    watch,
+                    [item[1] for item in ntfy_items],
+                    channels={"ntfy"},
+                    movie_title=synopsis_title,
                 )
                 if "ntfy" in delivered:
                     for _record, pending_event in ntfy_items:
@@ -305,18 +314,17 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
                     continue
                 show_data = pending_event["show"]
                 event_key = str(show_data.get("event_code", ""))
-                thread_id = variant_threads_this_run.get(event_key)
-                if not thread_id:
-                    thread_id = ensure_variant_topic(
-                        settings,
-                        watch,
-                        Variant(
-                            show_data.get("language", ""),
-                            show_data.get("format", ""),
-                            event_key,
-                        ),
-                        settings.region_slug,
-                    )
+                thread_id = ensure_variant_topic(
+                    settings,
+                    watch,
+                    Variant(
+                        show_data.get("language", ""),
+                        show_data.get("format", ""),
+                        event_key,
+                    ),
+                    settings.region_slug,
+                    synopsis_title,
+                )
                 if thread_id:
                     telegram_by_thread.setdefault(thread_id, []).append((_record, pending_event))
 
@@ -327,6 +335,7 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
                     [item[1] for item in items],
                     channels={"telegram"},
                     telegram_thread_id=thread_id,
+                    movie_title=synopsis_title,
                 )
                 if "telegram" in delivered:
                     for _record, pending_event in items:

@@ -46,7 +46,7 @@ def record_show(format_state, show, timestamp):
 
 
 def record_change(format_state, show, timestamp):
-    """Store a show and return its first-sighting or availability/price changes."""
+    """Store a show and return its summary changes and category-level details."""
     shows = format_state.setdefault("shows", {})
     previous = shows.get(show.key)
     is_new = previous is None
@@ -58,12 +58,30 @@ def record_change(format_state, show, timestamp):
         str(item.get("name", "")).casefold(): item for item in show.categories
     }
     changes = []
+    category_changes = []
     if is_new:
         changes.append("NEW")
+        category_changes.extend({
+            "name": item.get("name", ""),
+            "type": "NEW",
+            "old_price": "",
+            "price": item.get("price", ""),
+            "old_status": "",
+            "status": item.get("availability", ""),
+        } for item in show.categories)
     else:
         for key, current in current_categories.items():
             old = old_categories.get(key)
             if not old:
+                category_changes.append({
+                    "name": current.get("name", ""),
+                    "type": "NEW",
+                    "old_price": "",
+                    "price": current.get("price", ""),
+                    "old_status": "",
+                    "status": current.get("availability", ""),
+                })
+                changes.append("NEW")
                 continue
             old_status = str(old.get("availability", "")).casefold()
             new_status = str(current.get("availability", "")).casefold()
@@ -71,17 +89,34 @@ def record_change(format_state, show, timestamp):
                 if any(word in old_status for word in ("sold", "unavailable", "fast", "limited")) and not any(
                     word in new_status for word in ("sold", "unavailable")
                 ):
-                    changes.append("RESTOCKED")
+                    change_type = "RESTOCKED"
                 else:
-                    changes.append("STATUS")
+                    change_type = "STATUS"
+                changes.append(change_type)
+                category_changes.append({
+                    "name": current.get("name", ""),
+                    "type": change_type,
+                    "old_price": old.get("price", ""),
+                    "price": current.get("price", ""),
+                    "old_status": old.get("availability", ""),
+                    "status": current.get("availability", ""),
+                })
             if str(old.get("price", "")) != str(current.get("price", "")):
                 changes.append("PRICE")
+                category_changes.append({
+                    "name": current.get("name", ""),
+                    "type": "PRICE",
+                    "old_price": old.get("price", ""),
+                    "price": current.get("price", ""),
+                    "old_status": old.get("availability", ""),
+                    "status": current.get("availability", ""),
+                })
     record = show.to_dict()
     record["first_seen"] = (previous or {}).get("first_seen", timestamp)
     record["last_seen"] = timestamp
     record["alerted"] = (previous or {}).get("alerted", False)
     shows[show.key] = record
-    return changes, record
+    return changes, record, category_changes
 
 
 def mark_alerted(record, timestamp):

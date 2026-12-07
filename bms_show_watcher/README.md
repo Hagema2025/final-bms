@@ -51,7 +51,10 @@ Optional environment settings: `BMS_REGION_CODE`, `BMS_REGION_SLUG`,
 The package sends standard new-show/status/price alerts to `NTFY_TOPIC` and
 Telegram when `TELEGRAM_BOT_TOKEN` plus `GROUP_CHAT_ID` (or
 `TELEGRAM_CHAT_ID`) are configured. Telegram replies use the watch's existing
-`message_thread_id`. Opted-in autolock links go to `NTFY_AUTOLOCK_TOPIC`.
+`message_thread_id`. Format topics are created only when a matching show has a
+Telegram alert to send, and their names use the synopsis movie title. Existing
+topic names are updated when they differ. Opted-in autolock links go to
+`NTFY_AUTOLOCK_TOPIC`.
 
 This watcher reads showtimes and sends alerts. It does not reserve or lock
 seats; the separate Termux worker remains responsible for that. This first
