@@ -3,6 +3,7 @@
 from dataclasses import replace
 from datetime import datetime
 import re
+from types import SimpleNamespace
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
@@ -14,7 +15,10 @@ from .regions import REGIONS
 from .state_store import (
     ensure_format_state,
     mark_autolock_notified,
+    prune_past_shows,
     record_change,
+    record_missing_shows,
+    remove_saved_show,
     was_autolock_notified,
 )
 
@@ -82,6 +86,113 @@ def _autolock_opted_in(show, watch):
     if isinstance(choices, dict):
         return any(bool(enabled) and str(name).casefold() in show.venue.casefold() for name, enabled in choices.items())
     return any(str(name).casefold() in show.venue.casefold() for name in _clean_list(choices))
+
+
+def _price_is_budget(value, maximum):
+    cleaned = str(value or "").replace(",", "")
+    match = re.search(r"\d+(?:\.\d+)?", cleaned)
+    if not match:
+        return False
+    price = float(match.group(0))
+    return 0 < price <= maximum
+
+
+def _budget_relevant(show, category_changes, maximum):
+    if category_changes:
+        return any(
+            _price_is_budget(change.get("price"), maximum)
+            or _price_is_budget(change.get("old_price"), maximum)
+            for change in category_changes
+        )
+    return any(
+        _price_is_budget(category.get("price"), maximum)
+        for category in (show or {}).get("categories", [])
+    )
+
+
+def _ntfy_change_trigger(changes, show_changes, category_changes):
+    """Standard ntfy covers show/category additions, removals, and time shifts."""
+    return (
+        any(item.get("type") in {"NEW", "TIME_CHANGED"} for item in show_changes)
+        or any(
+            item.get("type") in {"NEW", "CATEGORY_REMOVED"}
+            for item in category_changes
+        )
+        or "SHOW_REMOVED" in changes
+    )
+
+
+def _time_matches_record(record, watch):
+    show = SimpleNamespace(
+        date=str(record.get("date", "")),
+        time=str(record.get("time", "")),
+        time_code=str(record.get("time_code", "")),
+    )
+    return _time_matches(show, watch)
+
+
+def _is_show_in_future(show):
+    if isinstance(show, dict):
+        date_code = str(show.get("date", "")).strip()
+        time_text = str(show.get("time", "")).strip().upper()
+    else:
+        date_code = str(show.date).strip()
+        time_text = str(show.time).strip().upper()
+    time_text = " ".join(time_text.replace("\xa0", " ").split())
+    if not date_code or not time_text:
+        return True
+    for fmt in ("%Y%m%d %I:%M %p", "%Y%m%d %I:%M%p", "%Y%m%d %H:%M"):
+        try:
+            show_time = datetime.strptime(f"{date_code} {time_text}", fmt).replace(
+                tzinfo=ZoneInfo("Asia/Kolkata")
+            )
+            return show_time > datetime.now(ZoneInfo("Asia/Kolkata"))
+        except ValueError:
+            continue
+    return True
+
+
+def _pair_time_changed_sessions(format_state, selected_shows, all_shows, target_date, watch):
+    """Carry a saved show to a new session key when one clear time shift is found."""
+    saved = format_state.setdefault("shows", {})
+    if not selected_shows:
+        return
+    format_name = selected_shows[0].format
+    current_keys = {
+        show.key for show in all_shows
+        if show.date == target_date and show.format.casefold() == format_name.casefold()
+    }
+
+    old_by_location = {}
+    for show_key, record in list(saved.items()):
+        if record.get("date") != target_date or record.get("removed") or show_key in current_keys:
+            continue
+        if not _venue_matches(SimpleNamespace(venue=str(record.get("venue", ""))), watch.get("theatre", [])):
+            continue
+        if not _time_matches_record(record, watch):
+            continue
+        location = (str(record.get("venue_code", "")), str(record.get("screen", "")).casefold())
+        old_by_location.setdefault(location, []).append((show_key, record))
+
+    new_by_location = {}
+    for show in selected_shows:
+        if show.key in saved:
+            continue
+        if not _venue_matches(show, watch.get("theatre", [])):
+            continue
+        location = (show.venue_code, show.screen.casefold())
+        new_by_location.setdefault(location, []).append(show)
+
+    for location, old_shows in old_by_location.items():
+        new_shows = new_by_location.get(location, [])
+        if len(old_shows) != 1 or len(new_shows) != 1:
+            continue
+        old_key, old_record = old_shows[0]
+        new_show = new_shows[0]
+        if str(old_record.get("time", "")).strip() == str(new_show.time or "").strip():
+            continue
+        saved.pop(old_key, None)
+        saved[new_show.key] = old_record
 
 
 def _lang_key(language):
@@ -237,6 +348,10 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
 
             for target_date in target_dates:
                 target_date = str(target_date)
+                today_code = int(datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y%m%d"))
+                if target_date.isdigit() and int(target_date) < today_code:
+                    print(f"[CALENDAR] {language} {target_date}: past date; skipped.")
+                    continue
                 if target_date == default_date:
                     payload = default_data
                 else:
@@ -248,25 +363,52 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
                     if not payload:
                         continue
 
-                shows = parse_v5_shows(payload, language, variants)
+                all_shows = parse_v5_shows(payload, language, variants)
                 shows = [
-                    show for show in shows
+                    show for show in all_shows
                     if show.date == target_date
+                    and _is_show_in_future(show)
                     and _venue_matches(show, watch.get("theatre", []))
                     and _time_matches(show, watch)
                     and _wanted_format(show.format, watch.get("formats", []))
                 ]
                 print(f"[V5] {language} {target_date}: {len(shows)} matching show(s).")
 
+                all_shows_by_format = {}
+                for show in all_shows:
+                    if show.date == target_date:
+                        all_shows_by_format.setdefault(show.format, []).append(show)
+                format_names = set(language_state["formats"]) | set(all_shows_by_format)
+                for format_name in format_names:
+                    if not _wanted_format(format_name, watch.get("formats", [])):
+                        continue
+                    format_state = ensure_format_state(
+                        state, uid, _lang_key(language), format_name, target_date
+                    )
+                    prune_past_shows(format_state, target_date, _is_show_in_future)
+                    _pair_time_changed_sessions(
+                        format_state,
+                        all_shows_by_format.get(format_name, []),
+                        all_shows,
+                        target_date,
+                        watch,
+                    )
+
                 for show in shows:
                     event_key = str(show.event_code)
-                    format_state = ensure_format_state(state, uid, _lang_key(language), show.format)
-                    changes, record, category_changes = record_change(format_state, show, now_iso)
+                    format_state = ensure_format_state(
+                        state, uid, _lang_key(language), show.format, show.date
+                    )
+                    changes, record, category_changes, show_changes = record_change(format_state, show, now_iso)
                     if changes:
                         print(f"[{'+'.join(changes)}] {language} {show.format} | {show.venue} | {target_date} {show.time} | session={show.session_id}")
                         pending = record.setdefault("pending_alerts", [])
                         pending_channels = []
-                        if settings.ntfy_url and settings.ntfy_topic:
+                        if (
+                            settings.ntfy_url
+                            and settings.ntfy_topic
+                            and _ntfy_change_trigger(changes, show_changes, category_changes)
+                        ):
                             pending_channels.append("ntfy")
                         if settings.telegram_bot_token and settings.telegram_chat_id:
                             pending_channels.append("telegram")
@@ -275,11 +417,13 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
                                 "changes": changes,
                                 "show": show.to_dict(),
                                 "category_changes": category_changes,
+                                "show_changes": show_changes,
+                                "budget_relevant": _budget_relevant(
+                                    show.to_dict(), category_changes, settings.budget_max_price
+                                ),
                                 "channels": pending_channels,
                             })
 
-                    for pending_event in record.get("pending_alerts", []):
-                        alert_records.append((record, pending_event))
                     if _autolock_opted_in(show, watch) and not was_autolock_notified(format_state, show.key):
                         seat_url = (
                             f"https://in.bookmyshow.com/movies/{settings.region_slug}/seat-layout/"
@@ -287,6 +431,65 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
                         )
                         if send_autolock_ntfy(settings, name, show, seat_url):
                             mark_autolock_notified(format_state, show.key)
+
+                alert_channels = []
+                if settings.ntfy_url and settings.ntfy_topic:
+                    alert_channels.append("ntfy")
+                if settings.telegram_bot_token and settings.telegram_chat_id:
+                    alert_channels.append("telegram")
+                for format_name in format_names:
+                    if not _wanted_format(format_name, watch.get("formats", [])):
+                        continue
+                    format_state = ensure_format_state(
+                        state, uid, _lang_key(language), format_name, target_date
+                    )
+                    current_keys = {
+                        show.key for show in all_shows
+                        if show.date == target_date and show.format.casefold() == format_name.casefold()
+                    }
+                    missing_events = record_missing_shows(
+                        format_state,
+                        target_date,
+                        current_keys,
+                        now_iso,
+                        alert_channels,
+                        should_track=lambda record: (
+                            _venue_matches(
+                                SimpleNamespace(venue=str(record.get("venue", ""))),
+                                watch.get("theatre", []),
+                            )
+                            and _time_matches_record(record, watch)
+                        ),
+                    )
+                    for record, pending_event in missing_events:
+                        pending_event["budget_relevant"] = _budget_relevant(
+                            pending_event.get("show", {}),
+                            pending_event.get("category_changes", []),
+                            settings.budget_max_price,
+                        )
+                        alert_records.append((record, pending_event))
+
+        # Include retained alerts whose previous delivery failed, including removals.
+        for language_state in watch_state["languages"].values():
+            for format_state in language_state.get("formats", {}).values():
+                for date_state in format_state.get("dates", {}).values():
+                    for record in date_state.get("shows", {}).values():
+                        for pending_event in record.get("pending_alerts", []):
+                            if (
+                                "ntfy" in pending_event.get("channels", [])
+                                and not _ntfy_change_trigger(
+                                    pending_event.get("changes", []),
+                                    pending_event.get("show_changes", []),
+                                    pending_event.get("category_changes", []),
+                                )
+                            ):
+                                pending_event["channels"].remove("ntfy")
+                            pending_event["budget_relevant"] = _budget_relevant(
+                                pending_event.get("show", {}),
+                                pending_event.get("category_changes", []),
+                                settings.budget_max_price,
+                            )
+                            alert_records.append((record, pending_event))
 
         # Batch all pending alerts for this watch to avoid Telegram flood limits.
         unique_pending = {}
@@ -336,6 +539,10 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
                     channels={"telegram"},
                     telegram_thread_id=thread_id,
                     movie_title=synopsis_title,
+                    telegram_silent=(
+                        bool(watch.get("budget_only"))
+                        and not any(item[1].get("budget_relevant") for item in items)
+                    ),
                 )
                 if "telegram" in delivered:
                     for _record, pending_event in items:
@@ -344,5 +551,10 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
             for record, pending_event in pending_items:
                 if not pending_event["channels"]:
                     record["pending_alerts"].remove(pending_event)
+                    if (
+                        "SHOW_REMOVED" in pending_event.get("changes", [])
+                        and not record["pending_alerts"]
+                    ):
+                        remove_saved_show(state, record)
     finally:
         client.close()
