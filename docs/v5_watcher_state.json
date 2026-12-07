@@ -1,1 +1,949 @@
-{}
+{
+  "20261207002740": {
+    "languages": {
+      "English": {
+        "formats": {
+          "MS - Infinity Vision": {
+            "dates": {
+              "20261217": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261218": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261219": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261220": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          },
+          "3D": {
+            "dates": {
+              "20261217": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261218": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261219": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261220": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          },
+          "2D": {
+            "dates": {
+              "20261217": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261218": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261219": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261220": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          },
+          "MS-Infinity Vsn 3d": {
+            "dates": {
+              "20261217": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261218": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261219": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261220": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          }
+        }
+      },
+      "Tamil": {
+        "formats": {
+          "MS - Infinity Vision": {
+            "dates": {
+              "20261217": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261218": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261219": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261220": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          },
+          "3D": {
+            "dates": {
+              "20261217": {
+                "shows": {
+                  "20261217|MCSK|17568": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17568",
+                    "date": "20261217",
+                    "time": "06:45 AM",
+                    "time_code": "0645",
+                    "cutoff": "202612170730",
+                    "availability": "1",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "ALMOST FULL",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261217|MCSK|17563": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17563",
+                    "date": "20261217",
+                    "time": "10:00 AM",
+                    "time_code": "1000",
+                    "cutoff": "202612171045",
+                    "availability": "2",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "FILLING FAST",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "FILLING FAST",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261217|MCSK|17564": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17564",
+                    "date": "20261217",
+                    "time": "01:15 PM",
+                    "time_code": "1315",
+                    "cutoff": "202612171400",
+                    "availability": "2",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261217|MCSK|17565": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17565",
+                    "date": "20261217",
+                    "time": "04:30 PM",
+                    "time_code": "1630",
+                    "cutoff": "202612171715",
+                    "availability": "2",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "FILLING FAST",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "FILLING FAST",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261217|MCSK|17566": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17566",
+                    "date": "20261217",
+                    "time": "07:45 PM",
+                    "time_code": "1945",
+                    "cutoff": "202612172030",
+                    "availability": "1",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "ALMOST FULL",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "ALMOST FULL",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261217|MCSK|17567": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17567",
+                    "date": "20261217",
+                    "time": "11:00 PM",
+                    "time_code": "2300",
+                    "cutoff": "202612172345",
+                    "availability": "2",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "FILLING FAST",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                },
+                "autolock_ntfy": []
+              },
+              "20261218": {
+                "shows": {
+                  "20261218|MCSK|17569": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17569",
+                    "date": "20261218",
+                    "time": "06:45 AM",
+                    "time_code": "0645",
+                    "cutoff": "202612180730",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261218|MCSK|17570": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17570",
+                    "date": "20261218",
+                    "time": "10:00 AM",
+                    "time_code": "1000",
+                    "cutoff": "202612181045",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261218|MCSK|17571": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17571",
+                    "date": "20261218",
+                    "time": "01:15 PM",
+                    "time_code": "1315",
+                    "cutoff": "202612181400",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261218|MCSK|17572": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17572",
+                    "date": "20261218",
+                    "time": "04:30 PM",
+                    "time_code": "1630",
+                    "cutoff": "202612181715",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261218|MCSK|17573": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17573",
+                    "date": "20261218",
+                    "time": "07:45 PM",
+                    "time_code": "1945",
+                    "cutoff": "202612182030",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261218|MCSK|17574": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17574",
+                    "date": "20261218",
+                    "time": "11:00 PM",
+                    "time_code": "2300",
+                    "cutoff": "202612182345",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                },
+                "autolock_ntfy": []
+              },
+              "20261219": {
+                "shows": {
+                  "20261219|MCSK|17575": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17575",
+                    "date": "20261219",
+                    "time": "06:45 AM",
+                    "time_code": "0645",
+                    "cutoff": "202612190730",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|MCSK|17576": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17576",
+                    "date": "20261219",
+                    "time": "10:00 AM",
+                    "time_code": "1000",
+                    "cutoff": "202612191045",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|MCSK|17577": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17577",
+                    "date": "20261219",
+                    "time": "01:15 PM",
+                    "time_code": "1315",
+                    "cutoff": "202612191400",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|MCSK|17578": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17578",
+                    "date": "20261219",
+                    "time": "04:30 PM",
+                    "time_code": "1630",
+                    "cutoff": "202612191715",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|MCSK|17579": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17579",
+                    "date": "20261219",
+                    "time": "07:45 PM",
+                    "time_code": "1945",
+                    "cutoff": "202612192030",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|MCSK|17580": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17580",
+                    "date": "20261219",
+                    "time": "11:00 PM",
+                    "time_code": "2300",
+                    "cutoff": "202612192345",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                },
+                "autolock_ntfy": []
+              },
+              "20261220": {
+                "shows": {
+                  "20261220|MCSK|17581": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17581",
+                    "date": "20261220",
+                    "time": "06:45 AM",
+                    "time_code": "0645",
+                    "cutoff": "202612200730",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261220|MCSK|17582": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17582",
+                    "date": "20261220",
+                    "time": "10:00 AM",
+                    "time_code": "1000",
+                    "cutoff": "202612201045",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261220|MCSK|17583": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17583",
+                    "date": "20261220",
+                    "time": "01:15 PM",
+                    "time_code": "1315",
+                    "cutoff": "202612201400",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261220|MCSK|17584": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17584",
+                    "date": "20261220",
+                    "time": "04:30 PM",
+                    "time_code": "1630",
+                    "cutoff": "202612201715",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261220|MCSK|17585": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17585",
+                    "date": "20261220",
+                    "time": "07:45 PM",
+                    "time_code": "1945",
+                    "cutoff": "202612202030",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261220|MCSK|17586": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00526291",
+                    "venue_code": "MCSK",
+                    "venue": "Miraj Cinemas: Sekaran Mall, Perrumbakkam",
+                    "session_id": "17586",
+                    "date": "20261220",
+                    "time": "11:00 PM",
+                    "time_code": "2300",
+                    "cutoff": "202612202345",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "3D SPECIAL",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 94.35"
+                      },
+                      {
+                        "name": "3D EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 223.80"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:21:18+05:30",
+                    "last_seen": "2026-12-08T00:21:18+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                },
+                "autolock_ntfy": []
+              }
+            }
+          },
+          "2D": {
+            "dates": {
+              "20261217": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261218": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261219": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261220": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          },
+          "MS-Infinity Vsn 3d": {
+            "dates": {
+              "20261217": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261218": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261219": {
+                "shows": {},
+                "autolock_ntfy": []
+              },
+              "20261220": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "_meta": {
+      "event_code": "ET00439706"
+    }
+  }
+}
