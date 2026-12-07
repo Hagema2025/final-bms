@@ -7,14 +7,12 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from .bms_client import BmsClient
-from .models import Variant
-from .notifications import send_autolock_ntfy, send_change_alert
+from .notifications import send_autolock_ntfy, send_change_batch
 from .parsers import parse_booking_variants, parse_calendar, parse_v5_shows
 from .regions import REGIONS
 from .state_store import (
     ensure_format_state,
     mark_autolock_notified,
-    record_show,
     record_change,
     was_autolock_notified,
 )
@@ -135,48 +133,24 @@ def run_watch(uid, watch, state, settings):
     referer = url or f"https://in.bookmyshow.com/movies/{settings.region_slug}/{base_event}"
     client = BmsClient(settings)
     try:
+        alert_records = []
         client.warm_page(base_event, referer)
-        cache = watch_state["_meta"].get("synopsis", {})
-        cache_has_variants = (
-            cache.get("event_code") == base_event
-            and cache.get("region_code") == settings.region_code
-            and isinstance(cache.get("variants"), dict)
-        )
-
-        def cached_variants():
-            return {
-                language: [Variant(**item) for item in values]
-                for language, values in cache["variants"].items()
-            }
-
-        cache_valid = (
-            cache_has_variants
-            and now.timestamp() - float(cache.get("fetched_epoch", 0)) < settings.synopsis_cache_seconds
-        )
-        if cache_valid:
-            variants_by_language = cached_variants()
-            print(f"[SYNOPSIS] Using cached selector for {name}.")
-        else:
-            synopsis = client.fetch_synopsis(base_event, referer)
-            if not synopsis:
-                if cache_has_variants:
-                    variants_by_language = cached_variants()
-                    print(f"[SYNOPSIS] Request failed; reusing saved selector for {name}.")
-                else:
-                    print(f"[WATCH] Synopsis unavailable; leaving {name} unchanged this cycle.")
-                    return
-            else:
-                variants_by_language = parse_booking_variants(synopsis)
-                watch_state["_meta"]["synopsis"] = {
-                    "event_code": base_event,
-                    "region_code": settings.region_code,
-                    "fetched_epoch": now.timestamp(),
-                    "fetched_at": now_iso,
-                    "variants": {
-                        language: [vars(item) for item in variants]
-                        for language, variants in variants_by_language.items()
-                    },
-                }
+        synopsis = client.fetch_synopsis(base_event, referer)
+        if not synopsis:
+            print(f"[WATCH] Fresh synopsis unavailable; leaving {name} unchanged this cycle.")
+            return
+        variants_by_language = parse_booking_variants(synopsis)
+        watch_state["_meta"]["synopsis"] = {
+            "event_code": base_event,
+            "region_code": settings.region_code,
+            "fetched_epoch": now.timestamp(),
+            "fetched_at": now_iso,
+            "variants": {
+                language: [vars(item) for item in variants]
+                for language, variants in variants_by_language.items()
+            },
+            "response": synopsis,
+        }
 
         available_languages = list(variants_by_language)
         if preferred_languages:
@@ -239,7 +213,21 @@ def run_watch(uid, watch, state, settings):
                     changes, record = record_change(format_state, show, now_iso)
                     if changes:
                         print(f"[{'+'.join(changes)}] {language} {show.format} | {show.venue} | {target_date} {show.time} | session={show.session_id}")
-                        send_change_alert(settings, watch, show, changes)
+                        pending = record.setdefault("pending_alerts", [])
+                        pending_channels = []
+                        if settings.ntfy_url and settings.ntfy_topic:
+                            pending_channels.append("ntfy")
+                        if settings.telegram_bot_token and settings.telegram_chat_id:
+                            pending_channels.append("telegram")
+                        if pending_channels:
+                            pending.append({
+                                "changes": changes,
+                                "show": show.to_dict(),
+                                "channels": pending_channels,
+                            })
+
+                    for pending_event in record.get("pending_alerts", []):
+                        alert_records.append((record, pending_event))
                     if _autolock_opted_in(show, watch) and not was_autolock_notified(format_state, show.key):
                         seat_url = (
                             f"https://in.bookmyshow.com/movies/{settings.region_slug}/seat-layout/"
@@ -247,5 +235,21 @@ def run_watch(uid, watch, state, settings):
                         )
                         if send_autolock_ntfy(settings, name, show, seat_url):
                             mark_autolock_notified(format_state, show.key)
+
+        # Batch all pending alerts for this watch to avoid Telegram flood limits.
+        unique_pending = {}
+        for record, pending_event in alert_records:
+            key = (id(record), id(pending_event))
+            unique_pending[key] = (record, pending_event)
+        if unique_pending:
+            events = [item[1] for item in unique_pending.values()]
+            delivered = send_change_batch(settings, watch, events)
+            for record, pending_event in unique_pending.values():
+                pending_event["channels"] = [
+                    channel for channel in pending_event.get("channels", [])
+                    if channel not in delivered
+                ]
+                if not pending_event["channels"]:
+                    record["pending_alerts"].remove(pending_event)
     finally:
         client.close()
