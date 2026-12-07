@@ -756,7 +756,7 @@ def fetch_bms(
     # prior successful response, never the user's preferred-language filter.
     language = _variant_language(show_name) or str(language_hint or "").strip().lower()
     if language:
-        key = ("v5", _cache_family(show_name, event_code), language, date_code or "", region_code)
+        key = ("v5", str(event_code), language, date_code or "", region_code)
     else:
         key = ("v4", event_code, date_code or "", region_code)
     if key in _FETCH_CACHE:
