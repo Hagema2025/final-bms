@@ -104,8 +104,10 @@ def main():
     parser.add_argument("--watches", default=os.getenv("BMS_WATCHES_FILE", "data/watches.json"))
     parser.add_argument("--checker-watches", default=os.getenv("BMS_CHECKER_WATCHES_FILE", "data/bmsWatches.json"))
     parser.add_argument("--state", default=os.getenv("BMS_STATE_FILE", "docs/v5_watcher_state.json"))
+    parser.add_argument("--synopsis-state", default=os.getenv("BMS_SYNOPSIS_STATE_FILE", "docs/synopsis_state.json"))
     args = parser.parse_args()
     state = load_state(args.state)
+    synopsis_state = load_state(args.synopsis_state)
     watches = _sync_watches(args.watches, args.checker_watches, state)
     save_state(args.state, state)
     settings = Settings.from_env()
@@ -116,8 +118,9 @@ def main():
             continue
         print(f"\n=== {watch.get('name', uid)} ===")
         try:
-            run_watch(uid, watch, state, settings)
+            run_watch(uid, watch, state, settings, synopsis_state)
             save_state(args.state, state)
+            save_state(args.synopsis_state, synopsis_state)
         except Exception as exc:
             print(f"[WATCH ERROR] {type(exc).__name__}: {exc}")
         finally:

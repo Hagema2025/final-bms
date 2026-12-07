@@ -17,10 +17,12 @@ bms_show_watcher/
 
 The flow is a fresh synopsis booking-selector request on every run -> one V5
 default-date request per matched language -> date-specific V5 requests only
-for configured dates that are selectable. The full latest synopsis response,
-its parsed language/format selector, and fetch timestamp are retained under
-the watch's `_meta.synopsis` state for reference; saved synopsis data is not
-used to skip the request on the next run.
+for configured dates that are selectable. A compact synopsis summary is stored
+per watch in `docs/synopsis_state.json`: movie title, genre, censor, release
+date, duration, advertised languages/formats, and the booking selector's
+language/format/event-code options (including selector analytics). The full
+response is discarded, and saved synopsis data is not used to skip the request
+on the next run. Override this path with `BMS_SYNOPSIS_STATE_FILE`.
 
 State is stored per watch, then language, then format. Each format has a
 `shows` dictionary and a separate `autolock_ntfy` list of show keys, as agreed.

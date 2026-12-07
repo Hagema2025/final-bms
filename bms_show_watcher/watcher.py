@@ -88,13 +88,58 @@ def _lang_key(language):
     return language.strip().title()
 
 
-def run_watch(uid, watch, state, settings):
+def _synopsis_summary(synopsis, fetched_at):
+    """Keep useful movie and booking-selector fields without the raw API payload."""
+    meta_event = synopsis.get("meta", {}).get("event", {})
+    banner = synopsis.get("bannerWidget", {})
+    options = []
+    ctas = banner.get("pageCta", [])
+    for cta in ctas:
+        cta_meta = cta.get("meta", {})
+        for option in cta_meta.get("options", []):
+            language = str(option.get("language", "")).strip()
+            formats = []
+            for item in option.get("formats", []):
+                formats.append({
+                    "format": str(item.get("dimension", "")).strip(),
+                    "event_code": str(item.get("eventCode", "")).strip(),
+                    "ref_event_code": str(item.get("refEventCode", "")).strip(),
+                    "analytics": item.get("analytics", {}),
+                })
+            options.append({"language": language, "formats": formats})
+
+    def labels(items):
+        return [str(item.get("label", "")).strip() for item in items if item.get("label")]
+
+    return {
+        "fetched_at": fetched_at,
+        "movie": {
+            "event_code": str(meta_event.get("eventCode", "")).strip(),
+            "event_group_code": str(meta_event.get("eventGroupCode", "")).strip(),
+            "title": str(banner.get("heading") or meta_event.get("eventName") or "").strip(),
+            "genre": str(meta_event.get("eventGenre", "")).strip(),
+            "censor": str(banner.get("censor") or meta_event.get("eventCensor") or "").strip(),
+            "release_date": str(banner.get("releaseDate") or meta_event.get("releaseDate") or "").strip(),
+            "duration": str(banner.get("duration", "")).strip(),
+            "languages": labels(banner.get("languages", [])),
+            "formats": labels(banner.get("resolutions", [])),
+        },
+        "selector": {
+            "title": next((str(cta.get("meta", {}).get("title", "")).strip() for cta in ctas if cta.get("meta", {}).get("options")), ""),
+            "subtitle": next((str(cta.get("meta", {}).get("subtitle", "")).strip() for cta in ctas if cta.get("meta", {}).get("options")), ""),
+            "options": options,
+        },
+    }
+
+
+def run_watch(uid, watch, state, settings, synopsis_state=None):
     url = str(watch.get("url", "")).strip()
     base_event = _event_code(url)
     name = str(watch.get("name", base_event))
     watch_state = state.setdefault(str(uid), {})
     watch_state.setdefault("languages", {})
     watch_state.setdefault("_meta", {})
+    synopsis_state = synopsis_state if synopsis_state is not None else {}
     now = datetime.now(ZoneInfo("Asia/Kolkata"))
     now_iso = now.isoformat(timespec="seconds")
     preferred_languages = [x.casefold() for x in _clean_list(watch.get("languages"))]
@@ -130,6 +175,8 @@ def run_watch(uid, watch, state, settings):
         print("[STATE] Base event changed; starting fresh language/format state for this watch.")
         watch_state["languages"] = {}
         watch_state["_meta"] = {}
+    watch_state["_meta"].pop("synopsis", None)
+    watch_state["_meta"]["event_code"] = base_event
 
     referer = url or f"https://in.bookmyshow.com/movies/{settings.region_slug}/{base_event}"
     client = BmsClient(settings)
@@ -142,17 +189,7 @@ def run_watch(uid, watch, state, settings):
             print(f"[WATCH] Fresh synopsis unavailable; leaving {name} unchanged this cycle.")
             return
         variants_by_language = parse_booking_variants(synopsis)
-        watch_state["_meta"]["synopsis"] = {
-            "event_code": base_event,
-            "region_code": settings.region_code,
-            "fetched_epoch": now.timestamp(),
-            "fetched_at": now_iso,
-            "variants": {
-                language: [vars(item) for item in variants]
-                for language, variants in variants_by_language.items()
-            },
-            "response": synopsis,
-        }
+        synopsis_state[str(uid)] = _synopsis_summary(synopsis, now_iso)
 
         available_languages = list(variants_by_language)
         if preferred_languages:
