@@ -137,7 +137,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -168,7 +168,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -194,15 +194,16 @@
                       },
                       {
                         "name": "3D EXECUTIVE",
-                        "availability": "AVAILABLE",
+                        "availability": "FILLING FAST",
                         "price": "₹ 223.80"
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261217|MCSK|17565": {
                     "language": "Tamil",
@@ -230,7 +231,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -261,7 +262,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -292,7 +293,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -328,7 +329,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -359,7 +360,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -390,7 +391,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -421,7 +422,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -452,7 +453,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -483,7 +484,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -519,7 +520,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -550,7 +551,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -581,7 +582,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -612,7 +613,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -643,7 +644,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -674,7 +675,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -710,7 +711,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -741,7 +742,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -772,7 +773,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -803,7 +804,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -834,7 +835,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -865,7 +866,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-08T00:31:51+05:30",
+                    "last_seen": "2026-12-08T00:41:20+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -920,6 +921,300 @@
     },
     "_meta": {
       "event_code": "ET00439706"
+    }
+  },
+  "20261208003431": {
+    "languages": {
+      "Tamil": {
+        "formats": {
+          "3D": {
+            "dates": {
+              "20261208": {
+                "shows": {
+                  "20261208|RAKK|6390": {
+                    "language": "Tamil",
+                    "format": "3D",
+                    "event_code": "ET00523997",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6390",
+                    "date": "20261208",
+                    "time": "11:40 AM",
+                    "time_code": "1140",
+                    "cutoff": "202612081155",
+                    "availability": "3",
+                    "screen": "SCREEN 5",
+                    "categories": [
+                      {
+                        "name": "Premium+3D",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 200.00"
+                      },
+                      {
+                        "name": "Elite+3D",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 200.00"
+                      },
+                      {
+                        "name": "LOUNGER+3D",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 200.00"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:41:43+05:30",
+                    "last_seen": "2026-12-08T00:41:43+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                },
+                "autolock_ntfy": [
+                  "20261208|RAKK|6390"
+                ]
+              }
+            }
+          },
+          "IMAX 3D": {
+            "dates": {
+              "20261208": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          },
+          "2D": {
+            "dates": {
+              "20261208": {
+                "shows": {},
+                "autolock_ntfy": []
+              }
+            }
+          },
+          "EPIQ 3D": {
+            "dates": {
+              "20261208": {
+                "shows": {
+                  "20261208|RAKK|6388": {
+                    "language": "Tamil",
+                    "format": "EPIQ 3D",
+                    "event_code": "ET00524790",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6388",
+                    "date": "20261208",
+                    "time": "03:00 PM",
+                    "time_code": "1500",
+                    "cutoff": "202612081515",
+                    "availability": "3",
+                    "screen": "EPIQ",
+                    "categories": [
+                      {
+                        "name": "Premium+3D",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 300.00"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:41:43+05:30",
+                    "last_seen": "2026-12-08T00:41:43+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261208|RAKK|6389": {
+                    "language": "Tamil",
+                    "format": "EPIQ 3D",
+                    "event_code": "ET00524790",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6389",
+                    "date": "20261208",
+                    "time": "06:50 PM",
+                    "time_code": "1850",
+                    "cutoff": "202612081905",
+                    "availability": "3",
+                    "screen": "EPIQ",
+                    "categories": [
+                      {
+                        "name": "Premium+3D",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 300.00"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:41:43+05:30",
+                    "last_seen": "2026-12-08T00:41:43+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                },
+                "autolock_ntfy": [
+                  "20261208|RAKK|6388",
+                  "20261208|RAKK|6389"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "_meta": {
+      "event_code": "ET00451914"
+    }
+  },
+  "20261208003604": {
+    "languages": {
+      "Tamil": {
+        "formats": {
+          "2D": {
+            "dates": {
+              "20261208": {
+                "shows": {
+                  "20261208|RAKK|6380": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00522201",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6380",
+                    "date": "20261208",
+                    "time": "11:50 AM",
+                    "time_code": "1150",
+                    "cutoff": "202612081205",
+                    "availability": "3",
+                    "screen": "SC 1 DOLBY ATMOS",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00"
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:41:59+05:30",
+                    "last_seen": "2026-12-08T00:41:59+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261208|RAKK|6381": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00522201",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6381",
+                    "date": "20261208",
+                    "time": "03:15 PM",
+                    "time_code": "1515",
+                    "cutoff": "202612081530",
+                    "availability": "3",
+                    "screen": "SC 1 DOLBY ATMOS",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00"
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:41:59+05:30",
+                    "last_seen": "2026-12-08T00:41:59+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261208|RAKK|6382": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00522201",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6382",
+                    "date": "20261208",
+                    "time": "06:45 PM",
+                    "time_code": "1845",
+                    "cutoff": "202612081900",
+                    "availability": "3",
+                    "screen": "SC 1 DOLBY ATMOS",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00"
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:41:59+05:30",
+                    "last_seen": "2026-12-08T00:41:59+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261208|RAKK|6383": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00522201",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6383",
+                    "date": "20261208",
+                    "time": "10:15 PM",
+                    "time_code": "2215",
+                    "cutoff": "202612082230",
+                    "availability": "3",
+                    "screen": "SC 1 DOLBY ATMOS",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00"
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00"
+                      }
+                    ],
+                    "first_seen": "2026-12-08T00:41:59+05:30",
+                    "last_seen": "2026-12-08T00:41:59+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                },
+                "autolock_ntfy": [
+                  "20261208|RAKK|6380",
+                  "20261208|RAKK|6381",
+                  "20261208|RAKK|6382",
+                  "20261208|RAKK|6383"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "_meta": {
+      "event_code": "ET00522201"
     }
   }
 }

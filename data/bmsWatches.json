@@ -46,5 +46,80 @@
     "variant_summary_msg_ids": {
       "ET00526291": 2683
     }
+  },
+  "20261208003431": {
+    "name": "RamayanaHindi_20261208003431",
+    "url": "https://in.bookmyshow.com/movies/chennai/ramayana-hindi/ET00451914",
+    "dates": [
+      "20261208"
+    ],
+    "theatre": [
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2686,
+    "summary_msg_id": 2688,
+    "status_msg_id": 2689,
+    "budget_only": true,
+    "date_time_map": {
+      "20261208": []
+    },
+    "variant_threads": {
+      "ET00523997": 2699,
+      "ET00524790": 2701
+    },
+    "variant_topic_titles": {
+      "ET00523997": "Ramayana (Tamil 3D)",
+      "ET00524790": "Ramayana (Tamil EPIQ 3D)"
+    },
+    "variant_summary_msg_ids": {
+      "ET00523997": 2700,
+      "ET00524790": 2702
+    }
+  },
+  "20261208003604": {
+    "name": "TrainTamil_20261208003604",
+    "url": "https://in.bookmyshow.com/movies/chennai/train-tamil/ET00522201",
+    "dates": [
+      "20261208"
+    ],
+    "theatre": [
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2692,
+    "summary_msg_id": 2694,
+    "status_msg_id": 2695,
+    "budget_only": true,
+    "date_time_map": {
+      "20261208": []
+    },
+    "variant_threads": {
+      "ET00522201": 2705
+    },
+    "variant_topic_titles": {
+      "ET00522201": "Train (Tamil 2D)"
+    },
+    "variant_summary_msg_ids": {
+      "ET00522201": 2706
+    }
   }
 }
