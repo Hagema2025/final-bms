@@ -315,20 +315,7 @@
     }
   },
   "Ramayana_20261207002530 (Tamil All) (Tamil EPIQ 3D)": {
-    "shows": {
-      "RAKK|6363|20261207|Premium+3D": {
-        "venue": "Rakki Cinemas: OMR, Kelambakkam",
-        "time": "06:50 PM",
-        "date": "20261207",
-        "cat": "Premium+3D",
-        "price": "300.00",
-        "status": "3",
-        "screen": "EPIQ",
-        "vcode": "RAKK",
-        "sid": "6363",
-        "missing_count": 0
-      }
-    },
+    "shows": {},
     "dates": {
       "20261207": "BOOKABLE",
       "20261208": "AVAILABLE",
