@@ -7,7 +7,8 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from .bms_client import BmsClient
-from .notifications import send_autolock_ntfy, send_change_batch
+from .models import Variant
+from .notifications import ensure_variant_topic, send_autolock_ntfy, send_change_batch
 from .parsers import parse_booking_variants, parse_calendar, parse_v5_shows
 from .regions import REGIONS
 from .state_store import (
@@ -134,6 +135,7 @@ def run_watch(uid, watch, state, settings):
     client = BmsClient(settings)
     try:
         alert_records = []
+        variant_threads_this_run = {}
         client.warm_page(base_event, referer)
         synopsis = client.fetch_synopsis(base_event, referer)
         if not synopsis:
@@ -209,6 +211,14 @@ def run_watch(uid, watch, state, settings):
                 print(f"[V5] {language} {target_date}: {len(shows)} matching show(s).")
 
                 for show in shows:
+                    event_key = str(show.event_code)
+                    if event_key not in variant_threads_this_run:
+                        variant_threads_this_run[event_key] = ensure_variant_topic(
+                            settings,
+                            watch,
+                            Variant(show.language, show.format, show.event_code),
+                            settings.region_slug,
+                        )
                     format_state = ensure_format_state(state, uid, _lang_key(language), show.format)
                     changes, record = record_change(format_state, show, now_iso)
                     if changes:
@@ -242,13 +252,50 @@ def run_watch(uid, watch, state, settings):
             key = (id(record), id(pending_event))
             unique_pending[key] = (record, pending_event)
         if unique_pending:
-            events = [item[1] for item in unique_pending.values()]
-            delivered = send_change_batch(settings, watch, events)
-            for record, pending_event in unique_pending.values():
-                pending_event["channels"] = [
-                    channel for channel in pending_event.get("channels", [])
-                    if channel not in delivered
-                ]
+            pending_items = list(unique_pending.values())
+            ntfy_items = [item for item in pending_items if "ntfy" in item[1].get("channels", [])]
+            if ntfy_items:
+                delivered = send_change_batch(
+                    settings, watch, [item[1] for item in ntfy_items], channels={"ntfy"}
+                )
+                if "ntfy" in delivered:
+                    for _record, pending_event in ntfy_items:
+                        pending_event["channels"].remove("ntfy")
+
+            telegram_by_thread = {}
+            for _record, pending_event in pending_items:
+                if "telegram" not in pending_event.get("channels", []):
+                    continue
+                show_data = pending_event["show"]
+                event_key = str(show_data.get("event_code", ""))
+                thread_id = variant_threads_this_run.get(event_key)
+                if not thread_id:
+                    thread_id = ensure_variant_topic(
+                        settings,
+                        watch,
+                        Variant(
+                            show_data.get("language", ""),
+                            show_data.get("format", ""),
+                            event_key,
+                        ),
+                        settings.region_slug,
+                    )
+                if thread_id:
+                    telegram_by_thread.setdefault(thread_id, []).append((_record, pending_event))
+
+            for thread_id, items in telegram_by_thread.items():
+                delivered = send_change_batch(
+                    settings,
+                    watch,
+                    [item[1] for item in items],
+                    channels={"telegram"},
+                    telegram_thread_id=thread_id,
+                )
+                if "telegram" in delivered:
+                    for _record, pending_event in items:
+                        pending_event["channels"].remove("telegram")
+
+            for record, pending_event in pending_items:
                 if not pending_event["channels"]:
                     record["pending_alerts"].remove(pending_event)
     finally:
