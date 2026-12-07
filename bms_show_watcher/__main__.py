@@ -5,7 +5,10 @@ import copy
 import json
 import os
 import re
+import time
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 try:
     from dotenv import load_dotenv
@@ -14,7 +17,8 @@ except ImportError:
     pass
 
 from .config import Settings
-from .state_store import load_state, save_state
+from .notifications import delete_watch_topics, send_watch_expiry_alert
+from .state_store import load_state, prune_expired_dates, save_state
 from .watcher import run_watch
 
 
@@ -35,6 +39,12 @@ def _load_watches(path):
 def _uid(name, fallback):
     match = re.search(r"_(\d{10,})", str(name))
     return match.group(1) if match else str(name or fallback).split("_")[0][:40]
+
+
+def _as_bool(value):
+    if isinstance(value, str):
+        return value.strip().casefold() not in {"", "0", "false", "no", "off"}
+    return bool(value)
 
 
 def _normalize_watch(watch):
@@ -58,22 +68,52 @@ def _normalize_watch(watch):
         value = result.get(key, [])
         values = value.split(",") if isinstance(value, str) else value
         result[key] = [str(item).strip().lower() for item in values if str(item).strip()] if isinstance(values, (list, tuple)) else []
-    result["discover_variants"] = bool(result.get("discover_variants", False))
+    result["discover_variants"] = _as_bool(result.get("discover_variants", False))
+    result["budget_only"] = _as_bool(result.get("budget_only", False))
     return result
 
 
-def _sync_watches(primary_path, checker_path, state):
+def _all_watch_dates_expired(watch, today):
+    dates = [str(value).strip() for value in _normalize_watch(watch).get("dates", [])]
+    numeric_dates = [int(value) for value in dates if value.isdigit()]
+    return bool(dates) and len(numeric_dates) == len(dates) and all(
+        date_code < today for date_code in numeric_dates
+    )
+
+
+def _sync_watches(primary_path, checker_path, state, synopsis_state=None, today=None):
     """Read bot watches, maintain checker copy, and clear state for deleted watches."""
     primary = _load_watches(primary_path)
-    current = _load_watches(checker_path) if Path(checker_path).exists() else {}
+    checker_exists = Path(checker_path).exists()
+    current = _load_watches(checker_path) if checker_exists else {}
     synced = {}
     for uid, watch in primary.items():
         key = str(uid)
+        if (
+            checker_exists
+            and today is not None
+            and _all_watch_dates_expired(watch, today)
+            and key not in current
+        ):
+            print(f"[SYNC] Expired watch already removed from writable watches: {key}")
+            state.pop(key, None)
+            if synopsis_state is not None:
+                synopsis_state.pop(key, None)
+            continue
         normalized = _normalize_watch(watch)
         previous = current.get(key, {})
         for field in ("variant_threads", "variant_topic_titles", "variant_summary_msg_ids"):
             if field in previous:
                 normalized[field] = previous[field]
+        if previous.get("dates") == normalized.get("dates") and previous.get("expired_notified"):
+            normalized["expired_notified"] = previous["expired_notified"]
+        if (
+            str(previous.get("status", "")).lower() == "closed"
+            and str(normalized.get("status", "")).lower() == "closed"
+            and previous.get("closed_at") == normalized.get("closed_at")
+            and previous.get("closed_cleanup_done")
+        ):
+            normalized["closed_cleanup_done"] = previous["closed_cleanup_done"]
         synced[key] = normalized
         if key not in current:
             print(f"[SYNC] New watch from bot: {normalized.get('name', key)}")
@@ -83,6 +123,8 @@ def _sync_watches(primary_path, checker_path, state):
     for uid in removed:
         print(f"[SYNC] Removed watch: {uid}")
         state.pop(str(uid), None)
+        if synopsis_state is not None:
+            synopsis_state.pop(str(uid), None)
     target = Path(checker_path)
     target.parent.mkdir(parents=True, exist_ok=True)
     temp = target.with_suffix(target.suffix + ".tmp")
@@ -108,13 +150,47 @@ def main():
     args = parser.parse_args()
     state = load_state(args.state)
     synopsis_state = load_state(args.synopsis_state)
-    watches = _sync_watches(args.watches, args.checker_watches, state)
+    today = int(datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y%m%d"))
+    watches = _sync_watches(
+        args.watches, args.checker_watches, state, synopsis_state, today
+    )
     save_state(args.state, state)
+    save_state(args.synopsis_state, synopsis_state)
     settings = Settings.from_env()
+    if prune_expired_dates(state, today):
+        save_state(args.state, state)
 
     print(f"Loaded {len(watches)} watch(es). State: {args.state}")
-    for uid, watch in watches.items():
-        if str(watch.get("status", "active")).lower() == "closed":
+    for uid, watch in list(watches.items()):
+        status = str(watch.get("status", "active")).lower()
+        if status == "closed":
+            try:
+                closed_at = float(watch.get("closed_at", 0) or 0)
+            except (TypeError, ValueError):
+                closed_at = 0
+            retained_long_enough = closed_at and time.time() - closed_at >= 14 * 86400
+            if retained_long_enough and not watch.get("closed_cleanup_done"):
+                delete_watch_topics(settings, watch)
+                state.pop(str(uid), None)
+                synopsis_state.pop(str(uid), None)
+                watch["closed_cleanup_done"] = True
+                save_state(args.state, state)
+                save_state(args.synopsis_state, synopsis_state)
+                print(f"[CLEANUP] Removed retained closed watch state: {uid}")
+                _save_watches(args.checker_watches, watches)
+            continue
+
+        if _all_watch_dates_expired(watch, today):
+            movie_title = synopsis_state.get(str(uid), {}).get("movie", {}).get("title")
+            state.pop(str(uid), None)
+            synopsis_state.pop(str(uid), None)
+            if not watch.get("expired_notified"):
+                send_watch_expiry_alert(settings, watch, str(uid), movie_title)
+                print(f"[CLEANUP] All watch dates passed; stopped {watch.get('name', uid)}")
+            watches.pop(uid, None)
+            save_state(args.state, state)
+            save_state(args.synopsis_state, synopsis_state)
+            _save_watches(args.checker_watches, watches)
             continue
         print(f"\n=== {watch.get('name', uid)} ===")
         try:
