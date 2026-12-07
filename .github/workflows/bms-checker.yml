@@ -42,6 +42,7 @@ jobs:
           NTFY_AUTOLOCK_TOPIC: ${{ vars.NTFY_AUTOLOCK_TOPIC }}
           NTFY_URL: ${{ vars.NTFY_URL }}
           NTFY_ERROR_TOPIC: ${{ vars.NTFY_ERROR_TOPIC }}
+          BUDGET_MAX_PRICE: ${{ vars.BUDGET_MAX_PRICE || '130' }}
           DISCORD_WEBHOOK_URL: ${{ vars.DISCORD_WEBHOOK_URL }}
           DISCORD_BOT_TOKEN: ${{ vars.DISCORD_BOT_TOKEN }}
         run: uv run main.py
