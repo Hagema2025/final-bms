@@ -264,42 +264,6 @@
   },
   "Ramayana_20261207002530 (Tamil All) (Tamil 3D)": {
     "shows": {
-      "RAKK|6365|20261207|Premium+3D": {
-        "venue": "Rakki Cinemas: OMR, Kelambakkam",
-        "time": "11:30 AM",
-        "date": "20261207",
-        "cat": "Premium+3D",
-        "price": "200.00",
-        "status": "3",
-        "screen": "SCREEN 5",
-        "vcode": "RAKK",
-        "sid": "6365",
-        "missing_count": 0
-      },
-      "RAKK|6365|20261207|Elite+3D": {
-        "venue": "Rakki Cinemas: OMR, Kelambakkam",
-        "time": "11:30 AM",
-        "date": "20261207",
-        "cat": "Elite+3D",
-        "price": "200.00",
-        "status": "3",
-        "screen": "SCREEN 5",
-        "vcode": "RAKK",
-        "sid": "6365",
-        "missing_count": 0
-      },
-      "RAKK|6365|20261207|LOUNGER+3D": {
-        "venue": "Rakki Cinemas: OMR, Kelambakkam",
-        "time": "11:30 AM",
-        "date": "20261207",
-        "cat": "LOUNGER+3D",
-        "price": "200.00",
-        "status": "3",
-        "screen": "SCREEN 5",
-        "vcode": "RAKK",
-        "sid": "6365",
-        "missing_count": 0
-      },
       "RAKK|6377|20261207|Premium+3D": {
         "venue": "Rakki Cinemas: OMR, Kelambakkam",
         "time": "10:05 PM",
