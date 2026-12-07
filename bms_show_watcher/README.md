@@ -73,6 +73,6 @@ Topic** button is sent. Closed watches are retained for 14 days, then their
 topics and state are cleaned up.
 
 This watcher reads showtimes and sends alerts. It does not reserve or lock
-seats; the separate Termux worker remains responsible for that. This first
-replacement pass keeps the watch sync and notifications, but it does not yet
-recreate the old watch-expiry cleanup/topic-management features.
+seats; the separate Termux worker remains responsible for that. Expired active
+watches and retained closed watches have their state and Telegram topics
+cleaned up according to the lifecycle rules above.
