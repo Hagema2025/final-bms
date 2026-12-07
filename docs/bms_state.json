@@ -376,9 +376,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (English 2D)": {
@@ -388,9 +388,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (English 3D)": {
@@ -400,9 +400,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (English MS - Infinity Vision)": {
@@ -412,9 +412,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (English MS-Infinity Vsn 3d)": {
@@ -424,9 +424,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (Tamil 2D)": {
@@ -436,9 +436,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (Tamil 3D)": {
@@ -448,9 +448,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (Tamil MS - Infinity Vision)": {
@@ -460,9 +460,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (Tamil MS-Infinity Vsn 3d)": {
@@ -472,9 +472,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   },
   "AvengersDoomsday_20261207002740 (English All) (Tamil Select all)": {
@@ -484,9 +484,9 @@
       "20261218": "AVAILABLE",
       "20261219": "AVAILABLE",
       "20261220": "BOOKABLE",
-      "20261221": "AVAILABLE",
-      "20261222": "AVAILABLE",
-      "20261223": "AVAILABLE"
+      "20261221": "NOT_OPEN",
+      "20261222": "NOT_OPEN",
+      "20261223": "NOT_OPEN"
     }
   }
 }
