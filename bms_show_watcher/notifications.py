@@ -39,13 +39,13 @@ def _money(value):
 def _status(value):
     raw = str(value or "").strip()
     upper = raw.upper()
-    if upper in {"AVAILABLE", "AVL", "3"}:
+    if upper in {"AVAILABLE"}:
         return "AVL", "🟢"
-    if "FEW" in upper or upper == "1":
-        return "FEW", "🟠"
-    if "FAST" in upper or "FILL" in upper or upper == "2":
+    if upper in {"FILLING FAST"}:
         return "FAST", "🟡"
-    if upper in {"SOLD", "SOLD OUT", "UNAVAILABLE", "0"}:
+    if upper in {"ALMOST FULL"}:
+        return "FEW", "🟠"
+    if upper in {"SOLD OUT"}:
         return "SOLD", "🔴"
     return (raw.upper() or "UNKNOWN"), "⚪"
 
@@ -104,6 +104,14 @@ def _category_line(category, changes):
         None,
     )
     new_category = change_map.get("NEW")
+    removed_category = change_map.get("CATEGORY_REMOVED")
+    removed_show = change_map.get("SHOW_REMOVED")
+
+    if removed_category or removed_show:
+        old_price = _money((removed_category or removed_show).get("old_price", ""))
+        old_status, old_icon = _status((removed_category or removed_show).get("old_status", ""))
+        detail = f"<s>{escape(old_price)}</s> [{old_status}{old_icon}]"
+        return f" └🎟️<b>{category_name}</b> ❌\n   <code>{detail}</code>"
 
     icon = ""
     detail = f"<b>{escape(price)}</b> [{status_name}{status_icon}]"
@@ -130,30 +138,61 @@ def _category_line(category, changes):
 def _show_block(event):
     show = event["show"]
     lines = []
+    is_removed = "SHOW_REMOVED" in event.get("changes", [])
+    time_change = next(
+        (item for item in event.get("show_changes", []) if item.get("type") == "TIME_CHANGED"),
+        None,
+    )
     venue_code = str(show.get("venue_code", ""))
     session_id = str(show.get("session_id", ""))
     time_text = escape(str(show.get("time", "Time unknown")))
-    if venue_code and session_id:
+    if venue_code and session_id and not is_removed:
         url = f"https://in.bookmyshow.com/booktickets/{venue_code}/{session_id}"
         time_text = f'<a href="{escape(url, quote=True)}"><b>{time_text}</b></a>'
+    if is_removed:
+        time_text = f"<s>{time_text}</s>"
+    elif time_change:
+        old_time = escape(str(time_change.get("old_time", "")))
+        time_text = f"<s>{old_time}</s>➔{time_text}"
 
     screen = str(show.get("screen", "")).strip() or "NORM"
     if len(screen) > 15:
         screen = screen[:12] + "..."
-    lines.append(f"🕒{time_text} [{escape(screen)}]")
+    show_marker = "❌" if is_removed else ""
+    if not show_marker and any(item.get("type") == "NEW" for item in event.get("show_changes", [])):
+        show_marker = "🆕"
+    lines.append(f"🕒{time_text} [{escape(screen)}] {show_marker}".rstrip())
 
     categories = show.get("categories", [])
-    if not categories:
+    changes_by_category = _category_change_map(event)
+    has_removed_categories = any(
+        item.get("type") == "CATEGORY_REMOVED"
+        for item in event.get("category_changes", [])
+    )
+    if not categories and not has_removed_categories:
         lines.append(" └🎟️ <i>Category details unavailable</i>")
         return "\n".join(lines)
 
-    changes_by_category = _category_change_map(event)
+    current_category_names = {str(item.get("name", "")).casefold() for item in categories}
     for category in sorted(
         categories,
         key=lambda item: (-_price_number(item.get("price", "")), str(item.get("name", "")).casefold()),
     ):
         category_changes = changes_by_category.get(str(category.get("name", "")).casefold(), [])
+        if is_removed or any(item.get("type") == "NEW" for item in event.get("show_changes", [])):
+            category_changes = []
         lines.append(_category_line(category, category_changes))
+    for removed in event.get("category_changes", []):
+        if removed.get("type") != "CATEGORY_REMOVED":
+            continue
+        if str(removed.get("name", "")).casefold() in current_category_names:
+            continue
+        old_category = {
+            "name": removed.get("name", "Seat category"),
+            "price": removed.get("old_price", ""),
+            "availability": removed.get("old_status", ""),
+        }
+        lines.append(_category_line(old_category, [removed]))
     return "\n".join(lines)
 
 
@@ -180,7 +219,9 @@ def _render_show_blocks(events):
                 (key for key in grouped if key[0] == date and key[1] == venue),
                 key=lambda item: (_time_sort_key(item[2]), item[2], item[3]),
             )
-            for key in keys:
+            for index, key in enumerate(keys):
+                if index:
+                    blocks.append("")
                 blocks.append(_show_block(grouped[key]))
     return blocks
 
@@ -190,10 +231,11 @@ def _message_chunks(header, blocks):
     chunks = []
     current = header_text
     for block in blocks:
-        addition = "\n" + block
+        addition = ("\n" if current else "") + block
         if len(current) + len(addition) > TELEGRAM_CHUNK_LIMIT and current != header_text:
             chunks.append(current)
-            current = header_text + "\n<i>(continued)</i>"
+            current = ""
+            addition = block
         current += addition
     if current:
         chunks.append(current)
@@ -219,7 +261,7 @@ def _send_ntfy(settings, title, chunks):
     return False
 
 
-def _send_telegram(settings, chunks, thread_id, event_count):
+def _send_telegram(settings, chunks, thread_id, event_count, silent=False):
     if not (settings.telegram_bot_token and settings.telegram_chat_id and thread_id):
         return False
     for index, chunk in enumerate(chunks):
@@ -231,6 +273,7 @@ def _send_telegram(settings, chunks, thread_id, event_count):
                     "text": chunk,
                     "parse_mode": "HTML",
                     "disable_web_page_preview": True,
+                    "disable_notification": bool(silent),
                     "message_thread_id": thread_id,
                 },
                 timeout=15,
@@ -256,7 +299,10 @@ def _send_telegram(settings, chunks, thread_id, event_count):
     return True
 
 
-def send_change_batch(settings, watch, events, channels, telegram_thread_id=None, movie_title=None):
+def send_change_batch(
+    settings, watch, events, channels, telegram_thread_id=None, movie_title=None,
+    telegram_silent=False,
+):
     """Format one compact date/venue/show alert and send it to requested channels."""
     if not events:
         return set()
@@ -271,7 +317,7 @@ def send_change_batch(settings, watch, events, channels, telegram_thread_id=None
     if "ntfy" in channels and _send_ntfy(settings, title, chunks):
         delivered.add("ntfy")
     if "telegram" in channels and _send_telegram(
-        settings, chunks, telegram_thread_id, len(events)
+        settings, chunks, telegram_thread_id, len(events), silent=telegram_silent
     ):
         delivered.add("telegram")
     return delivered
@@ -292,6 +338,68 @@ def _telegram_call(settings, method, payload):
         print(f"[TELEGRAM] {method} failed: HTTP {response.status_code} {description}")
         return None
     return result.get("result")
+
+
+def send_watch_expiry_alert(settings, watch, uid, movie_title=None):
+    """Tell the watch's base Telegram topic that all configured dates passed."""
+    if not settings.telegram_bot_token or not settings.telegram_chat_id:
+        return False
+    watch_name = str(watch.get("name", movie_title or f"Watch_{uid}"))
+    payload = {
+        "chat_id": settings.telegram_chat_id,
+        "text": (
+            "⏰ <b>Tracker Expired!</b>\n\n"
+            f"All the configured dates for <code>{escape(watch_name)}</code> "
+            "are now in the past.\nSo now the tracker is stopped."
+        ),
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+        "reply_markup": {
+            "inline_keyboard": [[{
+                "text": "Delete Topic",
+                "callback_data": f"confirmstopperm_{uid}",
+            }]]
+        },
+    }
+    thread_id = watch.get("message_thread_id")
+    if thread_id:
+        payload["message_thread_id"] = thread_id
+    try:
+        response = requests.post(
+            f"https://api.telegram.org/bot{settings.telegram_bot_token}/sendMessage",
+            json=payload,
+            timeout=15,
+        )
+        if response.status_code == 200:
+            return True
+        print(f"[TELEGRAM] Expiry alert failed: HTTP {response.status_code}")
+    except requests.RequestException as exc:
+        print(f"[TELEGRAM] Expiry alert error: {exc}")
+    return False
+
+
+def delete_watch_topics(settings, watch):
+    """Delete the base and variant forum topics for a retained closed watch."""
+    thread_ids = {
+        str(thread_id)
+        for thread_id in [
+            watch.get("message_thread_id"),
+            *watch.get("variant_threads", {}).values(),
+        ]
+        if thread_id
+    }
+    if not thread_ids:
+        return True
+    if not settings.telegram_bot_token or not settings.telegram_chat_id:
+        return False
+    success = True
+    for thread_id in thread_ids:
+        result = _telegram_call(settings, "deleteForumTopic", {
+            "chat_id": settings.telegram_chat_id,
+            "message_thread_id": thread_id,
+        })
+        success = success and result is not None
+    return success
 
 
 def _message_link(chat_id, thread_id, message_id=None):
