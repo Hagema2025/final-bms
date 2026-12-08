@@ -17,7 +17,12 @@ bms_show_watcher/
 
 The flow is a fresh synopsis booking-selector request on every run -> one V5
 default-date request per matched language -> date-specific V5 requests only
-for configured dates that are selectable. A compact synopsis summary is stored
+for configured dates that are selectable. Within one runner cycle, overlapping
+watches reuse successful synopsis and V5 payloads for the same event, region,
+language, and date. Failed or empty responses are never cached; if another
+watch later succeeds for a date, the earlier watch gets a catch-up pass for
+that date. These responses are fetched fresh again on the next runner cycle.
+A compact synopsis summary is stored
 per watch in `docs/synopsis_state.json`: movie title, genre, censor, release
 date, duration, advertised languages/formats, and the booking selector's
 language/format/event-code options (including selector analytics). The full
@@ -48,7 +53,7 @@ python -m bms_show_watcher --watches data/bmsWatches.json --state data/v5_watche
 Optional environment settings: `BMS_REGION_CODE`, `BMS_REGION_SLUG`,
 `BMS_LATITUDE`, `BMS_LONGITUDE`, `BMS_GEOHASH`, `BMS_REQUEST_DELAY`,
 `BMS_SYNOPSIS_CACHE_SECONDS`, `BUDGET_MAX_PRICE` (default `130`), `NTFY_URL`,
-and `NTFY_AUTOLOCK_TOPIC`.
+`NTFY_AUTOLOCK_TOPIC`, and `NTFY_ERROR_TOPIC`.
 
 The package sends standard ntfy alerts to `NTFY_TOPIC` for newly discovered
 shows, added or removed categories, removed shows, and showtime changes.
@@ -66,8 +71,10 @@ silently after their start time and past dates are removed from saved state.
 With a watch's `budget_only` enabled, Telegram still receives all changes, but
 a batch is silent when no changed category is priced at or below
 `BUDGET_MAX_PRICE`; this only controls Telegram sound. Standard ntfy alerts are
-not budget-filtered. When all dates in an active watch have passed, its state
-and writable
+not budget-filtered. Unresolved synopsis/V5 request failures produce one
+per-watch summary on `NTFY_ERROR_TOPIC` after overlapping-watch retries; a
+failure recovered from another watch's successful shared response is omitted.
+When all dates in an active watch have passed, its state and writable
 `data/bmsWatches.json` entry are cleared and one expiry alert with a **Delete
 Topic** button is sent. Closed watches are retained for 14 days, then their
 topics and state are cleaned up.

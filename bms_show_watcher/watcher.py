@@ -122,6 +122,41 @@ def _ntfy_change_trigger(changes, show_changes, category_changes):
     )
 
 
+def _shared_fetch(shared_cache, uid, kind, key, fetch):
+    """Reuse successful API payloads within one runner cycle; never cache misses."""
+    bucket = shared_cache.setdefault(kind, {})
+    if key in bucket:
+        if kind == "v5":
+            label = f"V5 {key[-2]} {key[-1] or '(default)'}"
+        else:
+            label = "synopsis"
+        print(f"[CACHE] Reusing successful {label} response for watch {uid}.")
+        return bucket[key]
+    payload = fetch()
+    if payload:
+        bucket[key] = payload
+    else:
+        shared_cache.setdefault("failures", {}).setdefault(str(uid), set()).add(
+            (kind, key)
+        )
+    return payload
+
+
+def _record_watch_result(shared_cache, uid, kind, status, language=None, date=None, reason=""):
+    result = shared_cache.setdefault("results", {}).setdefault(
+        str(uid), {"synopsis": None, "v5": {}}
+    )
+    if kind == "synopsis":
+        result["synopsis"] = status
+        return
+    result["v5"][(str(language or ""), str(date or ""))] = {
+        "status": status,
+        "language": str(language or ""),
+        "date": str(date or ""),
+        "reason": reason,
+    }
+
+
 def _time_matches_record(record, watch):
     show = SimpleNamespace(
         date=str(record.get("date", "")),
@@ -243,7 +278,10 @@ def _synopsis_summary(synopsis, fetched_at):
     }
 
 
-def run_watch(uid, watch, state, settings, synopsis_state=None):
+def run_watch(
+    uid, watch, state, settings, synopsis_state=None, shared_cache=None,
+    retry_tasks=None,
+):
     url = str(watch.get("url", "")).strip()
     base_event = _event_code(url)
     name = str(watch.get("name", base_event))
@@ -251,6 +289,7 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
     watch_state.setdefault("languages", {})
     watch_state.setdefault("_meta", {})
     synopsis_state = synopsis_state if synopsis_state is not None else {}
+    shared_cache = shared_cache if shared_cache is not None else {}
     now = datetime.now(ZoneInfo("Asia/Kolkata"))
     now_iso = now.isoformat(timespec="seconds")
     preferred_languages = [x.casefold() for x in _clean_list(watch.get("languages"))]
@@ -290,11 +329,27 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
     watch_state["_meta"]["event_code"] = base_event
 
     referer = url or f"https://in.bookmyshow.com/movies/{settings.region_slug}/{base_event}"
+    request_context = (
+        base_event,
+        settings.region_code,
+        settings.region_slug,
+        settings.latitude,
+        settings.longitude,
+        settings.geohash,
+    )
     client = BmsClient(settings)
     try:
         alert_records = []
         client.warm_page(base_event, referer)
-        synopsis = client.fetch_synopsis(base_event, referer)
+        synopsis_key = request_context
+        synopsis = _shared_fetch(
+            shared_cache,
+            uid,
+            "synopsis",
+            synopsis_key,
+            lambda: client.fetch_synopsis(base_event, referer),
+        )
+        _record_watch_result(shared_cache, uid, "synopsis", "success" if synopsis else "failed")
         if not synopsis:
             print(f"[WATCH] Fresh synopsis unavailable; leaving {name} unchanged this cycle.")
             return
@@ -332,8 +387,35 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
             variants = variants_by_language[language]
             language_state = watch_state["languages"].setdefault(_lang_key(language), {"formats": {}})
             language_state.setdefault("formats", {})
-            default_data = client.fetch_v5(base_event, language, "", referer)
+            language_key = language.casefold()
+            if retry_tasks is not None and not any(
+                task_language == language_key for task_language, _task_date in retry_tasks
+            ):
+                continue
+            default_key = (request_context, language_key, "")
+            default_data = _shared_fetch(
+                shared_cache,
+                uid,
+                "v5",
+                default_key,
+                lambda: client.fetch_v5(base_event, language, "", referer),
+            )
             if not default_data:
+                today_code = int(datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y%m%d"))
+                report_dates = []
+                for failed_date in requested_dates:
+                    if failed_date.isdigit() and int(failed_date) < today_code:
+                        _record_watch_result(
+                            shared_cache, uid, "v5", "skipped", language,
+                            failed_date, "past date",
+                        )
+                    else:
+                        report_dates.append(failed_date)
+                for failed_date in report_dates or ([""] if not requested_dates else []):
+                    _record_watch_result(
+                        shared_cache, uid, "v5", "failed", language,
+                        failed_date, "default V5 request failed or returned empty data",
+                    )
                 continue
             calendar = parse_calendar(default_data)
             default_date = str(default_data.get("data", {}).get("additionalData", {}).get("dateCode", ""))
@@ -342,26 +424,60 @@ def run_watch(uid, watch, state, settings, synopsis_state=None):
                     (code for code, option in calendar.items() if option.style == "date-selected"),
                     "",
                 )
+            if default_date:
+                shared_cache.setdefault("v5", {}).setdefault(
+                    (request_context, language_key, default_date), default_data
+                )
             target_dates = requested_dates or ([default_date] if default_date else [])
             if not target_dates:
                 target_dates = [default_date] if default_date else []
 
             for target_date in target_dates:
                 target_date = str(target_date)
+                if retry_tasks is not None and (
+                    (language_key, None) not in retry_tasks
+                    and (language_key, target_date) not in retry_tasks
+                ):
+                    continue
                 today_code = int(datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y%m%d"))
                 if target_date.isdigit() and int(target_date) < today_code:
+                    _record_watch_result(
+                        shared_cache, uid, "v5", "skipped", language,
+                        target_date, "past date",
+                    )
                     print(f"[CALENDAR] {language} {target_date}: past date; skipped.")
                     continue
                 if target_date == default_date:
                     payload = default_data
+                    _record_watch_result(
+                        shared_cache, uid, "v5", "success", language, target_date
+                    )
                 else:
                     date_option = calendar.get(target_date)
                     if not date_option or not date_option.selectable:
+                        _record_watch_result(
+                            shared_cache, uid, "v5", "skipped", language,
+                            target_date, "date is disabled or outside the returned calendar",
+                        )
                         print(f"[CALENDAR] {language} {target_date}: disabled or outside returned calendar; skipped.")
                         continue
-                    payload = client.fetch_v5(base_event, language, target_date, referer)
+                    date_key = (request_context, language_key, target_date)
+                    payload = _shared_fetch(
+                        shared_cache,
+                        uid,
+                        "v5",
+                        date_key,
+                        lambda: client.fetch_v5(base_event, language, target_date, referer),
+                    )
                     if not payload:
+                        _record_watch_result(
+                            shared_cache, uid, "v5", "failed", language,
+                            target_date, "date-specific V5 request failed or returned empty data",
+                        )
                         continue
+                    _record_watch_result(
+                        shared_cache, uid, "v5", "success", language, target_date
+                    )
 
                 all_shows = parse_v5_shows(payload, language, variants)
                 shows = [

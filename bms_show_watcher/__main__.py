@@ -17,7 +17,11 @@ except ImportError:
     pass
 
 from .config import Settings
-from .notifications import delete_watch_topics, send_watch_expiry_alert
+from .notifications import (
+    delete_watch_topics,
+    send_failure_ntfy,
+    send_watch_expiry_alert,
+)
 from .state_store import load_state, prune_expired_dates, save_state
 from .watcher import run_watch
 
@@ -79,6 +83,91 @@ def _all_watch_dates_expired(watch, today):
     return bool(dates) and len(numeric_dates) == len(dates) and all(
         date_code < today for date_code in numeric_dates
     )
+
+
+def _shared_retry_plans(shared_cache):
+    """Return watches whose failed requests were later filled by shared data."""
+    plans = {}
+    for uid, failures in shared_cache.get("failures", {}).items():
+        retry_all = False
+        retry_tasks = set()
+        for kind, key in failures:
+            if key not in shared_cache.get(kind, {}):
+                continue
+            if kind == "synopsis":
+                retry_all = True
+                break
+            if kind == "v5":
+                _context, language, date = key
+                retry_tasks.add((language, date or None))
+        if retry_all or retry_tasks:
+            plans[uid] = None if retry_all else retry_tasks
+    return plans
+
+
+def _short_date(date_code):
+    try:
+        return datetime.strptime(str(date_code), "%Y%m%d").strftime("%b %d")
+    except ValueError:
+        return str(date_code) or "default date"
+
+
+def _failure_message(watch, result, unresolved):
+    synopsis_failed = any(kind == "synopsis" for kind, _key in unresolved)
+    if synopsis_failed:
+        dates = _normalize_watch(watch).get("dates", [])
+        date_list = ", ".join(_short_date(date) for date in dates) or "the configured dates"
+        return (
+            "Synopsis request failed, so showtimes could not be checked for: "
+            f"{date_list}."
+        )
+
+    lines = ["Synopsis fetched successfully.", "", "V5 results:"]
+    outcomes = result.get("v5", {})
+    by_date = {}
+    for outcome in outcomes.values():
+        date = outcome.get("date", "")
+        language = outcome.get("language", "Unknown language")
+        status = outcome.get("status", "unknown")
+        if status == "skipped":
+            value = f"skipped ({outcome.get('reason') or 'not checked'})"
+        elif status == "failed":
+            value = "failed"
+        else:
+            value = "success"
+        by_date.setdefault(date, []).append((language, value))
+
+    for date in sorted(by_date):
+        items = sorted(by_date[date], key=lambda item: item[0].casefold())
+        detail = ", ".join(f"{language}: {status}" for language, status in items)
+        lines.append(f"{_short_date(date)} — {detail}")
+
+    if not by_date:
+        for kind, key in unresolved:
+            if kind == "v5":
+                _context, language, date = key
+                lines.append(f"{_short_date(date)} — {language}: failed")
+    return "\n".join(lines)
+
+
+def _send_unresolved_failure_alerts(watches, settings, shared_cache):
+    failures_by_uid = shared_cache.get("failures", {})
+    for uid, failures in failures_by_uid.items():
+        watch = watches.get(uid)
+        if not watch or str(watch.get("status", "active")).lower() == "closed":
+            continue
+        unresolved = [
+            (kind, key)
+            for kind, key in failures
+            if key not in shared_cache.get(kind, {})
+        ]
+        if not unresolved:
+            continue
+        result = shared_cache.get("results", {}).get(
+            uid, {"synopsis": None, "v5": {}}
+        )
+        message = _failure_message(watch, result, unresolved)
+        send_failure_ntfy(settings, str(watch.get("name", uid)), message)
 
 
 def _sync_watches(primary_path, checker_path, state, synopsis_state=None, today=None):
@@ -157,6 +246,7 @@ def main():
     save_state(args.state, state)
     save_state(args.synopsis_state, synopsis_state)
     settings = Settings.from_env()
+    shared_cache = {"synopsis": {}, "v5": {}, "failures": {}}
     if prune_expired_dates(state, today):
         save_state(args.state, state)
 
@@ -194,13 +284,38 @@ def main():
             continue
         print(f"\n=== {watch.get('name', uid)} ===")
         try:
-            run_watch(uid, watch, state, settings, synopsis_state)
+            run_watch(
+                uid, watch, state, settings, synopsis_state,
+                shared_cache=shared_cache,
+            )
             save_state(args.state, state)
             save_state(args.synopsis_state, synopsis_state)
         except Exception as exc:
             print(f"[WATCH ERROR] {type(exc).__name__}: {exc}")
         finally:
             _save_watches(args.checker_watches, watches)
+
+    # A later watch may have succeeded on a request that previously failed for
+    # an overlapping watch. Reprocess only the failed dates now available from
+    # cache, so one runner cycle never counts the same date twice.
+    for uid, retry_tasks in _shared_retry_plans(shared_cache).items():
+        watch = watches.get(uid)
+        if not watch or str(watch.get("status", "active")).lower() == "closed":
+            continue
+        print(f"\n[RETRY] Reusing successful shared data for {watch.get('name', uid)}")
+        try:
+            run_watch(
+                uid, watch, state, settings, synopsis_state,
+                shared_cache=shared_cache,
+                retry_tasks=retry_tasks,
+            )
+            save_state(args.state, state)
+            save_state(args.synopsis_state, synopsis_state)
+        except Exception as exc:
+            print(f"[WATCH RETRY ERROR] {type(exc).__name__}: {exc}")
+        finally:
+            _save_watches(args.checker_watches, watches)
+    _send_unresolved_failure_alerts(watches, settings, shared_cache)
     print("\nCycle complete.")
 
 

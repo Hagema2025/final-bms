@@ -16,6 +16,7 @@ class Settings:
     ntfy_url: str = ""
     ntfy_topic: str = ""
     autolock_topic: str = ""
+    ntfy_error_topic: str = ""
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
 
@@ -34,6 +35,7 @@ class Settings:
             ntfy_url=os.getenv("NTFY_URL", "").strip().rstrip("/"),
             ntfy_topic=os.getenv("NTFY_TOPIC", "").strip().strip("/"),
             autolock_topic=os.getenv("NTFY_AUTOLOCK_TOPIC", "").strip().strip("/"),
+            ntfy_error_topic=os.getenv("NTFY_ERROR_TOPIC", "").strip().strip("/"),
             telegram_bot_token=os.getenv("TELEGRAM_BOT_TOKEN", "").strip(),
             telegram_chat_id=(os.getenv("GROUP_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID", "")).strip(),
         )

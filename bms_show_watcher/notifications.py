@@ -530,3 +530,28 @@ def send_autolock_ntfy(settings, title, show, seat_url):
     except requests.RequestException as exc:
         print(f"[NTFY] Request error: {exc}")
     return False
+
+
+def send_failure_ntfy(settings, watch_name, message):
+    """Send one per-watch API failure summary to the dedicated error topic."""
+    if not settings.ntfy_url or not settings.ntfy_error_topic:
+        print("[NTFY ERROR] Failure topic is not configured; summary not sent.")
+        return False
+    try:
+        response = requests.post(
+            f"{settings.ntfy_url}/{settings.ntfy_error_topic}",
+            data=message.encode("utf-8"),
+            headers={
+                "Title": str(watch_name)[:250],
+                "Priority": "high",
+                "Tags": "warning,rotating_light",
+            },
+            timeout=15,
+        )
+        if response.status_code in (200, 201):
+            print(f"[NTFY ERROR] Sent failure summary for {watch_name}.")
+            return True
+        print(f"[NTFY ERROR] Failed: HTTP {response.status_code} {response.text[:300]}")
+    except requests.RequestException as exc:
+        print(f"[NTFY ERROR] Request error: {exc}")
+    return False
