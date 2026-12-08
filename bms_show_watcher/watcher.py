@@ -1,5 +1,6 @@
 """Orchestrates synopsis prefiltering and language/date-specific V5 reads."""
 
+from copy import deepcopy
 from dataclasses import replace
 from datetime import datetime
 import re
@@ -349,6 +350,11 @@ def run_watch(
             synopsis_key,
             lambda: client.fetch_synopsis(base_event, referer),
         )
+        if synopsis:
+            # Reuse the network response across matching watches, but give each
+            # watch its own per-UID snapshot for all later parsing and handling.
+            synopsis = deepcopy(synopsis)
+            shared_cache.setdefault("synopsis_by_watch", {})[str(uid)] = synopsis
         _record_watch_result(shared_cache, uid, "synopsis", "success" if synopsis else "failed")
         if not synopsis:
             print(f"[WATCH] Fresh synopsis unavailable; leaving {name} unchanged this cycle.")

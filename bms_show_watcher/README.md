@@ -22,8 +22,9 @@ watches reuse successful synopsis and V5 payloads for the same event, region,
 language, and date. Failed or empty responses are never cached; if another
 watch later succeeds for a date, the earlier watch gets a catch-up pass for
 that date. These responses are fetched fresh again on the next runner cycle.
-A compact synopsis summary is stored
-per watch in `docs/synopsis_state.json`: movie title, genre, censor, release
+A reused synopsis response is copied per watch UID before processing, and a
+compact synopsis summary is stored per watch in `docs/synopsis_state.json`:
+movie title, genre, censor, release
 date, duration, advertised languages/formats, and the booking selector's
 language/format/event-code options (including selector analytics). The full
 response is discarded, and saved synopsis data is not used to skip the request
