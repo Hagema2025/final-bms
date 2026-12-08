@@ -341,7 +341,7 @@ def _telegram_call(settings, method, payload):
 
 
 def send_watch_expiry_alert(settings, watch, uid, movie_title=None):
-    """Tell the watch's base Telegram topic that all configured dates passed."""
+    """Send expiry to the base topic and link to it from variant topics."""
     if not settings.telegram_bot_token or not settings.telegram_chat_id:
         return False
     watch_name = str(watch.get("name", movie_title or f"Watch_{uid}"))
@@ -364,18 +364,41 @@ def send_watch_expiry_alert(settings, watch, uid, movie_title=None):
     thread_id = watch.get("message_thread_id")
     if thread_id:
         payload["message_thread_id"] = thread_id
-    try:
-        response = requests.post(
-            f"https://api.telegram.org/bot{settings.telegram_bot_token}/sendMessage",
-            json=payload,
-            timeout=15,
-        )
-        if response.status_code == 200:
-            return True
-        print(f"[TELEGRAM] Expiry alert failed: HTTP {response.status_code}")
-    except requests.RequestException as exc:
-        print(f"[TELEGRAM] Expiry alert error: {exc}")
-    return False
+    base_message = _telegram_call(settings, "sendMessage", payload)
+    if not isinstance(base_message, dict) or not base_message.get("message_id"):
+        return False
+
+    base_message_link = _message_link(
+        settings.telegram_chat_id,
+        thread_id,
+        base_message["message_id"],
+    )
+    variant_thread_ids = {}
+    for value in watch.get("variant_threads", {}).values():
+        if value and str(value) != str(thread_id or ""):
+            variant_thread_ids.setdefault(str(value), value)
+    variant_payload_base = {
+        "chat_id": settings.telegram_chat_id,
+        "text": (
+            "⏰ <b>Tracker Expired!</b>\n\n"
+            f"All the configured dates for <code>{escape(watch_name)}</code> "
+            "are now in the past.\nThis variant tracker has stopped."
+        ),
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
+    for variant_key in sorted(variant_thread_ids):
+        _telegram_call(settings, "sendMessage", {
+            **variant_payload_base,
+            "message_thread_id": variant_thread_ids[variant_key],
+            "reply_markup": {
+                "inline_keyboard": [[{
+                    "text": "View Base Expiry Alert",
+                    "url": base_message_link,
+                }]]
+            },
+        })
+    return True
 
 
 def delete_watch_topics(settings, watch):
@@ -409,6 +432,8 @@ def _message_link(chat_id, thread_id, message_id=None):
     elif chat.startswith("-"):
         chat = chat[1:]
     if message_id:
+        if not thread_id:
+            return f"https://t.me/c/{chat}/{message_id}"
         return f"https://t.me/c/{chat}/{thread_id}/{message_id}"
     return f"https://t.me/c/{chat}/{thread_id}"
 

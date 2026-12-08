@@ -77,9 +77,10 @@ not budget-filtered. Unresolved synopsis/V5 request failures produce one
 per-watch summary on `NTFY_ERROR_TOPIC` after overlapping-watch retries; a
 failure recovered from another watch's successful shared response is omitted.
 When all dates in an active watch have passed, its state and writable
-`data/bmsWatches.json` entry are cleared and one expiry alert with a **Delete
-Topic** button is sent. Closed watches are retained for 14 days, then their
-topics and state are cleaned up.
+`data/bmsWatches.json` entry are cleared. The base topic gets an expiry alert
+with a **Delete Topic** button; variant topics get an expiry notice with a link
+to that base alert. Closed watches are retained for 14 days, then their topics
+and state are cleaned up.
 
 This watcher reads showtimes and sends alerts. It does not reserve or lock
 seats; the separate Termux worker remains responsible for that. Expired active
