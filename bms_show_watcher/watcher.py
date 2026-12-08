@@ -10,7 +10,12 @@ from zoneinfo import ZoneInfo
 
 from .bms_client import BmsClient
 from .models import Variant
-from .notifications import ensure_variant_topic, send_autolock_ntfy, send_change_batch
+from .notifications import (
+    ensure_base_topic_title,
+    ensure_variant_topic,
+    send_autolock_ntfy,
+    send_change_batch,
+)
 from .parsers import parse_booking_variants, parse_calendar, parse_v5_shows
 from .regions import REGIONS
 from .state_store import (
@@ -362,6 +367,7 @@ def run_watch(
         variants_by_language = parse_booking_variants(synopsis)
         synopsis_state[str(uid)] = _synopsis_summary(synopsis, now_iso)
         synopsis_title = synopsis_state[str(uid)]["movie"]["title"] or name
+        ensure_base_topic_title(settings, watch, synopsis_title)
         existing_threads = watch.get("variant_threads", {})
         for topic_language, topic_variants in variants_by_language.items():
             for topic_variant in topic_variants:

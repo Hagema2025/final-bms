@@ -61,9 +61,10 @@ shows, added or removed categories, removed shows, and showtime changes.
 Availability and price changes are sent to Telegram, when
 `TELEGRAM_BOT_TOKEN` plus `GROUP_CHAT_ID` (or
 `TELEGRAM_CHAT_ID`) are configured. Telegram replies use the watch's existing
-`message_thread_id`. Format topics are created only when a matching show has a
-Telegram alert to send, and their names use the synopsis movie title. Existing
-topic names are updated when they differ. Opted-in autolock links go to
+`message_thread_id`; that base topic is renamed to the synopsis movie title.
+Format topics are created only when a matching show has a Telegram alert to
+send, and their names use the synopsis movie title. Existing topic names are
+updated when they differ. Opted-in autolock links go to
 `NTFY_AUTOLOCK_TOPIC` independently of standard ntfy filtering. Every affected
 show block lists all of that show's current categories, including unchanged
 ones; a removed category is included with ❌. A future show must be absent from

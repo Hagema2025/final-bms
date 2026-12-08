@@ -439,6 +439,27 @@ def _update_base_status(settings, watch, base_thread_id):
     })
 
 
+def ensure_base_topic_title(settings, watch, movie_title=None):
+    """Rename the watch's existing base forum topic to the synopsis title."""
+    if not settings.telegram_bot_token or not settings.telegram_chat_id:
+        return None
+    thread_id = watch.get("message_thread_id")
+    if not thread_id:
+        return None
+    topic_title = str(movie_title or watch.get("name", "Movie")).strip()[:128]
+    if not topic_title or watch.get("base_topic_title") == topic_title:
+        return thread_id
+    updated = _telegram_call(settings, "editForumTopic", {
+        "chat_id": settings.telegram_chat_id,
+        "message_thread_id": thread_id,
+        "name": topic_title,
+    })
+    if updated is not None:
+        watch["base_topic_title"] = topic_title
+        print(f"[TELEGRAM] Renamed watch topic to {topic_title}.")
+    return thread_id
+
+
 def ensure_variant_topic(settings, watch, variant, region_slug, movie_title=None):
     """Reuse or create a forum topic for this event-code variant and pin its intro."""
     if not settings.telegram_bot_token or not settings.telegram_chat_id:

@@ -191,7 +191,12 @@ def _sync_watches(primary_path, checker_path, state, synopsis_state=None, today=
             continue
         normalized = _normalize_watch(watch)
         previous = current.get(key, {})
-        for field in ("variant_threads", "variant_topic_titles", "variant_summary_msg_ids"):
+        for field in (
+            "base_topic_title",
+            "variant_threads",
+            "variant_topic_titles",
+            "variant_summary_msg_ids",
+        ):
             if field in previous:
                 normalized[field] = previous[field]
         if previous.get("dates") == normalized.get("dates") and previous.get("expired_notified"):
