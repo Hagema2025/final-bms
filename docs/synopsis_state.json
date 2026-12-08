@@ -134,7 +134,7 @@
     }
   },
   "20261207002740": {
-    "fetched_at": "2026-12-08T06:51:18+05:30",
+    "fetched_at": "2026-12-08T07:01:33+05:30",
     "movie": {
       "event_code": "ET00439706",
       "event_group_code": "EG00437704",
@@ -228,7 +228,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00439706|ET00526306|ET00526289|ET00526287",
+                "event_code": "ET00526287|ET00526306|ET00526289|ET00439706",
                 "format": "all_formats"
               }
             }
@@ -288,7 +288,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526288|ET00508620|ET00526312|ET00526291",
+                "event_code": "ET00526288|ET00508620|ET00526291|ET00526312",
                 "format": "all_formats"
               }
             }
@@ -298,7 +298,7 @@
     }
   },
   "20261208003431": {
-    "fetched_at": "2026-12-08T06:51:40+05:30",
+    "fetched_at": "2026-12-08T07:01:58+05:30",
     "movie": {
       "event_code": "ET00451914",
       "event_group_code": "EG00449671",
@@ -406,7 +406,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00524790|ET00523997|ET00518313|ET00523959",
+                "event_code": "ET00523959|ET00524790|ET00523997|ET00518313",
                 "format": "all_formats"
               }
             }
@@ -432,7 +432,7 @@
     }
   },
   "20261208003604": {
-    "fetched_at": "2026-12-08T06:51:45+05:30",
+    "fetched_at": "2026-12-08T07:02:03+05:30",
     "movie": {
       "event_code": "ET00522201",
       "event_group_code": "EG00519556",
