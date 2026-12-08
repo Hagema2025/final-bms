@@ -37,6 +37,7 @@
       "20261219": [],
       "20261220": []
     },
+    "base_topic_title": "Avengers: Doomsday",
     "variant_threads": {
       "ET00526291": 2682
     },
@@ -45,8 +46,7 @@
     },
     "variant_summary_msg_ids": {
       "ET00526291": 2683
-    },
-    "base_topic_title": "Avengers: Doomsday"
+    }
   },
   "20261208003431": {
     "name": "RamayanaHindi_20261208003431",
@@ -74,6 +74,7 @@
     "date_time_map": {
       "20261208": []
     },
+    "base_topic_title": "Ramayana",
     "variant_threads": {
       "ET00523997": 2699,
       "ET00524790": 2701
@@ -85,8 +86,7 @@
     "variant_summary_msg_ids": {
       "ET00523997": 2700,
       "ET00524790": 2702
-    },
-    "base_topic_title": "Ramayana"
+    }
   },
   "20261208003604": {
     "name": "TrainTamil_20261208003604",
@@ -114,6 +114,7 @@
     "date_time_map": {
       "20261208": []
     },
+    "base_topic_title": "Train",
     "variant_threads": {
       "ET00522201": 2705
     },
@@ -122,7 +123,6 @@
     },
     "variant_summary_msg_ids": {
       "ET00522201": 2706
-    },
-    "base_topic_title": "Train"
+    }
   }
 }
