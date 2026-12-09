@@ -47,5 +47,43 @@
     "variant_summary_msg_ids": {
       "ET00526291": 2683
     }
+  },
+  "20261210032259": {
+    "name": "DunePartThreeEnglish_20261210032259",
+    "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three-english/ET00491771",
+    "dates": [
+      "20261218",
+      "20261219"
+    ],
+    "theatre": [
+      "ags cinemas omr: navlur",
+      "cinepolis: bsr mall, omr, thoraipakkam",
+      "inox: the marina mall, omr",
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "AGS Cinemas OMR: Navlur": false,
+      "Cinepolis: BSR Mall, OMR, Thoraipakkam": false,
+      "INOX: The Marina Mall, OMR": true,
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2757,
+    "summary_msg_id": 2759,
+    "status_msg_id": 2760,
+    "budget_only": false,
+    "date_time_map": {
+      "20261218": [
+        "night"
+      ],
+      "20261219": []
+    },
+    "base_topic_title": "Dune: Part Three"
   }
 }
