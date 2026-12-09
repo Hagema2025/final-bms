@@ -32,30 +32,6 @@
     "status_msg_id": 2619,
     "budget_only": true
   },
-  "20261208003431": {
-    "name": "RamayanaHindi_20261208003431",
-    "url": "https://in.bookmyshow.com/movies/chennai/ramayana-hindi/ET00451914",
-    "dates": {
-      "20261208": []
-    },
-    "theatre": [
-      "Rakki Cinemas: OMR, Kelambakkam"
-    ],
-    "autolock_theatres": {
-      "Rakki Cinemas: OMR, Kelambakkam": true
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "English",
-      "Tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 2686,
-    "summary_msg_id": 2688,
-    "status_msg_id": 2689,
-    "budget_only": true
-  },
   "20261210032259": {
     "name": "DunePartThreeEnglish_20261210032259",
     "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three-english/ET00491771",
