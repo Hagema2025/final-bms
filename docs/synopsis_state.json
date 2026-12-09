@@ -1,6 +1,6 @@
 {
   "20261207002740": {
-    "fetched_at": "2026-12-09T13:21:23+05:30",
+    "fetched_at": "2026-12-09T13:31:42+05:30",
     "movie": {
       "event_code": "ET00439706",
       "event_group_code": "EG00437704",
@@ -94,7 +94,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526287|ET00526306|ET00526289|ET00439706",
+                "event_code": "ET00526306|ET00526287|ET00526289|ET00439706",
                 "format": "all_formats"
               }
             }
