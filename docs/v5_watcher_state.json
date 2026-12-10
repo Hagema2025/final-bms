@@ -157,7 +157,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -188,7 +188,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -219,7 +219,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -250,7 +250,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -281,7 +281,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -312,7 +312,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -348,7 +348,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -379,7 +379,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -410,7 +410,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -441,7 +441,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -462,7 +462,7 @@
                     "categories": [
                       {
                         "name": "3D SPECIAL",
-                        "availability": "SOLD OUT",
+                        "availability": "AVAILABLE",
                         "price": "₹ 94.35"
                       },
                       {
@@ -472,10 +472,11 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261218|MCSK|17574": {
                     "language": "Tamil",
@@ -503,11 +504,10 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   }
                 },
                 "autolock_ntfy": []
@@ -540,7 +540,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -561,7 +561,7 @@
                     "categories": [
                       {
                         "name": "3D SPECIAL",
-                        "availability": "SOLD OUT",
+                        "availability": "AVAILABLE",
                         "price": "₹ 94.35"
                       },
                       {
@@ -571,10 +571,11 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|MCSK|17577": {
                     "language": "Tamil",
@@ -602,11 +603,10 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261219|MCSK|17578": {
                     "language": "Tamil",
@@ -634,11 +634,10 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261219|MCSK|17579": {
                     "language": "Tamil",
@@ -651,12 +650,12 @@
                     "time": "07:45 PM",
                     "time_code": "1945",
                     "cutoff": "202612192030",
-                    "availability": "2",
+                    "availability": "3",
                     "screen": "",
                     "categories": [
                       {
                         "name": "3D SPECIAL",
-                        "availability": "SOLD OUT",
+                        "availability": "AVAILABLE",
                         "price": "₹ 94.35"
                       },
                       {
@@ -666,10 +665,11 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|MCSK|17580": {
                     "language": "Tamil",
@@ -682,12 +682,12 @@
                     "time": "11:00 PM",
                     "time_code": "2300",
                     "cutoff": "202612192345",
-                    "availability": "2",
+                    "availability": "3",
                     "screen": "",
                     "categories": [
                       {
                         "name": "3D SPECIAL",
-                        "availability": "SOLD OUT",
+                        "availability": "AVAILABLE",
                         "price": "₹ 94.35"
                       },
                       {
@@ -697,10 +697,11 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   }
                 },
                 "autolock_ntfy": []
@@ -733,7 +734,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -764,7 +765,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -795,11 +796,10 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261220|MCSK|17584": {
                     "language": "Tamil",
@@ -827,7 +827,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -858,7 +858,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -889,7 +889,7 @@
                       }
                     ],
                     "first_seen": "2026-12-08T00:21:18+05:30",
-                    "last_seen": "2026-12-10T18:01:43+05:30",
+                    "last_seen": "2026-12-10T18:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
