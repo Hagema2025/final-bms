@@ -41,17 +41,20 @@
     "variant_threads": {
       "ET00526291": 2682,
       "ET00526289": 2809,
-      "ET00508620": 2818
+      "ET00508620": 2818,
+      "ET00439706": 2823
     },
     "variant_topic_titles": {
       "ET00526291": "Avengers: Doomsday (Tamil 3D)",
       "ET00526289": "Avengers: Doomsday (English 3D)",
-      "ET00508620": "Avengers: Doomsday (Tamil 2D)"
+      "ET00508620": "Avengers: Doomsday (Tamil 2D)",
+      "ET00439706": "Avengers: Doomsday (English 2D)"
     },
     "variant_summary_msg_ids": {
       "ET00526291": 2683,
       "ET00526289": 2810,
-      "ET00508620": 2819
+      "ET00508620": 2819,
+      "ET00439706": 2824
     }
   },
   "20261210032259": {
