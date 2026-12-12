@@ -1,1 +1,34 @@
-{}
+{
+  "20261212233638": {
+    "name": "AvengersDoomsdayEnglish_20261212233638",
+    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
+    "dates": {
+      "20261217": [],
+      "20261218": [],
+      "20261219": [],
+      "20261220": []
+    },
+    "theatre": [
+      "Rakki Cinemas: OMR, Kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "autolock_screens": {
+      "Rakki Cinemas: OMR, Kelambakkam": [
+        "EPIQ"
+      ]
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "English",
+      "Tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2924,
+    "summary_msg_id": 2926,
+    "status_msg_id": 2927,
+    "budget_only": true
+  }
+}
