@@ -74,5 +74,48 @@
       "20261219": []
     },
     "base_topic_title": "Dune: Part Three"
+  },
+  "20261213013944": {
+    "name": "MakkalKaavalan_20261213013944",
+    "url": "https://in.bookmyshow.com/movies/chennai/makkal-kaavalan/ET00519986",
+    "dates": [
+      "20261213"
+    ],
+    "theatre": [
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "autolock_screens": {
+      "Rakki Cinemas: OMR, Kelambakkam": [
+        "EPIQ",
+        "RAKKI PLUS"
+      ]
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2938,
+    "summary_msg_id": 2940,
+    "status_msg_id": 2941,
+    "budget_only": true,
+    "date_time_map": {
+      "20261213": []
+    },
+    "base_topic_title": "Makkal Kaavalan",
+    "variant_threads": {
+      "ET00519986": 2945
+    },
+    "variant_topic_titles": {
+      "ET00519986": "Makkal Kaavalan (Tamil 2D)"
+    },
+    "variant_summary_msg_ids": {
+      "ET00519986": 2946
+    }
   }
 }
