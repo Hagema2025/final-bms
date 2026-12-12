@@ -90,8 +90,30 @@ def _wanted_format(fmt, filters):
 def _autolock_opted_in(show, watch):
     choices = watch.get("autolock_theatres", {})
     if isinstance(choices, dict):
-        return any(bool(enabled) and str(name).casefold() in show.venue.casefold() for name, enabled in choices.items())
-    return any(str(name).casefold() in show.venue.casefold() for name in _clean_list(choices))
+        opted_in = any(
+            bool(enabled) and str(name).casefold() in show.venue.casefold()
+            for name, enabled in choices.items()
+        )
+    else:
+        opted_in = any(
+            str(name).casefold() in show.venue.casefold()
+            for name in _clean_list(choices)
+        )
+    if not opted_in:
+        return False
+
+    screen_filters = watch.get("autolock_screens", {})
+    if isinstance(screen_filters, dict):
+        for venue_name, allowed_labels in screen_filters.items():
+            if str(venue_name).casefold() not in show.venue.casefold():
+                continue
+            labels = _clean_list(allowed_labels)
+            if labels:
+                # BMS sometimes puts auditorium features in screenAttr, and
+                # sometimes exposes the label as part of the selected format.
+                searchable = f"{show.screen} {show.format}".casefold()
+                return any(label.casefold() in searchable for label in labels)
+    return True
 
 
 def _price_is_budget(value, maximum):

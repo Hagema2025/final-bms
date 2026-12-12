@@ -51,6 +51,11 @@ Run one cycle directly from the repository root:
 python -m bms_show_watcher --watches data/bmsWatches.json --state data/v5_watcher_state.json
 ```
 
+To inspect raw screen fields for a movie, run `uv run python inspect_v5_screens.py`,
+paste a BookMyShow movie link, and optionally enter a date code. The script
+prints each show's `screenAttr` and `attributes` fields and saves the
+corresponding raw V5 response under `docs/raw_v5_responses/`.
+
 Optional environment settings: `BMS_REGION_CODE`, `BMS_REGION_SLUG`,
 `BMS_LATITUDE`, `BMS_LONGITUDE`, `BMS_GEOHASH`, `BMS_REQUEST_DELAY`,
 `BMS_SYNOPSIS_CACHE_SECONDS`, `BMS_REQUEST_RETRIES` (default `3` retries),
@@ -73,6 +78,9 @@ show block lists all of that show's current categories, including unchanged
 ones; a removed category is included with ❌. A future show must be absent from
 three successful snapshots before a removal alert is queued. Shows are pruned
 silently after their start time and past dates are removed from saved state.
+The optional `autolock_screens` watch setting restricts an opted-in venue to
+matching labels in the V5 screen or format fields; if configured, a label must
+match before an autolock ntfy is sent.
 With a watch's `budget_only` enabled, Telegram still receives all changes, but
 a batch is silent when no changed category is priced at or below
 `BUDGET_MAX_PRICE`; this only controls Telegram sound. Standard ntfy alerts are
