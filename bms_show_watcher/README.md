@@ -90,11 +90,13 @@ failure recovered from another watch's successful shared response is omitted.
 An unresolved failure can send an error ntfy on each runner cycle; these alerts
 are not suppressed. Each failed date includes the final HTTP/error detail and a
 short response title/body excerpt when available.
-When all dates in an active watch have passed, its state and writable
-`data/bmsWatches.json` entry are cleared. The base topic gets an expiry alert
-with a **Delete Topic** button; variant topics get an expiry notice with a link
-to that base alert. Closed watches are retained for 14 days, then their topics
-and state are cleaned up.
+When all dates in an active watch have passed, its V5 and synopsis state are
+cleared, but its `data/bmsWatches.json` entry and topic IDs remain so the bot
+can delete the base and variant topics from the expiry button. The expiry alert
+is sent once; after the bot removes the checker entry, sync will not restore
+the expired watch. Variant topics get an expiry notice with a link to the base
+alert. Closed watches are retained for 14 days, then their topics and state are
+cleaned up.
 
 This watcher reads showtimes and sends alerts. It does not reserve or lock
 seats; the separate Termux worker remains responsible for that. Expired active

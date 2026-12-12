@@ -283,11 +283,13 @@ def main():
             state.pop(str(uid), None)
             synopsis_state.pop(str(uid), None)
             if not watch.get("expired_notified"):
-                send_watch_expiry_alert(settings, watch, str(uid), movie_title)
-                print(f"[CLEANUP] All watch dates passed; stopped {watch.get('name', uid)}")
-            watches.pop(uid, None)
+                if send_watch_expiry_alert(settings, watch, str(uid), movie_title):
+                    watch["expired_notified"] = True
+                    print(f"[CLEANUP] All watch dates passed; stopped {watch.get('name', uid)}")
             save_state(args.state, state)
             save_state(args.synopsis_state, synopsis_state)
+            # Keep the checker entry and topic IDs until the bot's delete-topic
+            # callback removes it, so it can still find every related thread.
             _save_watches(args.checker_watches, watches)
             continue
         print(f"\n=== {watch.get('name', uid)} ===")
