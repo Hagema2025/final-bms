@@ -1,1 +1,78 @@
-{}
+{
+  "20261212233638": {
+    "name": "AvengersDoomsdayEnglish_20261212233638",
+    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
+    "dates": [
+      "20261217",
+      "20261218",
+      "20261219",
+      "20261220"
+    ],
+    "theatre": [
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "autolock_screens": {
+      "Rakki Cinemas: OMR, Kelambakkam": [
+        "EPIQ"
+      ]
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2924,
+    "summary_msg_id": 2926,
+    "status_msg_id": 2927,
+    "budget_only": true,
+    "date_time_map": {
+      "20261217": [],
+      "20261218": [],
+      "20261219": [],
+      "20261220": []
+    },
+    "base_topic_title": "Avengers: Doomsday"
+  },
+  "20261212233835": {
+    "name": "DunePartThreeEnglish_20261212233835",
+    "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three-english/ET00491771",
+    "dates": [
+      "20261218",
+      "20261219"
+    ],
+    "theatre": [
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "autolock_screens": {
+      "Rakki Cinemas: OMR, Kelambakkam": [
+        "EPIQ"
+      ]
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2930,
+    "summary_msg_id": 2932,
+    "status_msg_id": 2933,
+    "budget_only": true,
+    "date_time_map": {
+      "20261218": [
+        "night"
+      ],
+      "20261219": []
+    },
+    "base_topic_title": "Dune: Part Three"
+  }
+}
