@@ -31,8 +31,8 @@ response is discarded, and saved synopsis data is not used to skip the request
 on the next run. Override this path with `BMS_SYNOPSIS_STATE_FILE`.
 
 State is stored per watch, language, format, and date. Each date contains its
-own `shows` dictionary and `autolock_ntfy` list, so expired dates can be cleared
-without rewriting other dates.
+own `shows` dictionary. Each saved show category has an `autolock_ntfy` boolean
+so autolock alerts are deduplicated independently by category.
 
 `main.py` is the drop-in launcher. Keep the existing `data/watches.json`,
 `.env`, and `data/` / `docs/` folders. Copy `main.py` and the complete
@@ -73,7 +73,10 @@ Availability and price changes are sent to Telegram, when
 Format topics are created only when a matching show has a Telegram alert to
 send, and their names use the synopsis movie title. Existing topic names are
 updated when they differ. Opted-in autolock links go to
-`NTFY_AUTOLOCK_TOPIC` independently of standard ntfy filtering. Every affected
+`NTFY_AUTOLOCK_TOPIC` independently of standard ntfy filtering. For opted-in
+shows, each category marked available triggers its own autolock alert once; a
+category still marked sold out can alert later when it becomes available. The
+ntfy title and body include the category. Every affected
 show block lists all of that show's current categories, including unchanged
 ones; a removed category is included with ❌. A future show must be absent from
 three successful snapshots before a removal alert is queued. Shows are pruned

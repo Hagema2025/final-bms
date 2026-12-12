@@ -116,6 +116,11 @@ def _autolock_opted_in(show, watch):
     return True
 
 
+def _category_is_available(category):
+    status = str(category.get("availability", "")).strip().casefold()
+    return status in {"available", "avail", "avl", "filling fast", "almost full"}
+
+
 def _price_is_budget(value, maximum):
     cleaned = str(value or "").replace(",", "")
     match = re.search(r"\d+(?:\.\d+)?", cleaned)
@@ -582,13 +587,30 @@ def run_watch(
                                 "channels": pending_channels,
                             })
 
-                    if _autolock_opted_in(show, watch) and not was_autolock_notified(format_state, show.key):
+                    if _autolock_opted_in(show, watch):
                         seat_url = (
                             f"https://in.bookmyshow.com/movies/{settings.region_slug}/seat-layout/"
                             f"{show.event_code}/{show.venue_code}/{show.session_id}/{show.date}"
                         )
-                        if send_autolock_ntfy(settings, name, show, seat_url):
-                            mark_autolock_notified(format_state, show.key)
+                        pending_categories = [
+                            category for category in record.get("categories", [])
+                            if (
+                                _category_is_available(category)
+                                and not was_autolock_notified(category)
+                            )
+                        ]
+                        if pending_categories and send_autolock_ntfy(
+                            settings,
+                            name,
+                            show,
+                            seat_url,
+                            category_names=[
+                                str(category.get("name", ""))
+                                for category in pending_categories
+                            ],
+                        ):
+                            for category in pending_categories:
+                                mark_autolock_notified(category)
 
                 alert_channels = []
                 if settings.ntfy_url and settings.ntfy_topic:

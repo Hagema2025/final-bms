@@ -14,25 +14,25 @@ def load_state(path):
 
 
 def migrate_state_schema(state):
-    """Move legacy format-level show records under their show date."""
+    """Migrate date state and move autolock dedupe flags onto categories."""
     for watch_state in state.values():
         for language_state in watch_state.get("languages", {}).values():
             for format_state in language_state.get("formats", {}).values():
-                if "dates" in format_state:
-                    continue
-                old_shows = format_state.pop("shows", {})
-                old_autolock = format_state.pop("autolock_ntfy", [])
-                dates = {}
-                for show_key, show in old_shows.items():
-                    date = str(show.get("date") or str(show_key).split("|", 1)[0])
-                    date_state = dates.setdefault(date, {"shows": {}, "autolock_ntfy": []})
-                    date_state["shows"][show_key] = show
-                for show_key in old_autolock:
-                    date = str(show_key).split("|", 1)[0]
-                    dates.setdefault(date, {"shows": {}, "autolock_ntfy": []})[
-                        "autolock_ntfy"
-                    ].append(show_key)
-                format_state["dates"] = dates
+                if "dates" not in format_state:
+                    old_shows = format_state.pop("shows", {})
+                    format_state.pop("autolock_ntfy", None)
+                    dates = {}
+                    for show_key, show in old_shows.items():
+                        date = str(show.get("date") or str(show_key).split("|", 1)[0])
+                        date_state = dates.setdefault(date, {"shows": {}})
+                        date_state["shows"][show_key] = show
+                    format_state["dates"] = dates
+
+                for date_state in format_state.get("dates", {}).values():
+                    date_state.pop("autolock_ntfy", None)
+                    for show in date_state.setdefault("shows", {}).values():
+                        for category in show.get("categories", []):
+                            category.setdefault("autolock_ntfy", False)
     return state
 
 
@@ -45,7 +45,7 @@ def save_state(path, state):
 
 
 def prune_expired_dates(state, today):
-    """Drop saved show records and autolock keys for dates before today (IST)."""
+    """Drop saved show records for dates before today (IST)."""
     changed = False
     for watch_state in state.values():
         for language_state in watch_state.get("languages", {}).values():
@@ -70,12 +70,6 @@ def prune_past_shows(format_state, date, is_future):
     ]
     for key in expired_keys:
         shows.pop(key, None)
-    if expired_keys:
-        expired = set(expired_keys)
-        format_state["autolock_ntfy"] = [
-            key for key in format_state.setdefault("autolock_ntfy", [])
-            if key not in expired
-        ]
     return len(expired_keys)
 
 
@@ -89,10 +83,6 @@ def remove_saved_show(state, record):
                     for key, saved in list(shows.items()):
                         if saved is record:
                             shows.pop(key, None)
-                            date_state["autolock_ntfy"] = [
-                                sent_key for sent_key in date_state.get("autolock_ntfy", [])
-                                if sent_key != key
-                            ]
                             return True
     return False
 
@@ -106,7 +96,6 @@ def ensure_format_state(state, watch_uid, language, fmt, date):
     dates = format_state.setdefault("dates", {})
     date_state = dates.setdefault(str(date), {})
     date_state.setdefault("shows", {})
-    date_state.setdefault("autolock_ntfy", [])
     return date_state
 
 
@@ -215,6 +204,13 @@ def record_change(format_state, show, timestamp):
     record["first_seen"] = (previous or {}).get("first_seen", timestamp)
     record["last_seen"] = timestamp
     record["alerted"] = (previous or {}).get("alerted", False)
+    previous_categories = {
+        str(item.get("name", "")).casefold(): item
+        for item in (previous or {}).get("categories", [])
+    }
+    for category in record.get("categories", []):
+        old_category = previous_categories.get(str(category.get("name", "")).casefold(), {})
+        category["autolock_ntfy"] = bool(old_category.get("autolock_ntfy", False))
     record["missing_count"] = 0
     record["removed"] = False
     if previous and previous.get("pending_alerts"):
@@ -277,11 +273,9 @@ def mark_alerted(record, timestamp):
     record["alerted_at"] = timestamp
 
 
-def was_autolock_notified(format_state, show_key):
-    return show_key in format_state.setdefault("autolock_ntfy", [])
+def was_autolock_notified(category):
+    return bool(category.get("autolock_ntfy", False))
 
 
-def mark_autolock_notified(format_state, show_key):
-    sent = format_state.setdefault("autolock_ntfy", [])
-    if show_key not in sent:
-        sent.append(show_key)
+def mark_autolock_notified(category):
+    category["autolock_ntfy"] = True

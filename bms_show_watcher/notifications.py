@@ -552,19 +552,24 @@ def ensure_variant_topic(settings, watch, variant, region_slug, movie_title=None
     return thread_id
 
 
-def send_autolock_ntfy(settings, title, show, seat_url):
+def send_autolock_ntfy(settings, title, show, seat_url, category_names=None):
     if not settings.ntfy_url or not settings.autolock_topic:
         print("[NTFY] Autolock topic is not configured; no notification sent.")
         return False
     fmt = show.format.upper()
     dimension = "3D" if re.search(r"\b3D\b", fmt, re.IGNORECASE) else "2D"
     topic_url = f"{settings.ntfy_url}/{settings.autolock_topic}"
+    category_names = [str(name) for name in (category_names or []) if str(name)]
+    category_list = "[" + ", ".join(category_names) + "]"
     try:
         response = requests.post(
             topic_url,
-            data=f"FORMAT={dimension}\n{seat_url}".encode("utf-8"),
+            data=f"FORMAT={dimension}\n{seat_url}\nCATEGORY={category_list}".encode("utf-8"),
             headers={
-                "Title": f"{title} | {show.language} {show.format} | {show.venue} | {show.time}"[:250],
+                "Title": (
+                    f"{title} | {show.language} {show.format} | {show.venue} | "
+                    f"{show.time} | {category_list}"
+                )[:250],
                 "Priority": "high",
                 "Click": seat_url,
             },
