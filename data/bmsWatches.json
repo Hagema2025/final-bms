@@ -20,6 +20,11 @@
       "Rakki Cinemas: OMR, Kelambakkam": true,
       "The Vijay Park Multiplex: Injambakkam ECR 4K Atmos": false
     },
+    "autolock_screens": {
+      "Rakki Cinemas: OMR, Kelambakkam": [
+        "EPIQ"
+      ]
+    },
     "time_period": [],
     "discover_variants": true,
     "languages": [
@@ -75,6 +80,14 @@
       "Cinepolis: BSR Mall, OMR, Thoraipakkam": false,
       "INOX: The Marina Mall, OMR": true,
       "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "autolock_screens": {
+      "INOX: The Marina Mall, OMR": [
+        "BIGPIX"
+      ],
+      "Rakki Cinemas: OMR, Kelambakkam": [
+        "EPIQ"
+      ]
     },
     "time_period": [],
     "discover_variants": true,
