@@ -30,5 +30,37 @@
     "summary_msg_id": 2926,
     "status_msg_id": 2927,
     "budget_only": true
+  },
+  "20261212233835": {
+    "name": "DunePartThreeEnglish_20261212233835",
+    "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three-english/ET00491771",
+    "dates": {
+      "20261218": [
+        "night"
+      ],
+      "20261219": []
+    },
+    "theatre": [
+      "Rakki Cinemas: OMR, Kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
+    },
+    "autolock_screens": {
+      "Rakki Cinemas: OMR, Kelambakkam": [
+        "EPIQ"
+      ]
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "English",
+      "Tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 2930,
+    "summary_msg_id": 2932,
+    "status_msg_id": 2933,
+    "budget_only": true
   }
 }
