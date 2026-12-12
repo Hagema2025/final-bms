@@ -12,6 +12,8 @@ from curl_cffi import requests
 ALERT_SEPARATOR = "╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌"
 TELEGRAM_CHUNK_LIMIT = 3500
 CATEGORY_CHANGE_ORDER = ("NEW", "RESTOCKED", "STATUS", "PRICE_DROP", "PRICE_INCREASE", "PRICE")
+AUTOLOCK_NTFY_MIN_GAP_SECONDS = 2.0
+_last_autolock_ntfy_started = 0.0
 
 
 def _movie_title(watch, title=None):
@@ -553,6 +555,7 @@ def ensure_variant_topic(settings, watch, variant, region_slug, movie_title=None
 
 
 def send_autolock_ntfy(settings, title, show, seat_url, category_names=None):
+    global _last_autolock_ntfy_started
     if not settings.ntfy_url or not settings.autolock_topic:
         print("[NTFY] Autolock topic is not configured; no notification sent.")
         return False
@@ -562,6 +565,10 @@ def send_autolock_ntfy(settings, title, show, seat_url, category_names=None):
     category_names = [str(name) for name in (category_names or []) if str(name)]
     category_list = "[" + ", ".join(category_names) + "]"
     try:
+        elapsed = time.monotonic() - _last_autolock_ntfy_started
+        if _last_autolock_ntfy_started and elapsed < AUTOLOCK_NTFY_MIN_GAP_SECONDS:
+            time.sleep(AUTOLOCK_NTFY_MIN_GAP_SECONDS - elapsed)
+        _last_autolock_ntfy_started = time.monotonic()
         response = requests.post(
             topic_url,
             data=f"FORMAT={dimension}\n{seat_url}\nCATEGORY={category_list}".encode("utf-8"),
