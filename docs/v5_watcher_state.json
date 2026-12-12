@@ -215,11 +215,10 @@
                       }
                     ],
                     "first_seen": "2026-12-13T01:42:32+05:30",
-                    "last_seen": "2026-12-13T01:42:32+05:30",
+                    "last_seen": "2026-12-13T01:52:32+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261213|RAKK|6495": {
                     "language": "Tamil",
@@ -249,11 +248,10 @@
                       }
                     ],
                     "first_seen": "2026-12-13T01:42:32+05:30",
-                    "last_seen": "2026-12-13T01:42:32+05:30",
+                    "last_seen": "2026-12-13T01:52:32+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261213|RAKK|6496": {
                     "language": "Tamil",
@@ -283,11 +281,10 @@
                       }
                     ],
                     "first_seen": "2026-12-13T01:42:32+05:30",
-                    "last_seen": "2026-12-13T01:42:32+05:30",
+                    "last_seen": "2026-12-13T01:52:32+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261213|RAKK|6497": {
                     "language": "Tamil",
@@ -317,11 +314,10 @@
                       }
                     ],
                     "first_seen": "2026-12-13T01:42:32+05:30",
-                    "last_seen": "2026-12-13T01:42:32+05:30",
+                    "last_seen": "2026-12-13T01:52:32+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261213|RAKK|6498": {
                     "language": "Tamil",
@@ -351,11 +347,10 @@
                       }
                     ],
                     "first_seen": "2026-12-13T01:42:32+05:30",
-                    "last_seen": "2026-12-13T01:42:32+05:30",
+                    "last_seen": "2026-12-13T01:52:32+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   }
                 }
               }
