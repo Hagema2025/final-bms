@@ -12,7 +12,7 @@ from curl_cffi import requests
 ALERT_SEPARATOR = "╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌ ╌"
 TELEGRAM_CHUNK_LIMIT = 3500
 CATEGORY_CHANGE_ORDER = ("NEW", "RESTOCKED", "STATUS", "PRICE_DROP", "PRICE_INCREASE", "PRICE")
-AUTOLOCK_NTFY_MIN_GAP_SECONDS = 2.0
+AUTOLOCK_NTFY_MIN_GAP_SECONDS = .5
 _last_autolock_ntfy_started = 0.0
 
 
