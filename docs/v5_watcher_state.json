@@ -1,1 +1,197 @@
-{}
+{
+  "20261213013944": {
+    "languages": {
+      "Tamil": {
+        "formats": {
+          "2D": {
+            "dates": {
+              "20261213": {
+                "shows": {
+                  "20261213|RAKK|6499": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00519986",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6499",
+                    "date": "20261213",
+                    "time": "10:15 AM",
+                    "time_code": "1015",
+                    "cutoff": "202612131030",
+                    "availability": "3",
+                    "screen": "SCREEN 5",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00",
+                        "autolock_ntfy": false
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00",
+                        "autolock_ntfy": false
+                      },
+                      {
+                        "name": "LOUNGER",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00",
+                        "autolock_ntfy": false
+                      }
+                    ],
+                    "first_seen": "2026-12-13T02:41:23+05:30",
+                    "last_seen": "2026-12-13T02:41:23+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261213|RAKK|6495": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00519986",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6495",
+                    "date": "20261213",
+                    "time": "12:15 PM",
+                    "time_code": "1215",
+                    "cutoff": "202612131230",
+                    "availability": "3",
+                    "screen": "RAKKI PLUS",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-13T02:41:23+05:30",
+                    "last_seen": "2026-12-13T02:41:23+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261213|RAKK|6496": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00519986",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6496",
+                    "date": "20261213",
+                    "time": "03:25 PM",
+                    "time_code": "1525",
+                    "cutoff": "202612131540",
+                    "availability": "3",
+                    "screen": "RAKKI PLUS",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-13T02:41:23+05:30",
+                    "last_seen": "2026-12-13T02:41:23+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261213|RAKK|6497": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00519986",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6497",
+                    "date": "20261213",
+                    "time": "07:10 PM",
+                    "time_code": "1910",
+                    "cutoff": "202612131925",
+                    "availability": "3",
+                    "screen": "RAKKI PLUS",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-13T02:41:23+05:30",
+                    "last_seen": "2026-12-13T02:41:23+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261213|RAKK|6498": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00519986",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6498",
+                    "date": "20261213",
+                    "time": "10:30 PM",
+                    "time_code": "2230",
+                    "cutoff": "202612132245",
+                    "availability": "3",
+                    "screen": "RAKKI PLUS",
+                    "categories": [
+                      {
+                        "name": "Premium",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 190.00",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "Elite",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 150.00",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-13T02:41:23+05:30",
+                    "last_seen": "2026-12-13T02:41:23+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "_meta": {
+      "event_code": "ET00519986"
+    }
+  }
+}
