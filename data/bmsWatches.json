@@ -93,6 +93,15 @@
       ],
       "20261219": []
     },
-    "base_topic_title": "Dune: Part Three"
+    "base_topic_title": "Dune: Part Three",
+    "variant_threads": {
+      "ET00491771": 2909
+    },
+    "variant_topic_titles": {
+      "ET00491771": "Dune: Part Three (English 2D)"
+    },
+    "variant_summary_msg_ids": {
+      "ET00491771": 2910
+    }
   }
 }
