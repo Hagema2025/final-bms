@@ -1,34 +1,4 @@
 {
-  "20261213013944": {
-    "name": "MakkalKaavalan_20261213013944",
-    "url": "https://in.bookmyshow.com/movies/chennai/makkal-kaavalan/ET00519986",
-    "dates": {
-      "20261213": []
-    },
-    "theatre": [
-      "Rakki Cinemas: OMR, Kelambakkam"
-    ],
-    "autolock_theatres": {
-      "Rakki Cinemas: OMR, Kelambakkam": true
-    },
-    "autolock_screens": {
-      "Rakki Cinemas: OMR, Kelambakkam": [
-        "EPIQ",
-        "RAKKI PLUS"
-      ]
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "English",
-      "Tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 2938,
-    "summary_msg_id": 2940,
-    "status_msg_id": 2941,
-    "budget_only": true
-  },
   "20261213025434": {
     "name": "AvengersDoomsdayEnglish_20261213025434",
     "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
