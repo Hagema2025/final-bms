@@ -1,9 +1,12 @@
 {
-  "20261213013944": {
-    "name": "MakkalKaavalan_20261213013944",
-    "url": "https://in.bookmyshow.com/movies/chennai/makkal-kaavalan/ET00519986",
+  "20261213025434": {
+    "name": "AvengersDoomsdayEnglish_20261213025434",
+    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
     "dates": [
-      "20261213"
+      "20261217",
+      "20261218",
+      "20261219",
+      "20261220"
     ],
     "theatre": [
       "rakki cinemas: omr, kelambakkam"
@@ -20,25 +23,60 @@
     "time_period": [],
     "discover_variants": true,
     "languages": [
-      "english",
-      "tamil"
+      "english"
     ],
     "formats": [],
-    "message_thread_id": 2938,
-    "summary_msg_id": 2940,
-    "status_msg_id": 2941,
+    "message_thread_id": 2954,
+    "summary_msg_id": 2956,
+    "status_msg_id": 2957,
     "budget_only": true,
     "date_time_map": {
-      "20261213": []
+      "20261217": [],
+      "20261218": [],
+      "20261219": [],
+      "20261220": []
     },
-    "variant_threads": {
-      "ET00519986": 2951
+    "base_topic_title": "Avengers: Doomsday"
+  },
+  "20261213030109": {
+    "name": "DunePartThreeEnglish_20261213030109",
+    "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three-english/ET00491771",
+    "dates": [
+      "20261216",
+      "20261217",
+      "20261218",
+      "20261219",
+      "20261220"
+    ],
+    "theatre": [
+      "rakki cinemas: omr, kelambakkam"
+    ],
+    "autolock_theatres": {
+      "Rakki Cinemas: OMR, Kelambakkam": true
     },
-    "variant_topic_titles": {
-      "ET00519986": "Makkal Kaavalan (Tamil 2D)"
+    "autolock_screens": {
+      "Rakki Cinemas: OMR, Kelambakkam": [
+        "EPIQ",
+        "RAKKI PLUS"
+      ]
     },
-    "variant_summary_msg_ids": {
-      "ET00519986": 2952
-    }
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english"
+    ],
+    "formats": [],
+    "message_thread_id": 2960,
+    "summary_msg_id": 2962,
+    "status_msg_id": 2963,
+    "budget_only": true,
+    "date_time_map": {
+      "20261216": [],
+      "20261217": [],
+      "20261218": [],
+      "20261219": [],
+      "20261220": []
+    },
+    "base_topic_title": "Dune: Part Three"
   }
 }
