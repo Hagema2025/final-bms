@@ -53,8 +53,11 @@ python -m bms_show_watcher --watches data/bmsWatches.json --state data/v5_watche
 
 Optional environment settings: `BMS_REGION_CODE`, `BMS_REGION_SLUG`,
 `BMS_LATITUDE`, `BMS_LONGITUDE`, `BMS_GEOHASH`, `BMS_REQUEST_DELAY`,
-`BMS_SYNOPSIS_CACHE_SECONDS`, `BUDGET_MAX_PRICE` (default `130`), `NTFY_URL`,
-`NTFY_AUTOLOCK_TOPIC`, and `NTFY_ERROR_TOPIC`.
+`BMS_SYNOPSIS_CACHE_SECONDS`, `BMS_REQUEST_RETRIES` (default `3` retries),
+`BMS_RETRY_DELAY` (default `5` seconds; retry waits are 5, 10, 15 seconds),
+`BUDGET_MAX_PRICE` (default `130`),
+`NTFY_URL`, `NTFY_AUTOLOCK_TOPIC`, and `NTFY_ERROR_TOPIC`. API requests wait 5
+seconds by default; override that spacing with `BMS_REQUEST_DELAY`.
 
 The package sends standard ntfy alerts to `NTFY_TOPIC` for newly discovered
 shows, added or removed categories, removed shows, and showtime changes.
@@ -76,6 +79,9 @@ a batch is silent when no changed category is priced at or below
 not budget-filtered. Unresolved synopsis/V5 request failures produce one
 per-watch summary on `NTFY_ERROR_TOPIC` after overlapping-watch retries; a
 failure recovered from another watch's successful shared response is omitted.
+An unresolved failure can send an error ntfy on each runner cycle; these alerts
+are not suppressed. Each failed date includes the final HTTP/error detail and a
+short response title/body excerpt when available.
 When all dates in an active watch have passed, its state and writable
 `data/bmsWatches.json` entry are cleared. The base topic gets an expiry alert
 with a **Delete Topic** button; variant topics get an expiry notice with a link

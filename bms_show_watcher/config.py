@@ -10,7 +10,9 @@ class Settings:
     longitude: str = "80.206"
     geohash: str = "tf3"
     request_timeout: int = 25
-    request_delay_seconds: float = 2.0
+    request_delay_seconds: float = 5.0
+    request_retries: int = 3
+    retry_delay_seconds: float = 5.0
     synopsis_cache_seconds: int = 900
     budget_max_price: float = 130.0
     ntfy_url: str = ""
@@ -29,7 +31,9 @@ class Settings:
             longitude=os.getenv("BMS_LONGITUDE", "80.206").strip(),
             geohash=os.getenv("BMS_GEOHASH", "tf3").strip(),
             request_timeout=int(os.getenv("BMS_REQUEST_TIMEOUT", "25")),
-            request_delay_seconds=float(os.getenv("BMS_REQUEST_DELAY", "2")),
+            request_delay_seconds=float(os.getenv("BMS_REQUEST_DELAY", "5")),
+            request_retries=max(0, int(os.getenv("BMS_REQUEST_RETRIES", "3"))),
+            retry_delay_seconds=max(0.0, float(os.getenv("BMS_RETRY_DELAY", "5"))),
             synopsis_cache_seconds=int(os.getenv("BMS_SYNOPSIS_CACHE_SECONDS", "900")),
             budget_max_price=float(os.getenv("BUDGET_MAX_PRICE", "130")),
             ntfy_url=os.getenv("NTFY_URL", "").strip().rstrip("/"),

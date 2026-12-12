@@ -1,5 +1,7 @@
 """Small HTTP client for the public BMS synopsis and showtimes endpoints."""
 
+import html
+import re
 import time
 
 from curl_cffi import requests
@@ -15,6 +17,7 @@ V5_URL = (
 class BmsClient:
     def __init__(self, settings):
         self.settings = settings
+        self.last_error = ""
         self.session = requests.Session(impersonate="chrome")
         self.session.headers.update({
             "User-Agent": (
@@ -38,38 +41,118 @@ class BmsClient:
     def close(self):
         self.session.close()
 
-    def _get_json(self, url, params, referer, label):
-        # Keep requests sequential and spaced; on 429, stop this watch cycle
-        # and allow the next scheduled run to retry instead of adding load.
-        time.sleep(max(0.0, self.settings.request_delay_seconds))
+    def _retry_wait(self, retry_number, response=None):
+        wait_seconds = max(0.0, self.settings.retry_delay_seconds * retry_number)
+        retry_after = response.headers.get("Retry-After", "") if response is not None else ""
         try:
-            response = self.session.get(
-                url,
-                params=params,
-                headers={"Referer": referer},
-                timeout=self.settings.request_timeout,
-            )
-        except requests.RequestException as exc:
-            print(f"[BMS] {label} request failed: {exc}")
-            return None
+            retry_after_seconds = max(0.0, float(retry_after))
+        except (TypeError, ValueError):
+            retry_after_seconds = 0.0
+        return min(60.0, max(wait_seconds, retry_after_seconds))
 
-        print(f"[BMS] {label} HTTP {response.status_code}")
-        if response.status_code == 429:
-            retry_after = response.headers.get("Retry-After")
-            suffix = f"; Retry-After={retry_after}s" if retry_after else ""
-            print(f"[BMS] Rate limited{suffix}; skipping this request until next run.")
-            return None
-        if response.status_code != 200:
-            print(f"[BMS] Response: {response.text[:500]}")
-            return None
-        if "json" not in response.headers.get("content-type", "").lower():
-            print(f"[BMS] Expected JSON, received {response.headers.get('content-type', '?')}.")
-            return None
-        try:
-            return response.json()
-        except ValueError:
-            print(f"[BMS] Could not decode JSON for {label}.")
-            return None
+    @staticmethod
+    def _response_error(response):
+        body = str(response.text or "")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", body, re.IGNORECASE | re.DOTALL)
+        title = html.unescape(title_match.group(1)) if title_match else ""
+        body = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", body, flags=re.IGNORECASE | re.DOTALL)
+        body = html.unescape(re.sub(r"<[^>]+>", " ", body))
+        body = " ".join(body.split())
+        if title:
+            title = " ".join(title.split())
+            if body.casefold().startswith(title.casefold()):
+                body = body[len(title):].strip(" :-")
+            detail = f"{title}: {body}" if body else title
+        else:
+            detail = body
+        return f"HTTP {response.status_code}" + (f" — {detail[:280]}" if detail else "")
+
+    def _get_json(self, url, params, referer, label):
+        self.last_error = ""
+        attempts = max(0, int(self.settings.request_retries)) + 1
+        next_wait_override = None
+        for attempt in range(attempts):
+            if attempt == 0:
+                wait_seconds = max(0.0, self.settings.request_delay_seconds)
+            else:
+                wait_seconds = (
+                    next_wait_override
+                    if next_wait_override is not None
+                    else max(0.0, self.settings.retry_delay_seconds * attempt)
+                )
+            if wait_seconds:
+                time.sleep(wait_seconds)
+
+            try:
+                response = self.session.get(
+                    url,
+                    params=params,
+                    headers={"Referer": referer},
+                    timeout=self.settings.request_timeout,
+                )
+            except requests.RequestException as exc:
+                if attempt + 1 < attempts:
+                    retry_wait = self._retry_wait(attempt + 1)
+                    next_wait_override = retry_wait
+                    print(f"[BMS] {label} request failed ({exc}); retrying after {retry_wait:g}s.")
+                    continue
+                self.last_error = f"Network error after {attempts} attempt(s): {exc}"
+                print(f"[BMS] {label} request failed after {attempts} attempt(s): {exc}")
+                return None
+
+            print(f"[BMS] {label} HTTP {response.status_code} (attempt {attempt + 1}/{attempts})")
+            retryable = (
+                response.status_code in {403, 429}
+                or 500 <= response.status_code <= 599
+            )
+            if retryable and attempt + 1 < attempts:
+                wait_seconds = self._retry_wait(attempt + 1, response)
+                next_wait_override = wait_seconds
+                print(f"[BMS] Retryable HTTP {response.status_code}; retrying after {wait_seconds:g}s.")
+                continue
+
+            if response.status_code != 200:
+                if response.status_code == 429:
+                    retry_after = response.headers.get("Retry-After")
+                    suffix = f"; Retry-After={retry_after}s" if retry_after else ""
+                    print(f"[BMS] Rate limited{suffix}; skipping this request until next run.")
+                self.last_error = self._response_error(response)
+                print(f"[BMS] Response: {self.last_error}")
+                return None
+            if "json" not in response.headers.get("content-type", "").lower():
+                if attempt + 1 < attempts:
+                    wait_seconds = self._retry_wait(attempt + 1)
+                    next_wait_override = wait_seconds
+                    print(f"[BMS] {label} returned non-JSON; retrying after {wait_seconds:g}s.")
+                    continue
+                self.last_error = (
+                    f"{self._response_error(response)}; expected JSON, received "
+                    f"{response.headers.get('content-type', '?')}"
+                )
+                print(f"[BMS] {self.last_error}")
+                return None
+            try:
+                payload = response.json()
+            except ValueError:
+                if attempt + 1 < attempts:
+                    wait_seconds = self._retry_wait(attempt + 1)
+                    next_wait_override = wait_seconds
+                    print(f"[BMS] {label} returned invalid JSON; retrying after {wait_seconds:g}s.")
+                    continue
+                self.last_error = f"{self._response_error(response)} — invalid JSON response"
+                print(f"[BMS] Could not decode JSON for {label}: {self.last_error}")
+                return None
+            if not payload:
+                if attempt + 1 < attempts:
+                    wait_seconds = self._retry_wait(attempt + 1)
+                    next_wait_override = wait_seconds
+                    print(f"[BMS] {label} returned empty data; retrying after {wait_seconds:g}s.")
+                    continue
+                self.last_error = f"HTTP {response.status_code} — empty JSON response after {attempts} attempt(s)"
+                print(f"[BMS] {label} returned empty data after {attempts} attempt(s).")
+                return None
+            return payload
+        return None
 
     def warm_page(self, event_code, movie_url=""):
         referer = movie_url or (

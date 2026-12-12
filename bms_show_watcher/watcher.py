@@ -128,7 +128,7 @@ def _ntfy_change_trigger(changes, show_changes, category_changes):
     )
 
 
-def _shared_fetch(shared_cache, uid, kind, key, fetch):
+def _shared_fetch(shared_cache, uid, kind, key, fetch, client=None):
     """Reuse successful API payloads within one runner cycle; never cache misses."""
     bucket = shared_cache.setdefault(kind, {})
     if key in bucket:
@@ -154,6 +154,8 @@ def _record_watch_result(shared_cache, uid, kind, status, language=None, date=No
     )
     if kind == "synopsis":
         result["synopsis"] = status
+        if reason:
+            result["synopsis_error"] = reason
         return
     result["v5"][(str(language or ""), str(date or ""))] = {
         "status": status,
@@ -354,13 +356,17 @@ def run_watch(
             "synopsis",
             synopsis_key,
             lambda: client.fetch_synopsis(base_event, referer),
+            client=client,
         )
         if synopsis:
             # Reuse the network response across matching watches, but give each
             # watch its own per-UID snapshot for all later parsing and handling.
             synopsis = deepcopy(synopsis)
             shared_cache.setdefault("synopsis_by_watch", {})[str(uid)] = synopsis
-        _record_watch_result(shared_cache, uid, "synopsis", "success" if synopsis else "failed")
+        _record_watch_result(
+            shared_cache, uid, "synopsis", "success" if synopsis else "failed",
+            reason="" if synopsis else client.last_error,
+        )
         if not synopsis:
             print(f"[WATCH] Fresh synopsis unavailable; leaving {name} unchanged this cycle.")
             return
@@ -411,6 +417,7 @@ def run_watch(
                 "v5",
                 default_key,
                 lambda: client.fetch_v5(base_event, language, "", referer),
+                client=client,
             )
             if not default_data:
                 today_code = int(datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y%m%d"))
@@ -426,7 +433,7 @@ def run_watch(
                 for failed_date in report_dates or ([""] if not requested_dates else []):
                     _record_watch_result(
                         shared_cache, uid, "v5", "failed", language,
-                        failed_date, "default V5 request failed or returned empty data",
+                        failed_date, client.last_error or "default V5 request failed",
                     )
                 continue
             calendar = parse_calendar(default_data)
@@ -480,11 +487,12 @@ def run_watch(
                         "v5",
                         date_key,
                         lambda: client.fetch_v5(base_event, language, target_date, referer),
+                        client=client,
                     )
                     if not payload:
                         _record_watch_result(
                             shared_cache, uid, "v5", "failed", language,
-                            target_date, "date-specific V5 request failed or returned empty data",
+                            target_date, client.last_error or "date-specific V5 request failed",
                         )
                         continue
                     _record_watch_result(

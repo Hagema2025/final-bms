@@ -117,10 +117,12 @@ def _failure_message(watch, result, unresolved):
     if synopsis_failed:
         dates = _normalize_watch(watch).get("dates", [])
         date_list = ", ".join(_short_date(date) for date in dates) or "the configured dates"
-        return (
+        message = (
             "Synopsis request failed, so showtimes could not be checked for: "
             f"{date_list}."
         )
+        error = str(result.get("synopsis_error", "")).strip()
+        return f"{message}\n\nError: {error}" if error else message
 
     lines = ["Synopsis fetched successfully.", "", "V5 results:"]
     outcomes = result.get("v5", {})
@@ -132,7 +134,8 @@ def _failure_message(watch, result, unresolved):
         if status == "skipped":
             value = f"skipped ({outcome.get('reason') or 'not checked'})"
         elif status == "failed":
-            value = "failed"
+            error = str(outcome.get("reason", "")).strip()
+            value = f"failed — {error}" if error else "failed"
         else:
             value = "success"
         by_date.setdefault(date, []).append((language, value))
