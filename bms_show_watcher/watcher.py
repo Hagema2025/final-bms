@@ -315,7 +315,7 @@ def _synopsis_summary(synopsis, fetched_at):
 
 def run_watch(
     uid, watch, state, settings, synopsis_state=None, shared_cache=None,
-    retry_tasks=None, cycle_bms_id="",
+    retry_tasks=None,
 ):
     url = str(watch.get("url", "")).strip()
     base_event = _event_code(url)
@@ -372,7 +372,7 @@ def run_watch(
         settings.longitude,
         settings.geohash,
     )
-    client = BmsClient(settings, bms_id=cycle_bms_id)
+    client = BmsClient(settings)
     try:
         alert_records = []
         client.warm_page(base_event, referer)

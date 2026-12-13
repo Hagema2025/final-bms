@@ -17,7 +17,6 @@ except ImportError:
     pass
 
 from .config import Settings
-from .bms_client import BmsClient
 from .notifications import (
     delete_watch_topics,
     send_failure_ntfy,
@@ -255,7 +254,6 @@ def main():
     save_state(args.state, state)
     save_state(args.synopsis_state, synopsis_state)
     settings = Settings.from_env()
-    cycle_bms_id = BmsClient.probe_homepage_bms_id(settings)
     shared_cache = {"synopsis": {}, "v5": {}, "failures": {}}
     if prune_expired_dates(state, today):
         save_state(args.state, state)
@@ -298,7 +296,7 @@ def main():
         try:
             run_watch(
                 uid, watch, state, settings, synopsis_state,
-                shared_cache=shared_cache, cycle_bms_id=cycle_bms_id,
+                shared_cache=shared_cache,
             )
             save_state(args.state, state)
             save_state(args.synopsis_state, synopsis_state)
@@ -319,7 +317,7 @@ def main():
             run_watch(
                 uid, watch, state, settings, synopsis_state,
                 shared_cache=shared_cache,
-                retry_tasks=retry_tasks, cycle_bms_id=cycle_bms_id,
+                retry_tasks=retry_tasks,
             )
             save_state(args.state, state)
             save_state(args.synopsis_state, synopsis_state)

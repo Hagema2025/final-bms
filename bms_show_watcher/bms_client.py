@@ -2,6 +2,7 @@
 
 import html
 import re
+import secrets
 import time
 
 from curl_cffi import requests
@@ -15,9 +16,8 @@ V5_URL = (
 
 
 class BmsClient:
-    def __init__(self, settings, bms_id=""):
+    def __init__(self, settings):
         self.settings = settings
-        self.bms_id = str(bms_id or "")
         self.last_error = ""
         self.session = requests.Session(impersonate="chrome")
         self.session.headers.update({
@@ -68,7 +68,7 @@ class BmsClient:
             detail = body
         return f"HTTP {response.status_code}" + (f" — {detail[:280]}" if detail else "")
 
-    def _get_json(self, url, params, referer, label):
+    def _get_json(self, url, params, referer, label, generated_bms_id=None):
         self.last_error = ""
         attempts = max(0, int(self.settings.request_retries)) + 1
         next_wait_override = None
@@ -86,12 +86,13 @@ class BmsClient:
 
             try:
                 request_headers = {"Referer": referer}
-                bms_id = self.session.cookies.get("bmsId") or self.bms_id
+                bms_id = generated_bms_id or self.session.cookies.get("bmsId")
                 if bms_id:
                     request_headers["x-bms-id"] = bms_id
                 print(
                     f"[BMS] {label} request x-bms-id="
-                    f"{'present' if bms_id else 'missing'} (attempt {attempt + 1}/{attempts})"
+                    f"{bms_id if bms_id else 'missing'} "
+                    f"(attempt {attempt + 1}/{attempts})"
                 )
                 response = self.session.get(
                     url,
@@ -175,36 +176,6 @@ class BmsClient:
             print(f"[BMS] Movie page request failed: {exc}")
         return referer
 
-    @staticmethod
-    def probe_homepage_bms_id(settings):
-        """Visit the BMS home page once per runner cycle and return its bmsId cookie."""
-        session = requests.Session(impersonate="chrome")
-        session.headers.update({
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/128.0.0.0 Safari/537.36"
-            ),
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "en-US,en;q=0.9",
-        })
-        try:
-            response = session.get(
-                "https://in.bookmyshow.com/",
-                timeout=settings.request_timeout,
-            )
-            bms_id = session.cookies.get("bmsId") or ""
-            print(
-                f"[BMS] Home page HTTP {response.status_code}; "
-                f"bmsId={'present' if bms_id else 'missing'}"
-            )
-            return bms_id
-        except requests.RequestException as exc:
-            print(f"[BMS] Home page request failed: {exc}; bmsId=missing")
-            return ""
-        finally:
-            session.close()
-
     def fetch_synopsis(self, event_code, referer):
         params = {
             "eventcode": event_code,
@@ -231,4 +202,12 @@ class BmsClient:
         # Omit dateCode for BMS's default-date response.
         if date_code:
             params["dateCode"] = str(date_code)
-        return self._get_json(V5_URL, params, referer, f"V5 {language} {date_code or '(default)'}")
+        # Match the current BMS web client's generated header shape. Keep the value
+        # transient and reuse it only across retries for this same V5 request.
+        generated_bms_id = (
+            f"1.{secrets.randbelow(900_000_000) + 100_000_000}.{time.time_ns() // 1_000_000}"
+        )
+        return self._get_json(
+            V5_URL, params, referer, f"V5 {language} {date_code or '(default)'}",
+            generated_bms_id=generated_bms_id,
+        )
