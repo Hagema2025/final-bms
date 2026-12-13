@@ -15,8 +15,9 @@ V5_URL = (
 
 
 class BmsClient:
-    def __init__(self, settings):
+    def __init__(self, settings, bms_id=""):
         self.settings = settings
+        self.bms_id = str(bms_id or "")
         self.last_error = ""
         self.session = requests.Session(impersonate="chrome")
         self.session.headers.update({
@@ -85,7 +86,7 @@ class BmsClient:
 
             try:
                 request_headers = {"Referer": referer}
-                bms_id = self.session.cookies.get("bmsId")
+                bms_id = self.session.cookies.get("bmsId") or self.bms_id
                 if bms_id:
                     request_headers["x-bms-id"] = bms_id
                 print(
@@ -173,6 +174,36 @@ class BmsClient:
         except requests.RequestException as exc:
             print(f"[BMS] Movie page request failed: {exc}")
         return referer
+
+    @staticmethod
+    def probe_homepage_bms_id(settings):
+        """Visit the BMS home page once per runner cycle and return its bmsId cookie."""
+        session = requests.Session(impersonate="chrome")
+        session.headers.update({
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/128.0.0.0 Safari/537.36"
+            ),
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        })
+        try:
+            response = session.get(
+                "https://in.bookmyshow.com/",
+                timeout=settings.request_timeout,
+            )
+            bms_id = session.cookies.get("bmsId") or ""
+            print(
+                f"[BMS] Home page HTTP {response.status_code}; "
+                f"bmsId={'present' if bms_id else 'missing'}"
+            )
+            return bms_id
+        except requests.RequestException as exc:
+            print(f"[BMS] Home page request failed: {exc}; bmsId=missing")
+            return ""
+        finally:
+            session.close()
 
     def fetch_synopsis(self, event_code, referer):
         params = {
