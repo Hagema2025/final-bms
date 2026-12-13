@@ -184,7 +184,14 @@ class BmsClient:
             "isRnROnly": "false",
             "regionCode": self.settings.region_code,
         }
-        return self._get_json(SYNOPSIS_URL, params, referer, "synopsis")
+        # Generate one value for this synopsis request and reuse it on retries.
+        generated_bms_id = (
+            f"1.{secrets.randbelow(900_000_000) + 100_000_000}.{time.time_ns() // 1_000_000}"
+        )
+        return self._get_json(
+            SYNOPSIS_URL, params, referer, "synopsis",
+            generated_bms_id=generated_bms_id,
+        )
 
     def fetch_v5(self, event_code, language, date_code, referer):
         params = {
