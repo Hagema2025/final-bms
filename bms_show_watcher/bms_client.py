@@ -112,7 +112,7 @@ class BmsClient:
 
             print(f"[BMS] {label} HTTP {response.status_code} (attempt {attempt + 1}/{attempts})")
             retryable = (
-                response.status_code in {403, 429}
+                response.status_code in {403, 408, 429}
                 or 500 <= response.status_code <= 599
             )
             if retryable and attempt + 1 < attempts:
