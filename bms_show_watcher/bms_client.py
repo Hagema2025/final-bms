@@ -84,10 +84,18 @@ class BmsClient:
                 time.sleep(wait_seconds)
 
             try:
+                request_headers = {"Referer": referer}
+                bms_id = self.session.cookies.get("bmsId")
+                if bms_id:
+                    request_headers["x-bms-id"] = bms_id
+                print(
+                    f"[BMS] {label} request x-bms-id="
+                    f"{'present' if bms_id else 'missing'} (attempt {attempt + 1}/{attempts})"
+                )
                 response = self.session.get(
                     url,
                     params=params,
-                    headers={"Referer": referer},
+                    headers=request_headers,
                     timeout=self.settings.request_timeout,
                 )
             except requests.RequestException as exc:
