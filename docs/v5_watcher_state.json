@@ -67,7 +67,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T16:21:19+05:30",
+                    "last_seen": "2026-12-14T16:26:13+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -100,7 +100,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T16:21:19+05:30",
+                    "last_seen": "2026-12-14T16:26:13+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -139,11 +139,10 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T16:21:19+05:30",
+                    "last_seen": "2026-12-14T16:26:13+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   }
                 }
               },
