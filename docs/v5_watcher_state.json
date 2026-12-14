@@ -67,7 +67,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T16:16:22+05:30",
+                    "last_seen": "2026-12-14T16:21:19+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -100,7 +100,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T16:16:22+05:30",
+                    "last_seen": "2026-12-14T16:21:19+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -127,22 +127,23 @@
                       },
                       {
                         "name": "Elite+3D",
-                        "availability": "ALMOST FULL",
+                        "availability": "SOLD OUT",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       },
                       {
                         "name": "LOUNGER+3D",
-                        "availability": "ALMOST FULL",
+                        "availability": "FILLING FAST",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T16:16:22+05:30",
+                    "last_seen": "2026-12-14T16:21:19+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   }
                 }
               },
