@@ -67,7 +67,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -100,7 +100,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -127,7 +127,7 @@
                       },
                       {
                         "name": "Elite+3D",
-                        "availability": "AVAILABLE",
+                        "availability": "FILLING FAST",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       },
@@ -139,7 +139,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false,
@@ -156,7 +156,7 @@
                     "time": "06:20 AM",
                     "time_code": "0620",
                     "cutoff": "202612170635",
-                    "availability": "3",
+                    "availability": "2",
                     "screen": "SC 1 DOLBY ATMOS",
                     "categories": [
                       {
@@ -173,11 +173,10 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261217|RAKK|6583": {
                     "language": "English",
@@ -190,7 +189,7 @@
                     "time": "09:45 AM",
                     "time_code": "0945",
                     "cutoff": "202612171000",
-                    "availability": "3",
+                    "availability": "2",
                     "screen": "SC 1 DOLBY ATMOS",
                     "categories": [
                       {
@@ -207,11 +206,10 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261217|RAKK|6584": {
                     "language": "English",
@@ -224,7 +222,7 @@
                     "time": "01:15 PM",
                     "time_code": "1315",
                     "cutoff": "202612171330",
-                    "availability": "3",
+                    "availability": "2",
                     "screen": "SC 1 DOLBY ATMOS",
                     "categories": [
                       {
@@ -241,11 +239,10 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261217|RAKK|6585": {
                     "language": "English",
@@ -258,7 +255,7 @@
                     "time": "04:45 PM",
                     "time_code": "1645",
                     "cutoff": "202612171700",
-                    "availability": "3",
+                    "availability": "2",
                     "screen": "SC 1 DOLBY ATMOS",
                     "categories": [
                       {
@@ -269,13 +266,13 @@
                       },
                       {
                         "name": "Elite+3D",
-                        "availability": "AVAILABLE",
+                        "availability": "FILLING FAST",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false,
@@ -297,7 +294,7 @@
                     "categories": [
                       {
                         "name": "Premium+3D",
-                        "availability": "AVAILABLE",
+                        "availability": "FILLING FAST",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       },
@@ -309,7 +306,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false,
@@ -343,11 +340,10 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261217|RAKK|6337": {
                     "language": "English",
@@ -379,7 +375,7 @@
                     "first_seen": "2026-12-14T16:56:13+05:30",
                     "last_seen": "2026-12-14T16:56:13+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false,
                     "pending_alerts": []
                   },
@@ -417,7 +413,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -433,7 +429,7 @@
                     "time": "09:15 AM",
                     "time_code": "0915",
                     "cutoff": "202612170930",
-                    "availability": "1",
+                    "availability": "2",
                     "screen": "SCREEN 5",
                     "categories": [
                       {
@@ -444,7 +440,7 @@
                       },
                       {
                         "name": "Elite+3D",
-                        "availability": "ALMOST FULL",
+                        "availability": "FILLING FAST",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       },
@@ -456,10 +452,11 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261217|RAKK|6338": {
                     "language": "English",
@@ -491,7 +488,7 @@
                     "first_seen": "2026-12-14T16:56:13+05:30",
                     "last_seen": "2026-12-14T16:56:13+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false,
                     "pending_alerts": []
                   },
@@ -529,7 +526,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -564,7 +561,7 @@
                     "first_seen": "2026-12-14T16:56:13+05:30",
                     "last_seen": "2026-12-14T16:56:13+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false,
                     "pending_alerts": []
                   },
@@ -579,7 +576,7 @@
                     "time": "04:00 PM",
                     "time_code": "1600",
                     "cutoff": "202612171615",
-                    "availability": "1",
+                    "availability": "2",
                     "screen": "SCREEN 5",
                     "categories": [
                       {
@@ -590,7 +587,7 @@
                       },
                       {
                         "name": "Elite+3D",
-                        "availability": "ALMOST FULL",
+                        "availability": "FILLING FAST",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       },
@@ -602,10 +599,11 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261217|RAKK|6581": {
                     "language": "English",
@@ -618,7 +616,7 @@
                     "time": "07:30 PM",
                     "time_code": "1930",
                     "cutoff": "202612171945",
-                    "availability": "1",
+                    "availability": "2",
                     "screen": "SCREEN 5",
                     "categories": [
                       {
@@ -629,7 +627,7 @@
                       },
                       {
                         "name": "Elite+3D",
-                        "availability": "ALMOST FULL",
+                        "availability": "FILLING FAST",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       },
@@ -641,7 +639,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false,
@@ -681,7 +679,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -741,7 +739,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -768,7 +766,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -795,7 +793,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -822,7 +820,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -849,7 +847,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-14T17:01:30+05:30",
+                    "last_seen": "2026-12-14T17:06:14+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
