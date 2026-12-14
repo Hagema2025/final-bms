@@ -38,7 +38,116 @@
           "3D": {
             "dates": {
               "20261217": {
-                "shows": {}
+                "shows": {
+                  "20261217|RAKK|6609": {
+                    "language": "English",
+                    "format": "3D",
+                    "event_code": "ET00526289",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6609",
+                    "date": "20261217",
+                    "time": "12:01 AM",
+                    "time_code": "0001",
+                    "cutoff": "202612170016",
+                    "availability": "1",
+                    "screen": "SC 1 DOLBY ATMOS",
+                    "categories": [
+                      {
+                        "name": "Premium+3D",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 250.00",
+                        "autolock_ntfy": false
+                      },
+                      {
+                        "name": "Elite+3D",
+                        "availability": "ALMOST FULL",
+                        "price": "₹ 250.00",
+                        "autolock_ntfy": false
+                      }
+                    ],
+                    "first_seen": "2026-12-14T16:11:28+05:30",
+                    "last_seen": "2026-12-14T16:11:28+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261217|RAKK|6610": {
+                    "language": "English",
+                    "format": "3D",
+                    "event_code": "ET00526289",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6610",
+                    "date": "20261217",
+                    "time": "12:01 AM",
+                    "time_code": "0001",
+                    "cutoff": "202612170016",
+                    "availability": "1",
+                    "screen": "RAKKI PLUS",
+                    "categories": [
+                      {
+                        "name": "Premium+3D",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 250.00",
+                        "autolock_ntfy": false
+                      },
+                      {
+                        "name": "Elite+3D",
+                        "availability": "ALMOST FULL",
+                        "price": "₹ 250.00",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-14T16:11:28+05:30",
+                    "last_seen": "2026-12-14T16:11:28+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261217|RAKK|6611": {
+                    "language": "English",
+                    "format": "3D",
+                    "event_code": "ET00526289",
+                    "venue_code": "RAKK",
+                    "venue": "Rakki Cinemas: OMR, Kelambakkam",
+                    "session_id": "6611",
+                    "date": "20261217",
+                    "time": "12:01 AM",
+                    "time_code": "0001",
+                    "cutoff": "202612170016",
+                    "availability": "1",
+                    "screen": "SCREEN 5",
+                    "categories": [
+                      {
+                        "name": "Premium+3D",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 250.00",
+                        "autolock_ntfy": false
+                      },
+                      {
+                        "name": "Elite+3D",
+                        "availability": "ALMOST FULL",
+                        "price": "₹ 250.00",
+                        "autolock_ntfy": false
+                      },
+                      {
+                        "name": "LOUNGER+3D",
+                        "availability": "ALMOST FULL",
+                        "price": "₹ 250.00",
+                        "autolock_ntfy": false
+                      }
+                    ],
+                    "first_seen": "2026-12-14T16:11:28+05:30",
+                    "last_seen": "2026-12-14T16:11:28+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                }
               },
               "20261218": {
                 "shows": {}
