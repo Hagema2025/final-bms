@@ -118,9 +118,6 @@
       "INOX: The Marina Mall, OMR": true
     },
     "autolock_screens": {
-      "INOX: The Marina Mall, OMR": [
-        "BIGPIX"
-      ]
     },
     "autolock_seatCount": {
       "ALL": 1
