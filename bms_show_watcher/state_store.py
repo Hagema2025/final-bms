@@ -117,8 +117,6 @@ def record_change(format_state, show, timestamp):
     shows = format_state.setdefault("shows", {})
     previous = shows.get(show.key)
     was_removed = bool(previous and previous.get("removed"))
-    if was_removed:
-        previous = None
     is_new = previous is None
     old_categories = {
         str(item.get("name", "")).casefold(): item
@@ -142,6 +140,9 @@ def record_change(format_state, show, timestamp):
             "status": item.get("availability", ""),
         } for item in show.categories)
     else:
+        if was_removed:
+            changes.append("REAPPEARED")
+            show_changes.append({"type": "REAPPEARED"})
         old_time = str(previous.get("time", "")).strip()
         new_time = str(show.time or "").strip()
         if old_time and new_time and old_time != new_time:
@@ -215,8 +216,6 @@ def record_change(format_state, show, timestamp):
     record["removed"] = False
     if previous and previous.get("pending_alerts"):
         record["pending_alerts"] = previous["pending_alerts"]
-    elif was_removed and shows[show.key].get("pending_alerts"):
-        record["pending_alerts"] = shows[show.key]["pending_alerts"]
     shows[show.key] = record
     return changes, record, category_changes, show_changes
 
@@ -242,7 +241,6 @@ def record_missing_shows(
         record["removed"] = True
         record["removed_at"] = timestamp
         if not alert_channels:
-            shows.pop(show_key, None)
             continue
         categories = record.get("categories", [])
         event = {

@@ -163,6 +163,8 @@ def _show_block(event):
     show_marker = "❌" if is_removed else ""
     if not show_marker and any(item.get("type") == "NEW" for item in event.get("show_changes", [])):
         show_marker = "🆕"
+    if not show_marker and any(item.get("type") == "REAPPEARED" for item in event.get("show_changes", [])):
+        show_marker = "🔁"
     lines.append(f"🕒{time_text} [{escape(screen)}] {show_marker}".rstrip())
 
     categories = show.get("categories", [])
@@ -571,7 +573,10 @@ def send_autolock_ntfy(settings, title, show, seat_url, category_names=None):
         _last_autolock_ntfy_started = time.monotonic()
         response = requests.post(
             topic_url,
-            data=f"FORMAT={dimension}\n{seat_url}\nCATEGORY={category_list}".encode("utf-8"),
+            data=(
+                f"FORMAT={dimension}\n{seat_url}\nCATEGORY={category_list}\n"
+                "SEAT_COUNT=5\nADJACENT=true"
+            ).encode("utf-8"),
             headers={
                 "Title": (
                     f"{title} | {show.language} {show.format} | {show.venue} | "

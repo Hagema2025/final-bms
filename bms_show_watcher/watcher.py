@@ -24,7 +24,6 @@ from .state_store import (
     prune_past_shows,
     record_change,
     record_missing_shows,
-    remove_saved_show,
     was_autolock_notified,
 )
 
@@ -146,7 +145,7 @@ def _budget_relevant(show, category_changes, maximum):
 def _ntfy_change_trigger(changes, show_changes, category_changes):
     """Standard ntfy covers show/category additions, removals, and time shifts."""
     return (
-        any(item.get("type") in {"NEW", "TIME_CHANGED"} for item in show_changes)
+        any(item.get("type") in {"NEW", "REAPPEARED", "TIME_CHANGED"} for item in show_changes)
         or any(
             item.get("type") in {"NEW", "CATEGORY_REMOVED"}
             for item in category_changes
@@ -731,10 +730,5 @@ def run_watch(
             for record, pending_event in pending_items:
                 if not pending_event["channels"]:
                     record["pending_alerts"].remove(pending_event)
-                    if (
-                        "SHOW_REMOVED" in pending_event.get("changes", [])
-                        and not record["pending_alerts"]
-                    ):
-                        remove_saved_show(state, record)
     finally:
         client.close()
