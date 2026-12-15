@@ -1,6 +1,6 @@
 {
   "20261213025434": {
-    "fetched_at": "2026-12-15T18:21:19+05:30",
+    "fetched_at": "2026-12-15T18:26:10+05:30",
     "movie": {
       "event_code": "ET00439706",
       "event_group_code": "EG00437704",
@@ -69,17 +69,6 @@
               }
             },
             {
-              "format": "MS INFVSN 3D",
-              "event_code": "ET00526306",
-              "ref_event_code": "ET00526306",
-              "analytics": {
-                "screen_name": "movie_synopsis",
-                "event_name": "language_format_selected",
-                "event_code": "ET00439706",
-                "format": "MS INFVSN 3D"
-              }
-            },
-            {
               "format": "EPIQ 3D",
               "event_code": "ET00526337",
               "ref_event_code": "ET00526337",
@@ -88,6 +77,17 @@
                 "event_name": "language_format_selected",
                 "event_code": "ET00439706",
                 "format": "EPIQ 3D"
+              }
+            },
+            {
+              "format": "MS INFVSN 3D",
+              "event_code": "ET00526306",
+              "ref_event_code": "ET00526306",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00439706",
+                "format": "MS INFVSN 3D"
               }
             },
             {
@@ -108,7 +108,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526289|ET00526306|ET00439706|ET00526337|ET00526287",
+                "event_code": "ET00526337|ET00526289|ET00526306|ET00526287|ET00439706",
                 "format": "all_formats"
               }
             }
@@ -140,17 +140,6 @@
               }
             },
             {
-              "format": "MS INFVSN 3D",
-              "event_code": "ET00526312",
-              "ref_event_code": "ET00526312",
-              "analytics": {
-                "screen_name": "movie_synopsis",
-                "event_name": "language_format_selected",
-                "event_code": "ET00439706",
-                "format": "MS INFVSN 3D"
-              }
-            },
-            {
               "format": "MS INFVSN 2D",
               "event_code": "ET00526288",
               "ref_event_code": "ET00526288",
@@ -162,13 +151,24 @@
               }
             },
             {
-              "format": "Select all",
-              "event_code": "*",
-              "ref_event_code": "ET00526288",
+              "format": "MS INFVSN 3D",
+              "event_code": "ET00526312",
+              "ref_event_code": "ET00526312",
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526288|ET00526312|ET00508620|ET00526291",
+                "event_code": "ET00439706",
+                "format": "MS INFVSN 3D"
+              }
+            },
+            {
+              "format": "Select all",
+              "event_code": "*",
+              "ref_event_code": "ET00526312",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00526288|ET00526291|ET00526312|ET00508620",
                 "format": "all_formats"
               }
             }
@@ -206,7 +206,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00508619|ET00526347",
+                "event_code": "ET00526347|ET00508619",
                 "format": "all_formats"
               }
             }
@@ -244,7 +244,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526400|ET00508621",
+                "event_code": "ET00508621|ET00526400",
                 "format": "all_formats"
               }
             }
@@ -254,7 +254,7 @@
     }
   },
   "20261213220128": {
-    "fetched_at": "2026-12-15T18:21:49+05:30",
+    "fetched_at": "2026-12-15T18:26:38+05:30",
     "movie": {
       "event_code": "ET00491771",
       "event_group_code": "EG00489079",
