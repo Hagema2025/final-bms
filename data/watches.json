@@ -1,36 +1,4 @@
 {
-  "20261213025434": {
-    "name": "AvengersDoomsdayEnglish_20261213025434",
-    "url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday-english/ET00439706",
-    "dates": {
-      "20261217": [],
-      "20261218": [],
-      "20261219": [],
-      "20261220": []
-    },
-    "theatre": [
-      "Rakki Cinemas: OMR, Kelambakkam"
-    ],
-    "autolock_theatres": {
-      "Rakki Cinemas: OMR, Kelambakkam": true
-    },
-    "autolock_screens": {
-      "Rakki Cinemas: OMR, Kelambakkam": [
-        "EPIQ",
-        "RAKKI PLUS"
-      ]
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "English"
-    ],
-    "formats": [],
-    "message_thread_id": 2954,
-    "summary_msg_id": 2956,
-    "status_msg_id": 2957,
-    "budget_only": true
-  },
   "20261213220128": {
     "name": "DunePartThreeEnglish_20261213220128",
     "url": "https://in.bookmyshow.com/movies/chennai/dune-part-three-english/ET00491771",
@@ -83,8 +51,7 @@
     "autolock_theatres": {
       "INOX: The Marina Mall, OMR": true
     },
-    "autolock_screens": {
-    },
+    "autolock_screens": {},
     "autolock_seatCount": {
       "ALL": 1
     },
