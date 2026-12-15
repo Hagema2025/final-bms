@@ -37,7 +37,7 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:16:18+05:30",
                     "alerted": false,
-                    "missing_count": 0,
+                    "missing_count": 1,
                     "removed": false
                   }
                 }
@@ -74,8 +74,10 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 2,
-                    "removed": false
+                    "missing_count": 3,
+                    "removed": true,
+                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94433": {
                     "language": "Tamil",
@@ -107,8 +109,10 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 2,
-                    "removed": false
+                    "missing_count": 3,
+                    "removed": true,
+                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94434": {
                     "language": "Tamil",
@@ -140,8 +144,10 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 2,
-                    "removed": false
+                    "missing_count": 3,
+                    "removed": true,
+                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94435": {
                     "language": "Tamil",
@@ -173,8 +179,10 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 2,
-                    "removed": false
+                    "missing_count": 3,
+                    "removed": true,
+                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94436": {
                     "language": "Tamil",
@@ -206,8 +214,10 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 2,
-                    "removed": false
+                    "missing_count": 3,
+                    "removed": true,
+                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94437": {
                     "language": "Tamil",
@@ -239,8 +249,10 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 2,
-                    "removed": false
+                    "missing_count": 3,
+                    "removed": true,
+                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "pending_alerts": []
                   }
                 }
               }
