@@ -1,6 +1,6 @@
 {
   "20261213025434": {
-    "fetched_at": "2026-12-15T20:11:21+05:30",
+    "fetched_at": "2026-12-15T20:16:19+05:30",
     "movie": {
       "event_code": "ET00439706",
       "event_group_code": "EG00437704",
@@ -12,31 +12,30 @@
       "languages": [
         "English",
         "Hindi",
-        "Telugu",
-        "Tamil"
+        "Tamil",
+        "Telugu"
       ],
       "formats": [
         "2D",
-        "DOLBY CINEMA 3D",
-        "MS InVsn MX4D",
-        "3D SCREEN X",
-        "3D",
-        "HDR By Barco",
         "MS InfVsn EPIQ 3D",
-        "MS INFVSN 2D",
-        "4DX 3D",
+        "MS InVsn MX4D",
         "MS INFVSN ICE 3D",
+        "DOLBY CINEMA 3D",
         "EPIQ 3D",
-        "MS INFVSN MX4D 3D",
         "MS INFVSN 3D",
+        "3D",
+        "MS INFVSN 2D",
         "MS-INFVSN DOLBY 3D",
+        "3D SCREEN X",
+        "HDR By Barco",
+        "4DX 3D",
+        "MS INFVSN MX4D 3D",
         "MS-Infinity Vsn 3d",
         "MS InVsn MX4D 3D",
         "MS - Inf Vsn 4DX 3D",
         "DOLBY CINEMA 2D",
         "MS InVsn 3D Screen X",
-        "MS InfVsn 2D",
-        "MS - Infinity Vision"
+        "MS InfVsn 2D"
       ]
     },
     "selector": {
@@ -80,17 +79,6 @@
               }
             },
             {
-              "format": "MS InfVsn EPIQ 3D",
-              "event_code": "ET00526387",
-              "ref_event_code": "ET00526387",
-              "analytics": {
-                "screen_name": "movie_synopsis",
-                "event_name": "language_format_selected",
-                "event_code": "ET00439706",
-                "format": "MS InfVsn EPIQ 3D"
-              }
-            },
-            {
               "format": "MS INFVSN 2D",
               "event_code": "ET00526287",
               "ref_event_code": "ET00526287",
@@ -102,13 +90,24 @@
               }
             },
             {
-              "format": "Select all",
-              "event_code": "*",
-              "ref_event_code": "ET00526287",
+              "format": "MS InfVsn EPIQ 3D",
+              "event_code": "ET00526387",
+              "ref_event_code": "ET00526387",
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526287|ET00439706|ET00526306|ET00526289|ET00526387",
+                "event_code": "ET00439706",
+                "format": "MS InfVsn EPIQ 3D"
+              }
+            },
+            {
+              "format": "Select all",
+              "event_code": "*",
+              "ref_event_code": "ET00526387",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00526387|ET00526287|ET00439706|ET00526306|ET00526289",
                 "format": "all_formats"
               }
             }
@@ -168,7 +167,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526312|ET00526291|ET00526288|ET00508620",
+                "event_code": "ET00526288|ET00508620|ET00526291|ET00526312",
                 "format": "all_formats"
               }
             }
@@ -206,7 +205,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00508619|ET00526347",
+                "event_code": "ET00526347|ET00508619",
                 "format": "all_formats"
               }
             }
@@ -254,7 +253,7 @@
     }
   },
   "20261213220128": {
-    "fetched_at": "2026-12-15T20:12:04+05:30",
+    "fetched_at": "2026-12-15T20:16:45+05:30",
     "movie": {
       "event_code": "ET00491771",
       "event_group_code": "EG00489079",
