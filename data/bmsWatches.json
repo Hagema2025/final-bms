@@ -117,8 +117,7 @@
     "autolock_theatres": {
       "INOX: The Marina Mall, OMR": true
     },
-    "autolock_screens": {
-    },
+    "autolock_screens": {},
     "autolock_seatCount": {
       "ALL": 1
     },
