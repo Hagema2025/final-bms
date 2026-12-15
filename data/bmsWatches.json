@@ -39,15 +39,18 @@
     "base_topic_title": "Avengers: Doomsday",
     "variant_threads": {
       "ET00526289": 2976,
-      "ET00526337": 2984
+      "ET00526337": 2984,
+      "ET00526387": 3183
     },
     "variant_topic_titles": {
       "ET00526289": "Avengers: Doomsday (English 3D)",
-      "ET00526337": "Avengers: Doomsday (English EPIQ 3D)"
+      "ET00526337": "Avengers: Doomsday (English EPIQ 3D)",
+      "ET00526387": "Avengers: Doomsday (English MS InfVsn EPIQ 3D)"
     },
     "variant_summary_msg_ids": {
       "ET00526289": 2977,
-      "ET00526337": 2985
+      "ET00526337": 2985,
+      "ET00526387": 3184
     }
   },
   "20261213220128": {
