@@ -35,7 +35,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-16T03:11:21+05:30",
+                    "last_seen": "2026-12-16T03:16:18+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -74,7 +74,7 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false
                   },
                   "20261219|INTO|94433": {
@@ -107,7 +107,7 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false
                   },
                   "20261219|INTO|94434": {
@@ -140,7 +140,7 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false
                   },
                   "20261219|INTO|94435": {
@@ -173,7 +173,7 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false
                   },
                   "20261219|INTO|94436": {
@@ -206,7 +206,7 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false
                   },
                   "20261219|INTO|94437": {
@@ -239,7 +239,7 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:06:18+05:30",
                     "alerted": false,
-                    "missing_count": 1,
+                    "missing_count": 2,
                     "removed": false
                   }
                 }
