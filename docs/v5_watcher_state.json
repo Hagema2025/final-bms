@@ -6,10 +6,250 @@
           "2D": {
             "dates": {
               "20261218": {
-                "shows": {}
+                "shows": {
+                  "20261218|INTO|94409": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00526464",
+                    "venue_code": "INTO",
+                    "venue": "INOX: The Marina Mall, OMR",
+                    "session_id": "94409",
+                    "date": "20261218",
+                    "time": "09:55 PM",
+                    "time_code": "2155",
+                    "cutoff": "202612182240",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "CLUB",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 183.80",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "EXECUTIVE",
+                        "availability": "SOLD OUT",
+                        "price": "₹ 54.35",
+                        "autolock_ntfy": false
+                      }
+                    ],
+                    "first_seen": "2026-12-16T01:51:19+05:30",
+                    "last_seen": "2026-12-16T01:51:19+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                }
               },
               "20261219": {
-                "shows": {}
+                "shows": {
+                  "20261219|INTO|94432": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00526464",
+                    "venue_code": "INTO",
+                    "venue": "INOX: The Marina Mall, OMR",
+                    "session_id": "94432",
+                    "date": "20261219",
+                    "time": "06:50 AM",
+                    "time_code": "0650",
+                    "cutoff": "202612190735",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "CLUB",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 183.80",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 54.35",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-16T01:51:19+05:30",
+                    "last_seen": "2026-12-16T01:51:19+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|INTO|94433": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00526464",
+                    "venue_code": "INTO",
+                    "venue": "INOX: The Marina Mall, OMR",
+                    "session_id": "94433",
+                    "date": "20261219",
+                    "time": "09:50 AM",
+                    "time_code": "0950",
+                    "cutoff": "202612191035",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "CLUB",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 183.80",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 54.35",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-16T01:51:19+05:30",
+                    "last_seen": "2026-12-16T01:51:19+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|INTO|94434": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00526464",
+                    "venue_code": "INTO",
+                    "venue": "INOX: The Marina Mall, OMR",
+                    "session_id": "94434",
+                    "date": "20261219",
+                    "time": "12:50 PM",
+                    "time_code": "1250",
+                    "cutoff": "202612191335",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "CLUB",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 183.80",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 54.35",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-16T01:51:19+05:30",
+                    "last_seen": "2026-12-16T01:51:19+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|INTO|94435": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00526464",
+                    "venue_code": "INTO",
+                    "venue": "INOX: The Marina Mall, OMR",
+                    "session_id": "94435",
+                    "date": "20261219",
+                    "time": "03:50 PM",
+                    "time_code": "1550",
+                    "cutoff": "202612191635",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "CLUB",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 183.80",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 54.35",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-16T01:51:19+05:30",
+                    "last_seen": "2026-12-16T01:51:19+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|INTO|94436": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00526464",
+                    "venue_code": "INTO",
+                    "venue": "INOX: The Marina Mall, OMR",
+                    "session_id": "94436",
+                    "date": "20261219",
+                    "time": "06:50 PM",
+                    "time_code": "1850",
+                    "cutoff": "202612191935",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "CLUB",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 183.80",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 54.35",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-16T01:51:19+05:30",
+                    "last_seen": "2026-12-16T01:51:19+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  },
+                  "20261219|INTO|94437": {
+                    "language": "Tamil",
+                    "format": "2D",
+                    "event_code": "ET00526464",
+                    "venue_code": "INTO",
+                    "venue": "INOX: The Marina Mall, OMR",
+                    "session_id": "94437",
+                    "date": "20261219",
+                    "time": "09:55 PM",
+                    "time_code": "2155",
+                    "cutoff": "202612192240",
+                    "availability": "3",
+                    "screen": "",
+                    "categories": [
+                      {
+                        "name": "CLUB",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 183.80",
+                        "autolock_ntfy": true
+                      },
+                      {
+                        "name": "EXECUTIVE",
+                        "availability": "AVAILABLE",
+                        "price": "₹ 54.35",
+                        "autolock_ntfy": true
+                      }
+                    ],
+                    "first_seen": "2026-12-16T01:51:19+05:30",
+                    "last_seen": "2026-12-16T01:51:19+05:30",
+                    "alerted": false,
+                    "missing_count": 0,
+                    "removed": false,
+                    "pending_alerts": []
+                  }
+                }
               }
             }
           }

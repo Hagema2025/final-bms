@@ -41,6 +41,15 @@
       ],
       "20261219": []
     },
-    "base_topic_title": "Love Bite"
+    "base_topic_title": "Love Bite",
+    "variant_threads": {
+      "ET00526464": 3223
+    },
+    "variant_topic_titles": {
+      "ET00526464": "Love Bite (Tamil 2D)"
+    },
+    "variant_summary_msg_ids": {
+      "ET00526464": 3224
+    }
   }
 }
