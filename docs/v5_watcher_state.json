@@ -37,8 +37,10 @@
                     "first_seen": "2026-12-16T01:51:19+05:30",
                     "last_seen": "2026-12-16T03:16:18+05:30",
                     "alerted": false,
-                    "missing_count": 2,
-                    "removed": false
+                    "missing_count": 3,
+                    "removed": true,
+                    "removed_at": "2026-12-16T03:31:38+05:30",
+                    "pending_alerts": []
                   }
                 }
               },
