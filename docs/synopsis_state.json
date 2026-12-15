@@ -1,12 +1,12 @@
 {
   "20261213025434": {
-    "fetched_at": "2026-12-15T12:06:12+05:30",
+    "fetched_at": "2026-12-15T12:11:20+05:30",
     "movie": {
       "event_code": "ET00439706",
       "event_group_code": "EG00437704",
       "title": "Avengers: Doomsday",
       "genre": "Action|Adventure|Fantasy|Sci-Fi",
-      "censor": "UA16+",
+      "censor": "UA13+",
       "release_date": "Dec 17, 2026",
       "duration": "2h 35m",
       "languages": [
@@ -17,8 +17,8 @@
       ],
       "formats": [
         "2D",
-        "MS-InfVsn Dolby 3D",
         "MS InVsn MX4D",
+        "3D SCREEN X",
         "DOLBY CINEMA 3D",
         "3D",
         "MS InfVsn 2D",
@@ -27,13 +27,13 @@
         "EPIQ 3D",
         "MS InVsn MX4D 3D",
         "MS - Inf Vsn 4DX 3D",
-        "DOLBY CINEMA 2D",
-        "3D SCREEN X",
+        "MS-InfVsn Dolby 3D",
+        "MS InVsn 3D Screen X",
         "MS - Infinity Vision",
         "4DX 3D",
         "HDR By Barco",
         "MS InfVsn EPIQ 3D",
-        "MS InVsn 3D Screen X"
+        "DOLBY CINEMA 2D"
       ]
     },
     "selector": {
@@ -105,7 +105,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526306|ET00526289|ET00526337|ET00526287|ET00439706",
+                "event_code": "ET00526306|ET00526287|ET00526289|ET00439706|ET00526337",
                 "format": "all_formats"
               }
             }
@@ -165,7 +165,7 @@
               "analytics": {
                 "screen_name": "movie_synopsis",
                 "event_name": "language_format_selected",
-                "event_code": "ET00526291|ET00526288|ET00526312|ET00508620",
+                "event_code": "ET00526291|ET00508620|ET00526288|ET00526312",
                 "format": "all_formats"
               }
             }
@@ -251,7 +251,7 @@
     }
   },
   "20261213220128": {
-    "fetched_at": "2026-12-15T12:06:42+05:30",
+    "fetched_at": "2026-12-15T12:11:48+05:30",
     "movie": {
       "event_code": "ET00491771",
       "event_group_code": "EG00489079",
