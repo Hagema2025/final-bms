@@ -67,7 +67,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -100,7 +100,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -139,7 +139,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:11:28+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -172,7 +172,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -205,7 +205,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -238,7 +238,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -271,7 +271,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -304,7 +304,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -337,7 +337,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:31:46+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -376,11 +376,10 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261217|RAKK|6578": {
                     "language": "English",
@@ -416,7 +415,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -449,7 +448,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -488,7 +487,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -521,7 +520,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -560,7 +559,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -599,7 +598,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -620,7 +619,7 @@
                     "categories": [
                       {
                         "name": "Premium+3D",
-                        "availability": "AVAILABLE",
+                        "availability": "FILLING FAST",
                         "price": "₹ 250.00",
                         "autolock_ntfy": false
                       },
@@ -638,10 +637,11 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261217|RAKK|6337": {
                     "language": "English",
@@ -671,7 +671,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:11:20+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -704,7 +704,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:31:44+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -741,7 +741,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -780,7 +780,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -813,7 +813,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -852,7 +852,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -885,7 +885,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -918,7 +918,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -957,7 +957,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -990,7 +990,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1023,7 +1023,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1062,7 +1062,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1095,7 +1095,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1128,7 +1128,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1167,7 +1167,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1200,7 +1200,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1239,7 +1239,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:41:22+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1272,7 +1272,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T22:56:15+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1289,9 +1289,9 @@
                     "venue": "Rakki Cinemas: OMR, Kelambakkam",
                     "session_id": "6662",
                     "date": "20261219",
-                    "time": "06:00 AM",
-                    "time_code": "0600",
-                    "cutoff": "202612190615",
+                    "time": "06:01 AM",
+                    "time_code": "0601",
+                    "cutoff": "202612190616",
                     "availability": "3",
                     "screen": "RAKKI PLUS",
                     "categories": [
@@ -1309,10 +1309,11 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|RAKK|6672": {
                     "language": "English",
@@ -1322,9 +1323,9 @@
                     "venue": "Rakki Cinemas: OMR, Kelambakkam",
                     "session_id": "6672",
                     "date": "20261219",
-                    "time": "06:00 AM",
-                    "time_code": "0600",
-                    "cutoff": "202612190615",
+                    "time": "06:01 AM",
+                    "time_code": "0601",
+                    "cutoff": "202612190616",
                     "availability": "3",
                     "screen": "SCREEN 5",
                     "categories": [
@@ -1348,10 +1349,11 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|RAKK|6650": {
                     "language": "English",
@@ -1381,7 +1383,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1414,7 +1416,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1447,7 +1449,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1486,7 +1488,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1519,7 +1521,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1552,7 +1554,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1591,7 +1593,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1624,7 +1626,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1663,7 +1665,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1696,7 +1698,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1729,7 +1731,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1762,7 +1764,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T22:56:15+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1779,9 +1781,9 @@
                     "venue": "Rakki Cinemas: OMR, Kelambakkam",
                     "session_id": "6697",
                     "date": "20261220",
-                    "time": "06:00 AM",
-                    "time_code": "0600",
-                    "cutoff": "202612200615",
+                    "time": "06:01 AM",
+                    "time_code": "0601",
+                    "cutoff": "202612200616",
                     "availability": "3",
                     "screen": "RAKKI PLUS",
                     "categories": [
@@ -1799,10 +1801,11 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261220|RAKK|6685": {
                     "language": "English",
@@ -1832,7 +1835,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1865,7 +1868,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1898,7 +1901,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1931,7 +1934,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1964,7 +1967,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -1997,7 +2000,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2030,7 +2033,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2063,7 +2066,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2096,7 +2099,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T22:56:15+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2147,7 +2150,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2174,7 +2177,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2201,7 +2204,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2228,7 +2231,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T16:56:13+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2255,7 +2258,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T19:01:39+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2286,7 +2289,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2313,7 +2316,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2340,7 +2343,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2367,7 +2370,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2394,7 +2397,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:16:21+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2411,11 +2414,11 @@
                     "venue": "Rakki Cinemas: OMR, Kelambakkam",
                     "session_id": "6666",
                     "date": "20261219",
-                    "time": "06:00 AM",
-                    "time_code": "0600",
-                    "cutoff": "202612190615",
+                    "time": "06:01 AM",
+                    "time_code": "0601",
+                    "cutoff": "202612190616",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2425,10 +2428,11 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|RAKK|6668": {
                     "language": "English",
@@ -2442,7 +2446,7 @@
                     "time_code": "1250",
                     "cutoff": "202612191305",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2452,7 +2456,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2469,7 +2473,7 @@
                     "time_code": "1615",
                     "cutoff": "202612191630",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2479,7 +2483,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2496,7 +2500,7 @@
                     "time_code": "1950",
                     "cutoff": "202612192005",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2506,7 +2510,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2523,7 +2527,7 @@
                     "time_code": "2320",
                     "cutoff": "202612192335",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2533,7 +2537,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T17:26:14+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2550,11 +2554,11 @@
                     "venue": "Rakki Cinemas: OMR, Kelambakkam",
                     "session_id": "6701",
                     "date": "20261220",
-                    "time": "06:00 AM",
-                    "time_code": "0600",
-                    "cutoff": "202612200615",
+                    "time": "06:01 AM",
+                    "time_code": "0601",
+                    "cutoff": "202612200616",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2564,10 +2568,11 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261220|RAKK|6703": {
                     "language": "English",
@@ -2581,7 +2586,7 @@
                     "time_code": "1250",
                     "cutoff": "202612201305",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2591,7 +2596,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2608,7 +2613,7 @@
                     "time_code": "1615",
                     "cutoff": "202612201630",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2618,7 +2623,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2635,7 +2640,7 @@
                     "time_code": "1950",
                     "cutoff": "202612202005",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2645,7 +2650,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2662,7 +2667,7 @@
                     "time_code": "2320",
                     "cutoff": "202612202335",
                     "availability": "1",
-                    "screen": "EPIQ",
+                    "screen": "",
                     "categories": [
                       {
                         "name": "Premium+3D",
@@ -2672,7 +2677,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:16+05:30",
-                    "last_seen": "2026-12-15T16:01:38+05:30",
+                    "last_seen": "2026-12-15T16:06:12+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2740,7 +2745,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:50+05:30",
-                    "last_seen": "2026-12-15T16:02:06+05:30",
+                    "last_seen": "2026-12-15T16:06:42+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2773,7 +2778,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:50+05:30",
-                    "last_seen": "2026-12-15T16:02:06+05:30",
+                    "last_seen": "2026-12-15T16:06:42+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2810,7 +2815,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:50+05:30",
-                    "last_seen": "2026-12-15T16:02:06+05:30",
+                    "last_seen": "2026-12-15T16:06:42+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -2843,7 +2848,7 @@
                       }
                     ],
                     "first_seen": "2026-12-14T21:56:50+05:30",
-                    "last_seen": "2026-12-15T16:02:06+05:30",
+                    "last_seen": "2026-12-15T16:06:42+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
