@@ -84,6 +84,29 @@ silently after their start time and past dates are removed from saved state.
 The optional `autolock_screens` watch setting restricts an opted-in venue to
 matching labels in the V5 screen or format fields; if configured, a label must
 match before an autolock ntfy is sent.
+The watch setup bot stores a shared seat count in `autolock_seatCount` and
+date-specific named time periods in `autolock_showTimings`. Omitted or invalid
+seat counts default to 2. For example:
+
+```json
+"autolock_seatCount": {
+  "ALL": 2
+},
+"autolock_showTimings": {
+  "ALL": {
+    "20261218": ["night"],
+    "20261219": []
+  }
+}
+```
+
+The bot asks for autolock timing for each selected date: use the watch's
+selected periods, skip autolock for that date, or choose different periods.
+An empty period list means any time; a missing date in the saved autolock
+schedule means autolock is skipped for that date. The watch's regular time
+selection also filters shows, so autolock must satisfy both schedules. The
+watcher also accepts per-venue `autolock_seatcnt` and `autolock_showTiming`
+settings, including explicit `[start, end]` clock ranges.
 With a watch's `budget_only` enabled, Telegram still receives all changes, but
 a batch is silent when no changed category is priced at or below
 `BUDGET_MAX_PRICE`; this only controls Telegram sound. Standard ntfy alerts are

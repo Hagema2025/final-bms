@@ -556,7 +556,7 @@ def ensure_variant_topic(settings, watch, variant, region_slug, movie_title=None
     return thread_id
 
 
-def send_autolock_ntfy(settings, title, show, seat_url, category_names=None):
+def send_autolock_ntfy(settings, title, show, seat_url, category_names=None, seat_count=2):
     global _last_autolock_ntfy_started
     if not settings.ntfy_url or not settings.autolock_topic:
         print("[NTFY] Autolock topic is not configured; no notification sent.")
@@ -575,7 +575,7 @@ def send_autolock_ntfy(settings, title, show, seat_url, category_names=None):
             topic_url,
             data=(
                 f"FORMAT={dimension}\n{seat_url}\nCATEGORY={category_list}\n"
-                "SEAT_COUNT=5\nADJACENT=true"
+                f"SEAT_COUNT={int(seat_count)}\nADJACENT=true"
             ).encode("utf-8"),
             headers={
                 "Title": (

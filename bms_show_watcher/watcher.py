@@ -115,6 +115,98 @@ def _autolock_opted_in(show, watch):
     return True
 
 
+def _autolock_venue_setting(show, watch, field, default=None):
+    """Read per-venue or shared ('ALL') autolock settings."""
+    settings = watch.get(field, {})
+    if not isinstance(settings, dict):
+        return settings if settings is not None else default
+    venue = str(show.venue or "").strip().casefold()
+    for name, value in settings.items():
+        if str(name).strip().casefold() == venue:
+            return value
+    if "ALL" in settings:
+        return settings["ALL"]
+    return default
+
+
+def _autolock_seat_count(show, watch):
+    field = (
+        "autolock_seatcnt"
+        if "autolock_seatcnt" in watch
+        else "autolock_seatCount"
+    )
+    value = _autolock_venue_setting(show, watch, field, 2)
+    try:
+        count = int(value)
+    except (TypeError, ValueError):
+        return 2
+    return count if 1 <= count <= 100 else 2
+
+
+def _clock_minutes(value, default):
+    value = str(value or "").strip()
+    if not value:
+        return default
+    for fmt in ("%H:%M", "%I:%M %p", "%I:%M%p"):
+        try:
+            parsed = datetime.strptime(value.upper(), fmt)
+            return parsed.hour * 60 + parsed.minute
+        except ValueError:
+            continue
+    return None
+
+
+def _autolock_time_matches(show, watch):
+    """Apply date-specific autolock periods; an omitted date means Skip."""
+    field = (
+        "autolock_showTiming"
+        if "autolock_showTiming" in watch
+        else "autolock_showTimings"
+    )
+    if field not in watch or not watch.get(field):
+        # Legacy watches have no separate autolock schedule; use watch times.
+        return True
+    raw_settings = watch.get(field)
+    if not isinstance(raw_settings, dict):
+        return True
+    venue = str(show.venue or "").strip().casefold()
+    venue_windows = next(
+        (value for name, value in raw_settings.items()
+         if str(name).strip().casefold() == venue),
+        raw_settings.get("ALL"),
+    )
+    if venue_windows is None:
+        # No schedule was defined for this venue.
+        return True
+    if not isinstance(venue_windows, dict):
+        return True
+    if str(show.date) not in venue_windows:
+        # The bot's Skip action removes this date from the saved schedule.
+        return False
+
+    periods = venue_windows[str(show.date)]
+    if not isinstance(periods, (list, tuple)):
+        return False
+    if not periods:
+        # Empty selection is the bot's Any / All time option.
+        return True
+
+    # Also accept an explicit [start, end] clock range if a watch uses that
+    # representation instead of the bot's named periods.
+    if len(periods) == 2:
+        start = _clock_minutes(periods[0], 0)
+        end = _clock_minutes(periods[1], 23 * 60 + 59)
+        if start is not None and end is not None:
+            show_minute = _clock_minutes(show.time, None)
+            if show_minute is None:
+                return False
+            if start <= end:
+                return start <= show_minute <= end
+            return show_minute >= start or show_minute <= end
+
+    return _time_matches(show, {"date_time_map": {str(show.date): list(periods)}})
+
+
 def _category_is_available(category):
     status = str(category.get("availability", "")).strip().casefold()
     return status in {"available", "avail", "avl", "filling fast", "almost full"}
@@ -586,7 +678,10 @@ def run_watch(
                                 "channels": pending_channels,
                             })
 
-                    if _autolock_opted_in(show, watch):
+                    if (
+                        _autolock_opted_in(show, watch)
+                        and _autolock_time_matches(show, watch)
+                    ):
                         seat_url = (
                             f"https://in.bookmyshow.com/movies/{settings.region_slug}/seat-layout/"
                             f"{show.event_code}/{show.venue_code}/{show.session_id}/{show.date}"
@@ -607,6 +702,7 @@ def run_watch(
                                 str(category.get("name", ""))
                                 for category in pending_categories
                             ],
+                            seat_count=_autolock_seat_count(show, watch),
                         ):
                             for category in pending_categories:
                                 mark_autolock_notified(category)
