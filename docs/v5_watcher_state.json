@@ -35,7 +35,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-16T14:26:11+05:30",
+                    "last_seen": "2026-12-16T14:31:41+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -72,11 +72,10 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-16T03:06:18+05:30",
+                    "last_seen": "2026-12-16T14:31:41+05:30",
                     "alerted": false,
-                    "missing_count": 3,
-                    "removed": true,
-                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "missing_count": 0,
+                    "removed": false,
                     "pending_alerts": []
                   },
                   "20261219|INTO|94433": {
@@ -103,15 +102,14 @@
                         "name": "EXECUTIVE",
                         "availability": "ALMOST FULL",
                         "price": "₹ 54.35",
-                        "autolock_ntfy": false
+                        "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-16T03:06:18+05:30",
+                    "last_seen": "2026-12-16T14:31:41+05:30",
                     "alerted": false,
-                    "missing_count": 3,
-                    "removed": true,
-                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "missing_count": 0,
+                    "removed": false,
                     "pending_alerts": []
                   },
                   "20261219|INTO|94434": {
@@ -138,15 +136,14 @@
                         "name": "EXECUTIVE",
                         "availability": "ALMOST FULL",
                         "price": "₹ 54.35",
-                        "autolock_ntfy": false
+                        "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-16T03:06:18+05:30",
+                    "last_seen": "2026-12-16T14:31:41+05:30",
                     "alerted": false,
-                    "missing_count": 3,
-                    "removed": true,
-                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "missing_count": 0,
+                    "removed": false,
                     "pending_alerts": []
                   },
                   "20261219|INTO|94435": {
@@ -173,15 +170,14 @@
                         "name": "EXECUTIVE",
                         "availability": "ALMOST FULL",
                         "price": "₹ 54.35",
-                        "autolock_ntfy": false
+                        "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-16T03:06:18+05:30",
+                    "last_seen": "2026-12-16T14:31:41+05:30",
                     "alerted": false,
-                    "missing_count": 3,
-                    "removed": true,
-                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "missing_count": 0,
+                    "removed": false,
                     "pending_alerts": []
                   },
                   "20261219|INTO|94436": {
@@ -208,15 +204,14 @@
                         "name": "EXECUTIVE",
                         "availability": "ALMOST FULL",
                         "price": "₹ 54.35",
-                        "autolock_ntfy": false
+                        "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-16T03:06:18+05:30",
+                    "last_seen": "2026-12-16T14:31:41+05:30",
                     "alerted": false,
-                    "missing_count": 3,
-                    "removed": true,
-                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "missing_count": 0,
+                    "removed": false,
                     "pending_alerts": []
                   },
                   "20261219|INTO|94437": {
@@ -243,15 +238,14 @@
                         "name": "EXECUTIVE",
                         "availability": "ALMOST FULL",
                         "price": "₹ 54.35",
-                        "autolock_ntfy": false
+                        "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-16T03:06:18+05:30",
+                    "last_seen": "2026-12-16T14:31:41+05:30",
                     "alerted": false,
-                    "missing_count": 3,
-                    "removed": true,
-                    "removed_at": "2026-12-16T03:21:18+05:30",
+                    "missing_count": 0,
+                    "removed": false,
                     "pending_alerts": []
                   }
                 }
