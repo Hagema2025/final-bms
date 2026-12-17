@@ -35,11 +35,10 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:41:24+05:30",
+                    "last_seen": "2026-12-17T14:46:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   }
                 }
               },
@@ -73,7 +72,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:41:24+05:30",
+                    "last_seen": "2026-12-17T14:46:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -106,7 +105,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:41:24+05:30",
+                    "last_seen": "2026-12-17T14:46:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -139,7 +138,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:41:24+05:30",
+                    "last_seen": "2026-12-17T14:46:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -172,11 +171,10 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:41:24+05:30",
+                    "last_seen": "2026-12-17T14:46:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261219|INTO|94436": {
                     "language": "Tamil",
@@ -200,16 +198,17 @@
                       },
                       {
                         "name": "EXECUTIVE",
-                        "availability": "ALMOST FULL",
+                        "availability": "SOLD OUT",
                         "price": "₹ 54.35",
                         "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:41:24+05:30",
+                    "last_seen": "2026-12-17T14:46:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94437": {
                     "language": "Tamil",
@@ -239,7 +238,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:41:24+05:30",
+                    "last_seen": "2026-12-17T14:46:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
