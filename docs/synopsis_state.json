@@ -1,6 +1,6 @@
 {
   "20261215235902": {
-    "fetched_at": "2026-12-17T20:46:22+05:30",
+    "fetched_at": "2026-12-17T20:51:17+05:30",
     "movie": {
       "event_code": "ET00526464",
       "event_group_code": "EG00526524",
@@ -37,6 +37,33 @@
           ]
         }
       ]
+    }
+  },
+  "20261217204740": {
+    "fetched_at": "2026-12-17T20:51:33+05:30",
+    "movie": {
+      "event_code": "ET00526570",
+      "event_group_code": "EG00528321",
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "genre": "Action|Animation|Superhero",
+      "censor": "",
+      "release_date": "Jun 18, 2027",
+      "duration": "",
+      "languages": [
+        "English",
+        "Telugu",
+        "Tamil",
+        "Hindi"
+      ],
+      "formats": [
+        "2D",
+        "IMAX 2D"
+      ]
+    },
+    "selector": {
+      "title": "",
+      "subtitle": "",
+      "options": []
     }
   }
 }
