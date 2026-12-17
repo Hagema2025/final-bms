@@ -29,16 +29,17 @@
                       },
                       {
                         "name": "EXECUTIVE",
-                        "availability": "ALMOST FULL",
+                        "availability": "SOLD OUT",
                         "price": "₹ 54.35",
                         "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:26:05+05:30",
+                    "last_seen": "2026-12-17T14:31:38+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   }
                 }
               },
@@ -66,16 +67,17 @@
                       },
                       {
                         "name": "EXECUTIVE",
-                        "availability": "SOLD OUT",
+                        "availability": "AVAILABLE",
                         "price": "₹ 54.35",
-                        "autolock_ntfy": false
+                        "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:26:05+05:30",
+                    "last_seen": "2026-12-17T14:31:38+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94433": {
                     "language": "Tamil",
@@ -105,7 +107,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:26:05+05:30",
+                    "last_seen": "2026-12-17T14:31:38+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -121,7 +123,7 @@
                     "time": "12:50 PM",
                     "time_code": "1250",
                     "cutoff": "202612191335",
-                    "availability": "2",
+                    "availability": "3",
                     "screen": "",
                     "categories": [
                       {
@@ -132,16 +134,17 @@
                       },
                       {
                         "name": "EXECUTIVE",
-                        "availability": "SOLD OUT",
+                        "availability": "AVAILABLE",
                         "price": "₹ 54.35",
                         "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:26:05+05:30",
+                    "last_seen": "2026-12-17T14:31:38+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94435": {
                     "language": "Tamil",
@@ -171,7 +174,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:26:05+05:30",
+                    "last_seen": "2026-12-17T14:31:38+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -204,7 +207,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:26:05+05:30",
+                    "last_seen": "2026-12-17T14:31:38+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -237,7 +240,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T14:26:05+05:30",
+                    "last_seen": "2026-12-17T14:31:38+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
