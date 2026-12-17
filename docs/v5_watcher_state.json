@@ -35,7 +35,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T10:21:21+05:30",
+                    "last_seen": "2026-12-17T10:26:10+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -72,7 +72,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T10:21:21+05:30",
+                    "last_seen": "2026-12-17T10:26:10+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -105,7 +105,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T10:21:21+05:30",
+                    "last_seen": "2026-12-17T10:26:10+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -138,11 +138,10 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T10:21:21+05:30",
+                    "last_seen": "2026-12-17T10:26:10+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   },
                   "20261219|INTO|94435": {
                     "language": "Tamil",
@@ -172,7 +171,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T10:21:21+05:30",
+                    "last_seen": "2026-12-17T10:26:10+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -205,7 +204,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T10:21:21+05:30",
+                    "last_seen": "2026-12-17T10:26:10+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -238,7 +237,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-17T10:21:21+05:30",
+                    "last_seen": "2026-12-17T10:26:10+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
