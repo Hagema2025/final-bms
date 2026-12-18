@@ -5,9 +5,6 @@
         "formats": {
           "2D": {
             "dates": {
-              "20261218": {
-                "shows": {}
-              },
               "20261219": {
                 "shows": {
                   "20261219|INTO|94432": {
@@ -38,7 +35,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T23:56:00+05:30",
+                    "last_seen": "2026-12-19T00:01:47+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -71,7 +68,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T23:56:00+05:30",
+                    "last_seen": "2026-12-19T00:01:47+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -104,7 +101,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T23:56:00+05:30",
+                    "last_seen": "2026-12-19T00:01:47+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -137,7 +134,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T23:56:00+05:30",
+                    "last_seen": "2026-12-19T00:01:47+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -170,7 +167,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T23:56:00+05:30",
+                    "last_seen": "2026-12-19T00:01:47+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -203,7 +200,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T23:56:00+05:30",
+                    "last_seen": "2026-12-19T00:01:47+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
