@@ -35,7 +35,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T15:06:22+05:30",
+                    "last_seen": "2026-12-18T15:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -107,7 +107,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T15:06:22+05:30",
+                    "last_seen": "2026-12-18T15:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -134,16 +134,17 @@
                       },
                       {
                         "name": "EXECUTIVE",
-                        "availability": "SOLD OUT",
+                        "availability": "ALMOST FULL",
                         "price": "₹ 54.35",
                         "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T15:06:22+05:30",
+                    "last_seen": "2026-12-18T15:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94435": {
                     "language": "Tamil",
@@ -173,7 +174,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T15:06:22+05:30",
+                    "last_seen": "2026-12-18T15:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -200,16 +201,17 @@
                       },
                       {
                         "name": "EXECUTIVE",
-                        "availability": "SOLD OUT",
+                        "availability": "ALMOST FULL",
                         "price": "₹ 54.35",
                         "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T15:06:22+05:30",
+                    "last_seen": "2026-12-18T15:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94437": {
                     "language": "Tamil",
@@ -239,7 +241,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T15:06:22+05:30",
+                    "last_seen": "2026-12-18T15:11:22+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
