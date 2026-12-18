@@ -6,42 +6,7 @@
           "2D": {
             "dates": {
               "20261218": {
-                "shows": {
-                  "20261218|INTO|94409": {
-                    "language": "Tamil",
-                    "format": "2D",
-                    "event_code": "ET00526464",
-                    "venue_code": "INTO",
-                    "venue": "INOX: The Marina Mall, OMR",
-                    "session_id": "94409",
-                    "date": "20261218",
-                    "time": "09:55 PM",
-                    "time_code": "2155",
-                    "cutoff": "202612182240",
-                    "availability": "0",
-                    "screen": "",
-                    "categories": [
-                      {
-                        "name": "CLUB",
-                        "availability": "SOLD OUT",
-                        "price": "₹ 183.80",
-                        "autolock_ntfy": true
-                      },
-                      {
-                        "name": "EXECUTIVE",
-                        "availability": "SOLD OUT",
-                        "price": "₹ 54.35",
-                        "autolock_ntfy": true
-                      }
-                    ],
-                    "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:51:19+05:30",
-                    "alerted": false,
-                    "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
-                  }
-                }
+                "shows": {}
               },
               "20261219": {
                 "shows": {
@@ -73,7 +38,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:51:19+05:30",
+                    "last_seen": "2026-12-18T21:56:03+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -106,7 +71,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:51:19+05:30",
+                    "last_seen": "2026-12-18T21:56:03+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -139,7 +104,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:51:19+05:30",
+                    "last_seen": "2026-12-18T21:56:03+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -172,7 +137,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:51:19+05:30",
+                    "last_seen": "2026-12-18T21:56:03+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -205,7 +170,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:51:19+05:30",
+                    "last_seen": "2026-12-18T21:56:03+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -238,7 +203,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:51:19+05:30",
+                    "last_seen": "2026-12-18T21:56:03+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
