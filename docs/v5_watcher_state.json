@@ -35,7 +35,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T16:11:18+05:30",
+                    "last_seen": "2026-12-18T16:16:35+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -107,7 +107,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T16:11:18+05:30",
+                    "last_seen": "2026-12-18T16:16:35+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -134,13 +134,13 @@
                       },
                       {
                         "name": "EXECUTIVE",
-                        "availability": "SOLD OUT",
+                        "availability": "ALMOST FULL",
                         "price": "₹ 54.35",
                         "autolock_ntfy": true
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T16:11:18+05:30",
+                    "last_seen": "2026-12-18T16:16:35+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false,
@@ -157,7 +157,7 @@
                     "time": "03:50 PM",
                     "time_code": "1550",
                     "cutoff": "202612191635",
-                    "availability": "3",
+                    "availability": "2",
                     "screen": "",
                     "categories": [
                       {
@@ -174,7 +174,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T16:11:18+05:30",
+                    "last_seen": "2026-12-18T16:16:35+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -207,7 +207,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T16:11:18+05:30",
+                    "last_seen": "2026-12-18T16:16:35+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -240,7 +240,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T16:11:18+05:30",
+                    "last_seen": "2026-12-18T16:16:35+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
