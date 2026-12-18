@@ -18,12 +18,12 @@
                     "time": "09:55 PM",
                     "time_code": "2155",
                     "cutoff": "202612182240",
-                    "availability": "0",
+                    "availability": "1",
                     "screen": "",
                     "categories": [
                       {
                         "name": "CLUB",
-                        "availability": "SOLD OUT",
+                        "availability": "ALMOST FULL",
                         "price": "₹ 183.80",
                         "autolock_ntfy": true
                       },
@@ -35,10 +35,11 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:21:16+05:30",
+                    "last_seen": "2026-12-18T21:25:57+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   }
                 }
               },
@@ -72,7 +73,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:21:16+05:30",
+                    "last_seen": "2026-12-18T21:25:57+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -105,7 +106,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:21:16+05:30",
+                    "last_seen": "2026-12-18T21:25:57+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -138,7 +139,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:21:16+05:30",
+                    "last_seen": "2026-12-18T21:25:57+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -154,12 +155,12 @@
                     "time": "03:50 PM",
                     "time_code": "1550",
                     "cutoff": "202612191635",
-                    "availability": "2",
+                    "availability": "1",
                     "screen": "",
                     "categories": [
                       {
                         "name": "CLUB",
-                        "availability": "FILLING FAST",
+                        "availability": "ALMOST FULL",
                         "price": "₹ 183.80",
                         "autolock_ntfy": true
                       },
@@ -171,10 +172,11 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:21:16+05:30",
+                    "last_seen": "2026-12-18T21:25:57+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false
+                    "removed": false,
+                    "pending_alerts": []
                   },
                   "20261219|INTO|94436": {
                     "language": "Tamil",
@@ -204,7 +206,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:21:16+05:30",
+                    "last_seen": "2026-12-18T21:25:57+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -237,7 +239,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T21:21:16+05:30",
+                    "last_seen": "2026-12-18T21:25:57+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
