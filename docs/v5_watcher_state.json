@@ -35,11 +35,10 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T17:51:18+05:30",
+                    "last_seen": "2026-12-18T17:56:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
-                    "removed": false,
-                    "pending_alerts": []
+                    "removed": false
                   }
                 }
               },
@@ -108,7 +107,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T17:51:18+05:30",
+                    "last_seen": "2026-12-18T17:56:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -141,7 +140,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T17:51:18+05:30",
+                    "last_seen": "2026-12-18T17:56:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -174,7 +173,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T17:51:18+05:30",
+                    "last_seen": "2026-12-18T17:56:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -190,7 +189,7 @@
                     "time": "06:50 PM",
                     "time_code": "1850",
                     "cutoff": "202612191935",
-                    "availability": "3",
+                    "availability": "2",
                     "screen": "",
                     "categories": [
                       {
@@ -207,7 +206,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T17:51:18+05:30",
+                    "last_seen": "2026-12-18T17:56:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -240,7 +239,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-18T17:51:18+05:30",
+                    "last_seen": "2026-12-18T17:56:17+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
