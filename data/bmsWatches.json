@@ -153,5 +153,54 @@
       "20261227": []
     },
     "base_topic_title": "Irandu Vaanam"
+  },
+  "20261219170114": {
+    "name": "ThagappanTamil_20261219170114",
+    "url": "https://in.bookmyshow.com/movies/chennai/thagappan-tamil/ET00523871",
+    "dates": [
+      "20261224",
+      "20261225",
+      "20261226"
+    ],
+    "theatre": [
+      "inox: the marina mall, omr"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "autolock_screens": {
+      "INOX: The Marina Mall, OMR": []
+    },
+    "autolock_seatCount": {
+      "ALL": 3
+    },
+    "autolock_showTimings": {
+      "ALL": {
+        "20261224": [
+          "night"
+        ],
+        "20261225": [],
+        "20261226": []
+      }
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 3323,
+    "summary_msg_id": 3325,
+    "status_msg_id": 3326,
+    "budget_only": true,
+    "date_time_map": {
+      "20261224": [
+        "night"
+      ],
+      "20261225": [],
+      "20261226": []
+    },
+    "base_topic_title": "Thagappan"
   }
 }
