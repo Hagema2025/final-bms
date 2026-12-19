@@ -35,7 +35,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-19T08:56:12+05:30",
+                    "last_seen": "2026-12-19T09:01:30+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -68,7 +68,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-19T08:56:12+05:30",
+                    "last_seen": "2026-12-19T09:01:30+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -101,7 +101,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-19T08:56:12+05:30",
+                    "last_seen": "2026-12-19T09:01:30+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -117,7 +117,7 @@
                     "time": "06:50 PM",
                     "time_code": "1850",
                     "cutoff": "202612191935",
-                    "availability": "2",
+                    "availability": "1",
                     "screen": "",
                     "categories": [
                       {
@@ -134,7 +134,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-19T08:56:12+05:30",
+                    "last_seen": "2026-12-19T09:01:30+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
@@ -167,7 +167,7 @@
                       }
                     ],
                     "first_seen": "2026-12-16T01:51:19+05:30",
-                    "last_seen": "2026-12-19T08:56:12+05:30",
+                    "last_seen": "2026-12-19T09:01:30+05:30",
                     "alerted": false,
                     "missing_count": 0,
                     "removed": false
