@@ -1,1 +1,45 @@
-{}
+{
+  "20261219171618": {
+    "name": "ThagappanTamil_20261219171618",
+    "url": "https://in.bookmyshow.com/movies/chennai/thagappan-tamil/ET00523871",
+    "dates": {
+      "20261224": [
+        "night"
+      ],
+      "20261225": [],
+      "20261226": []
+    },
+    "theatre": [
+      "INOX: The Marina Mall, OMR"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "autolock_screens": {
+      "INOX: The Marina Mall, OMR": []
+    },
+    "autolock_seatCount": {
+      "ALL": 3
+    },
+    "autolock_showTimings": {
+      "ALL": {
+        "20261224": [
+          "night"
+        ],
+        "20261225": [],
+        "20261226": []
+      }
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "English",
+      "Tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 3337,
+    "summary_msg_id": 3339,
+    "status_msg_id": 3340,
+    "budget_only": true
+  }
+}
