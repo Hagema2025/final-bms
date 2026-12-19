@@ -41,5 +41,49 @@
     "summary_msg_id": 3339,
     "status_msg_id": 3340,
     "budget_only": true
+  },
+  "20261219171820": {
+    "name": "AthimanoharamMalayalam_20261219171820",
+    "url": "https://in.bookmyshow.com/movies/chennai/athimanoharam-malayalam/ET00524933",
+    "dates": {
+      "20261224": [
+        "night"
+      ],
+      "20261225": [],
+      "20261226": []
+    },
+    "theatre": [
+      "INOX: The Marina Mall, OMR"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "autolock_screens": {
+      "INOX: The Marina Mall, OMR": []
+    },
+    "autolock_seatCount": {
+      "ALL": 1
+    },
+    "autolock_showTimings": {
+      "ALL": {
+        "20261224": [
+          "night"
+        ],
+        "20261225": [],
+        "20261226": []
+      }
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "English",
+      "Malayalam",
+      "Tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 3343,
+    "summary_msg_id": 3345,
+    "status_msg_id": 3346,
+    "budget_only": true
   }
 }
