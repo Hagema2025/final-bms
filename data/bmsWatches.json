@@ -1,1 +1,143 @@
-{}
+{
+  "20261219171618": {
+    "name": "ThagappanTamil_20261219171618",
+    "url": "https://in.bookmyshow.com/movies/chennai/thagappan-tamil/ET00523871",
+    "dates": [
+      "20261224",
+      "20261225",
+      "20261226"
+    ],
+    "theatre": [
+      "inox: the marina mall, omr"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "autolock_screens": {
+      "INOX: The Marina Mall, OMR": []
+    },
+    "autolock_seatCount": {
+      "ALL": 3
+    },
+    "autolock_showTimings": {
+      "ALL": {
+        "20261224": [
+          "night"
+        ],
+        "20261225": [],
+        "20261226": []
+      }
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 3337,
+    "summary_msg_id": 3339,
+    "status_msg_id": 3340,
+    "budget_only": true,
+    "date_time_map": {
+      "20261224": [
+        "night"
+      ],
+      "20261225": [],
+      "20261226": []
+    },
+    "base_topic_title": "Thagappan"
+  },
+  "20261219171820": {
+    "name": "AthimanoharamMalayalam_20261219171820",
+    "url": "https://in.bookmyshow.com/movies/chennai/athimanoharam-malayalam/ET00524933",
+    "dates": [
+      "20261224",
+      "20261225",
+      "20261226"
+    ],
+    "theatre": [
+      "inox: the marina mall, omr"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "autolock_screens": {
+      "INOX: The Marina Mall, OMR": []
+    },
+    "autolock_seatCount": {
+      "ALL": 1
+    },
+    "autolock_showTimings": {
+      "ALL": {
+        "20261224": [
+          "night"
+        ],
+        "20261225": [],
+        "20261226": []
+      }
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "malayalam",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 3343,
+    "summary_msg_id": 3345,
+    "status_msg_id": 3346,
+    "budget_only": true,
+    "date_time_map": {
+      "20261224": [
+        "night"
+      ],
+      "20261225": [],
+      "20261226": []
+    },
+    "base_topic_title": "Athimanoharam"
+  },
+  "20261219172018": {
+    "name": "IranduVaanamTamil_20261219172018",
+    "url": "https://in.bookmyshow.com/movies/chennai/irandu-vaanam-tamil/ET00518849",
+    "dates": [
+      "20261225",
+      "20261226"
+    ],
+    "theatre": [
+      "inox: the marina mall, omr"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "autolock_screens": {
+      "INOX: The Marina Mall, OMR": []
+    },
+    "autolock_seatCount": {
+      "ALL": 3
+    },
+    "autolock_showTimings": {
+      "ALL": {
+        "20261225": [],
+        "20261226": []
+      }
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 3349,
+    "summary_msg_id": 3351,
+    "status_msg_id": 3352,
+    "budget_only": true,
+    "date_time_map": {
+      "20261225": [],
+      "20261226": []
+    },
+    "base_topic_title": "Irandu Vaanam"
+  }
+}
