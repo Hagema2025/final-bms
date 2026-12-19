@@ -108,5 +108,50 @@
       "20270620": []
     },
     "base_topic_title": "Spider-Man: Beyond the Spider-Verse"
+  },
+  "20261219143651": {
+    "name": "IranduVaanamTamil_20261219143651",
+    "url": "https://in.bookmyshow.com/movies/chennai/irandu-vaanam-tamil/ET00518849",
+    "dates": [
+      "20261225",
+      "20261226",
+      "20261227"
+    ],
+    "theatre": [
+      "inox: the marina mall, omr"
+    ],
+    "autolock_theatres": {
+      "INOX: The Marina Mall, OMR": true
+    },
+    "autolock_screens": {
+      "INOX: The Marina Mall, OMR": []
+    },
+    "autolock_seatCount": {
+      "ALL": 3
+    },
+    "autolock_showTimings": {
+      "ALL": {
+        "20261225": [],
+        "20261226": [],
+        "20261227": []
+      }
+    },
+    "time_period": [],
+    "discover_variants": true,
+    "languages": [
+      "english",
+      "tamil"
+    ],
+    "formats": [],
+    "message_thread_id": 3316,
+    "summary_msg_id": 3318,
+    "status_msg_id": 3319,
+    "budget_only": true,
+    "date_time_map": {
+      "20261225": [],
+      "20261226": [],
+      "20261227": []
+    },
+    "base_topic_title": "Irandu Vaanam"
   }
 }
