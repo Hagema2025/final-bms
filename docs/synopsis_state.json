@@ -1,6 +1,6 @@
 {
   "20261219171618": {
-    "fetched_at": "2026-12-22T15:41:25+05:30",
+    "fetched_at": "2026-12-22T15:51:26+05:30",
     "movie": {
       "event_code": "ET00523871",
       "event_group_code": "EG00521404",
@@ -40,7 +40,7 @@
     }
   },
   "20261219171820": {
-    "fetched_at": "2026-12-22T15:41:47+05:30",
+    "fetched_at": "2026-12-22T15:51:51+05:30",
     "movie": {
       "event_code": "ET00524933",
       "event_group_code": "EG00522558",
@@ -80,7 +80,7 @@
     }
   },
   "20261219172018": {
-    "fetched_at": "2026-12-22T15:42:10+05:30",
+    "fetched_at": "2026-12-22T15:52:14+05:30",
     "movie": {
       "event_code": "ET00518849",
       "event_group_code": "EG00515877",
@@ -97,13 +97,30 @@
       ]
     },
     "selector": {
-      "title": "",
-      "subtitle": "",
-      "options": []
+      "title": "Irandu Vaanam",
+      "subtitle": "Select language and format",
+      "options": [
+        {
+          "language": "Tamil",
+          "formats": [
+            {
+              "format": "2D",
+              "event_code": "ET00518849",
+              "ref_event_code": "ET00518849",
+              "analytics": {
+                "screen_name": "movie_synopsis",
+                "event_name": "language_format_selected",
+                "event_code": "ET00518849",
+                "format": "2D"
+              }
+            }
+          ]
+        }
+      ]
     }
   },
   "20261219191610": {
-    "fetched_at": "2026-12-22T15:42:17+05:30",
+    "fetched_at": "2026-12-22T15:52:25+05:30",
     "movie": {
       "event_code": "ET00343280",
       "event_group_code": "EG00342557",
