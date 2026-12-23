@@ -85,42 +85,5 @@
     "summary_msg_id": 3345,
     "status_msg_id": 3346,
     "budget_only": true
-  },
-  "20261219172018": {
-    "name": "IranduVaanamTamil_20261219172018",
-    "url": "https://in.bookmyshow.com/movies/chennai/irandu-vaanam-tamil/ET00518849",
-    "dates": {
-      "20261225": [],
-      "20261226": []
-    },
-    "theatre": [
-      "INOX: The Marina Mall, OMR"
-    ],
-    "autolock_theatres": {
-      "INOX: The Marina Mall, OMR": true
-    },
-    "autolock_screens": {
-      "INOX: The Marina Mall, OMR": []
-    },
-    "autolock_seatCount": {
-      "ALL": 3
-    },
-    "autolock_showTimings": {
-      "ALL": {
-        "20261225": [],
-        "20261226": []
-      }
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "English",
-      "Tamil"
-    ],
-    "formats": [],
-    "message_thread_id": 3349,
-    "summary_msg_id": 3351,
-    "status_msg_id": 3352,
-    "budget_only": true
   }
 }
