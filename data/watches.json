@@ -122,42 +122,5 @@
     "summary_msg_id": 3351,
     "status_msg_id": 3352,
     "budget_only": true
-  },
-  "20261219191610": {
-    "name": "13TamilTamil_20261219191610",
-    "url": "https://in.bookmyshow.com/movies/chennai/13-tamil-tamil/ET00343280",
-    "dates": {
-      "20261225": [],
-      "20261226": []
-    },
-    "theatre": [
-      "INOX: The Marina Mall, OMR"
-    ],
-    "autolock_theatres": {
-      "INOX: The Marina Mall, OMR": true
-    },
-    "autolock_screens": {
-      "INOX: The Marina Mall, OMR": []
-    },
-    "autolock_seatCount": {
-      "ALL": 1
-    },
-    "autolock_showTimings": {
-      "ALL": {
-        "20261225": [],
-        "20261226": []
-      }
-    },
-    "time_period": [],
-    "discover_variants": true,
-    "languages": [
-      "tamil",
-      "english"
-    ],
-    "formats": [],
-    "budget_only": true,
-    "message_thread_id": 3358,
-    "summary_msg_id": 3360,
-    "status_msg_id": 3361
   }
 }
